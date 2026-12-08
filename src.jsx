@@ -1,11 +1,14 @@
 import React, {useState, useEffect, useRef} from 'react';
 import {createRoot} from 'react-dom/client';
-import '@fontsource-variable/inter';
+import '@fontsource/estedad/100.css';
+import '@fontsource/estedad/200.css';
+import '@fontsource/estedad/300.css';
 import '@fontsource/estedad/400.css';
 import '@fontsource/estedad/500.css';
 import '@fontsource/estedad/600.css';
 import '@fontsource/estedad/700.css';
 import '@fontsource/estedad/800.css';
+import '@fontsource/estedad/900.css';
 import './style.css';
 
 const asset='/assets/';
