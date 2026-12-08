@@ -33,6 +33,15 @@ test('content CRUD and atomic import validation', async () => {
  [userStatus] = await request('/api/users/premium-bulk','POST',{ids:[second.id],duration:'3months'}); assert.equal(userStatus,200);
  [userStatus,user] = await request('/api/users/'+user.id,'PUT',{displayName:'نام جدید',username:'example',phone:'09121234567',role:'content_manager',membership:'normal',premiumUntil:null,source:'signup'}); assert.equal(userStatus,200); assert.equal(user.premiumUntil,firstEnd); assert.equal(user.source,'manual'); assert.equal(user.role,'content_manager');
  [userStatus] = await request('/api/users/'+user.id,'DELETE'); assert.equal(userStatus,404);
+ const candidates=[];for(let i=0;i<4;i++){const [status,created]=await request('/api/users','POST',{displayName:'Draw '+i,username:'draw_'+i,phone:'+98933111111'+i});assert.equal(status,201);candidates.push(created)}
+ const drawRequest={requestId:require('node:crypto').randomUUID(),scope:'selected',ids:candidates.slice(0,3).map(u=>u.id),count:2,duration:'10days'};
+ let [drawStatus,draw]=await request('/api/users/premium-draw','POST',drawRequest);assert.equal(drawStatus,200);assert.equal(draw.winners.length,2);assert.equal(new Set(draw.winners.map(u=>u.id)).size,2);assert.ok(draw.winners.every(u=>drawRequest.ids.includes(u.id)));assert.equal(draw.eligibleCount,3);
+ let [,retry]=await request('/api/users/premium-draw','POST',drawRequest);assert.deepEqual(retry,draw);
+ let [,allUsers]=await request('/api/users');assert.equal(candidates.filter(c=>allUsers.find(u=>u.id===c.id).premiumUntil).length,2);
+ [drawStatus]=await request('/api/users/premium-draw','POST',{...drawRequest,requestId:require('node:crypto').randomUUID(),count:3});assert.equal(drawStatus,400);
+ [,allUsers]=await request('/api/users');assert.equal(candidates.filter(c=>allUsers.find(u=>u.id===c.id).premiumUntil).length,2);
+ [drawStatus,draw]=await request('/api/users/premium-draw','POST',{requestId:require('node:crypto').randomUUID(),scope:'all',count:2,duration:'1month'});assert.equal(drawStatus,200);assert.equal(draw.eligibleCount,2);assert.equal(draw.winners.length,2);
+
  assert.deepEqual(await request('/api/content'), [200, []]);
  let [status, item] = await request('/api/content','POST',{type:'songs',title:'آهنگ',access:'premium'}); assert.equal(status,201); assert.equal(item.status,'draft');
  [status] = await request('/api/content/'+item.id,'PUT',{type:'songs',title:'ویرایش',status:'published',access:'free'}); assert.equal(status,200);

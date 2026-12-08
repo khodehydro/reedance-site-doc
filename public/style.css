@@ -39,3 +39,4 @@ dialog{max-height:90vh}
 .moderation-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.moderation-tabs .active{color:var(--accent-text);background:var(--accent-soft);border-color:var(--accent)}.moderation-card{border:1px solid var(--border);border-radius:10px;padding:16px;margin-top:12px;background:var(--surface)}.moderation-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:10px}.moderation-meta strong{color:var(--text);font-size:11px}.comment-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:2;margin:12px 0;font-size:12px}.moderation-actions{display:flex;gap:8px}.report-comment .moderation-card{background:var(--surface-soft);margin:10px 0}
 
 .profile{margin-top:auto}
+.draw-list{margin:12px 0;padding-right:22px;line-height:2.6}.draw-list span{color:var(--muted);font-size:11px}.primary:disabled{opacity:.55;cursor:not-allowed}
