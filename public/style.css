@@ -130,3 +130,5 @@ dialog ::-webkit-scrollbar-corner, dialog::-webkit-scrollbar-corner {
 .uicon-download{mask-image:url("/icons/lucide/download.svg");-webkit-mask-image:url("/icons/lucide/download.svg")}
 
 .profile-info{min-width:0;flex:1}.profile-info strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.profile-logout{padding:7px 10px;flex:none}@media(max-width:680px){.sidebar .profile{display:flex;margin-top:10px;padding:10px 3px 0}.sidebar .profile-info{flex:1}}
+
+#ready-form [hidden]{display:none!important}
