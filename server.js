@@ -40,11 +40,19 @@ function normalizePhone(value) {
 }
 function cleanUser(input) {
  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('داده کاربر معتبر نیست');
- const { displayName, username, phone, role = 'user', membership = 'normal' } = input;
+ const { displayName, username, phone, role = 'user' } = input;
  if (typeof displayName !== 'string' || !displayName.trim() || displayName.length > 100) throw new Error('نام نمایشی معتبر الزامی است');
  if (typeof username !== 'string' || !/^[a-zA-Z0-9_][a-zA-Z0-9_.-]{2,31}$/.test(username)) throw new Error('آیدی باید ۳ تا ۳۲ حرف انگلیسی، عدد یا _ . - باشد');
- if (!userRoles.includes(role) || !['normal','premium'].includes(membership)) throw new Error('نقش یا وضعیت کاربر معتبر نیست');
- return {displayName:displayName.trim(), username, phone:normalizePhone(phone), role, membership};
+ if (!userRoles.includes(role)) throw new Error('نقش کاربر معتبر نیست');
+ return {displayName:displayName.trim(), username, phone:normalizePhone(phone), role};
+}
+// Month-based grants use UTC calendar months, clamped to the final day of the target month.
+function premiumEnd(currentEnd, duration, now = new Date()) {
+ if (!['10days','1month','3months'].includes(duration)) throw new Error('مدت پریمیوم معتبر نیست');
+ const previous = Date.parse(currentEnd); const d = new Date(Number.isFinite(previous) && previous > now.getTime() ? previous : now.getTime());
+ if (duration === '10days') d.setUTCDate(d.getUTCDate() + 10);
+ else { const day = d.getUTCDate(); const months = duration === '1month' ? 1 : 3; d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + months); const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate(); d.setUTCDate(Math.min(day,last)); }
+ return d.toISOString();
 }
 function ensureUniqueUser(db, user, id) {
  const users = db.users || [];
@@ -60,8 +68,10 @@ async function handler(req, res) {
   if (url.pathname.startsWith('/api/')) {
    if (req.method === 'GET' && url.pathname === '/api/users') { await writeQueue; return send(res, 200, (await read()).users || []); }
    if (req.method === 'POST' && url.pathname === '/api/users') { const value = cleanUser(await body(req)); const user = await mutate(db => { db.users ||= []; ensureUniqueUser(db,value); const user = {id:crypto.randomUUID(), ...value, source:'manual', createdAt:new Date().toISOString(), updatedAt:new Date().toISOString()}; db.users.unshift(user); return user; }); return send(res,201,user); }
+   const grantMatch = url.pathname.match(/^\/api\/users\/([a-f0-9-]+)\/premium$/);
+   if (grantMatch && req.method === 'POST') { const {duration} = await body(req); const user = await mutate(db => { const user = (db.users || []).find(x=>x.id===grantMatch[1]); if (!user) return null; const now=new Date(); const end=premiumEnd(user.premiumUntil,duration,now); user.premiumUntil=end; user.updatedAt=now.toISOString(); return user; }); return user?send(res,200,user):send(res,404,{error:'کاربر پیدا نشد'}); }
    const userMatch = url.pathname.match(/^\/api\/users\/([a-f0-9-]+)$/);
-   if (userMatch && req.method === 'PUT') { const value = cleanUser(await body(req)); const user = await mutate(db => { const users=db.users || []; const index=users.findIndex(x=>x.id===userMatch[1]); if(index<0)return null; ensureUniqueUser(db,value,userMatch[1]); users[index]={...users[index],...value,updatedAt:new Date().toISOString()}; return users[index]; }); return user ? send(res,200,user) : send(res,404,{error:'کاربر پیدا نشد'}); }
+   if (userMatch && req.method === 'PUT') { const value = cleanUser(await body(req)); const user = await mutate(db => { const users=db.users || []; const index=users.findIndex(x=>x.id===userMatch[1]); if(index<0)return null; if(users[index].source !== 'manual') throw new Error('ویرایش این نوع حساب هنوز پشتیبانی نمی‌شود'); ensureUniqueUser(db,value,userMatch[1]); users[index]={...users[index],...value,updatedAt:new Date().toISOString()}; return users[index]; }); return user ? send(res,200,user) : send(res,404,{error:'کاربر پیدا نشد'}); }
    if (userMatch && req.method === 'DELETE') { const found = await mutate(db=>{const users=db.users || [];const index=users.findIndex(x=>x.id===userMatch[1]);if(index<0)return false;users.splice(index,1);return true});return send(res,found?200:404,found?{ok:true}:{error:'کاربر پیدا نشد'}); }
    if (req.method === 'GET' && url.pathname === '/api/content') { await writeQueue; return send(res, 200, (await read()).items); }
    if (req.method === 'POST' && url.pathname === '/api/content') { const value = clean(await body(req)); const item = await mutate(db => { checkRelations(db, value); const item = { id: crypto.randomUUID(), ...value, updatedAt: new Date().toISOString() }; db.items.unshift(item); return item; }); return send(res, 201, item); }
@@ -79,4 +89,4 @@ async function handler(req, res) {
  } catch (e) { if (e.code === 'ENOENT') return send(res, 404, {error:'پیدا نشد'}); console.error(e); return send(res, 400, {error: e.message || 'خطا'}); }
 }
 if (require.main === module) http.createServer(handler).listen(process.env.PORT || 3000, '0.0.0.0', () => console.log('Reedance panel listening on port ' + (process.env.PORT || 3000)));
-module.exports = { handler, clean };
+module.exports = { handler, clean, premiumEnd };

@@ -6,7 +6,8 @@ const path = require('node:path');
 const http = require('node:http');
 const dir = path.join(os.tmpdir(), `reedance-test-${process.pid}`);
 process.env.DATA_FILE = path.join(dir, 'content.json');
-const server = http.createServer(require('../server').handler);
+const {handler, premiumEnd} = require('../server');
+const server = http.createServer(handler);
 after(async () => { await new Promise(resolve => server.close(resolve)); await fs.rm(dir, {recursive:true, force:true}); });
 test('content CRUD and atomic import validation', async () => {
  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -18,7 +19,11 @@ test('content CRUD and atomic import validation', async () => {
  [userStatus] = await request('/api/users','POST',{displayName:'دیگری',username:'other',phone:'+989121234567'}); assert.equal(userStatus,400);
  [userStatus] = await request('/api/users','POST',{displayName:'دیگری',username:'EXAMPLE',phone:'09121111111'}); assert.equal(userStatus,400);
  [userStatus] = await request('/api/users','POST',{displayName:'دیگری',username:'other',phone:'no'}); assert.equal(userStatus,400);
- [userStatus,user] = await request('/api/users/'+user.id,'PUT',{displayName:'نام جدید',username:'example',phone:'09121234567',role:'content_manager',membership:'normal',source:'signup'}); assert.equal(userStatus,200); assert.equal(user.source,'manual'); assert.equal(user.role,'content_manager');
+ [userStatus,user] = await request('/api/users/'+user.id+'/premium','POST',{duration:'10days'}); assert.equal(userStatus,200); const firstEnd = user.premiumUntil;
+ [userStatus,user] = await request('/api/users/'+user.id+'/premium','POST',{duration:'1month'}); assert.equal(userStatus,200); assert.equal(user.premiumUntil,premiumEnd(firstEnd,'1month'));
+ const extendedEnd=user.premiumUntil;
+ [userStatus] = await request('/api/users/'+user.id+'/premium','POST',{duration:'off'}); assert.equal(userStatus,400);
+ [userStatus,user] = await request('/api/users/'+user.id,'PUT',{displayName:'نام جدید',username:'example',phone:'09121234567',role:'content_manager',membership:'normal',premiumUntil:null,source:'signup'}); assert.equal(userStatus,200); assert.equal(user.premiumUntil,extendedEnd); assert.equal(user.source,'manual'); assert.equal(user.role,'content_manager');
  [userStatus] = await request('/api/users/'+user.id,'DELETE'); assert.equal(userStatus,200);
  assert.deepEqual(await request('/api/users'), [200, []]);
  assert.deepEqual(await request('/api/content'), [200, []]);
@@ -39,4 +44,10 @@ test('content CRUD and atomic import validation', async () => {
  [, list] = await request('/api/content'); assert.equal(list.find(x=>x.id===item.id).lessonJson.songId,'song');
  [status] = await request('/api/content/'+item.id,'DELETE'); assert.equal(status,200);
  [, list] = await request('/api/content'); assert.equal(list.length,2);
+});
+
+test('premium calendar month arithmetic and expired periods', () => {
+ assert.equal(premiumEnd(null,'1month',new Date('2025-01-31T12:00:00.000Z')),'2025-02-28T12:00:00.000Z');
+ assert.equal(premiumEnd('2025-01-01T00:00:00.000Z','3months',new Date('2025-02-01T00:00:00.000Z')),'2025-05-01T00:00:00.000Z');
+ assert.equal(premiumEnd(null,'10days',new Date('2025-12-25T00:00:00.000Z')),'2026-01-04T00:00:00.000Z');
 });
