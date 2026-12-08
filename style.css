@@ -250,3 +250,13 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
  .sticky-header .header-collapse-inner>header{padding-top:8px;padding-bottom:8px}
  .sticky-header.is-scrolled .sticky-player-row{padding-top:8px;padding-bottom:8px}
 }
+/* Desktop no longer has a sidebar: the logo belongs to the header instead. */
+.desktop-brand{display:none}.sticky-header-content{min-width:0}
+@media(min-width:1025px){
+ .app,[dir="rtl"] .app{padding-left:28px;padding-right:28px}
+ .sticky-header{display:flex;align-items:flex-start;gap:20px}
+ .desktop-brand{display:block;flex:none;width:42px;height:42px;margin-top:16px;border-radius:12px}
+ .desktop-brand img{display:block;width:100%;height:100%;border-radius:12px;object-fit:cover}
+ .sticky-header-content{flex:1;min-width:0}
+ .mobile-sign-out{display:flex}
+}
