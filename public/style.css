@@ -40,3 +40,5 @@ dialog{max-height:90vh}
 
 .profile{margin-top:auto}
 .draw-list{margin:12px 0;padding-right:22px;line-height:2.6}.draw-list span{color:var(--muted);font-size:11px}.primary:disabled{opacity:.55;cursor:not-allowed}
+/* Keep the user actions together; only the first button separates them from search. */
+.list-toolbar #draw-users{margin-right:0}
