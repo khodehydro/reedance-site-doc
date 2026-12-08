@@ -7,7 +7,8 @@
     "start": "node server.js",
     "test": "node --test",
     "build:contracts": "esbuild vendor/reedance/main/validation.ts --bundle --platform=node --format=cjs --target=node20 --packages=external --outfile=contract-validator.cjs",
-    "admin:setup": "node scripts/admin-setup.js"
+    "admin:setup": "node scripts/admin-setup.js",
+    "build:pack": "esbuild vendor/reedance/main/crypto/index.ts --bundle --platform=node --format=cjs --target=node20 --packages=external --outfile=pack-primitives.cjs"
   },
   "engines": {
     "node": ">=20.9"
@@ -15,6 +16,7 @@
   "dependencies": {
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
+    "fflate": "^0.8.4",
     "file-type": "^21.3.4",
     "ipaddr.js": "^2.5.0",
     "music-metadata": "^11.16.1",
