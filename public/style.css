@@ -123,3 +123,4 @@ dialog ::-webkit-scrollbar-corner, dialog::-webkit-scrollbar-corner {
 #content-artist[hidden]{display:none}.badge.review{background:var(--accent-soft);color:var(--accent-text)}.badge.approved{background:var(--surface-raised);color:var(--text)}
 #admin-app[hidden]{display:none}#admin-login{width:min(430px,calc(100% - 30px))}#admin-login label{margin-top:12px}#admin-login-error{color:#d46767}
 .banner-stats{display:flex;gap:12px 20px;flex-wrap:wrap}.banner-stats strong{font-size:11px}.analytics-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+#timeline-audio{width:100%;margin:12px 0}.timeline-rows{display:grid;gap:10px}.timeline-times{display:flex;flex-wrap:wrap;align-items:end;gap:8px}.timeline-times label{min-width:150px;flex:1}.timeline-times input{width:100%}
