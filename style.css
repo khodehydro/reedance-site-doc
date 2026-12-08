@@ -118,3 +118,8 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
 /* Sign out stays in the desktop sidebar; mobile keeps it in the account panel. */
 .mobile-sign-out{display:none}
 @media(max-width:1024px){.mobile-sign-out{display:flex}.premium-header{grid-column:1 / -1}}
+/* Albums remain on one horizontally scrollable row at every screen size. */
+.album-section .album-strip{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:clamp(150px,15vw,200px);overflow-x:auto;overscroll-behavior-x:contain;padding:0 0 12px;scrollbar-width:thin;scrollbar-color:#cdcdd4 transparent;scroll-snap-type:x proximity}
+.album-strip .album{scroll-snap-align:start}
+.load-more-wrap{display:flex;justify-content:center;margin-top:24px}.load-more{display:flex;align-items:center;gap:6px;padding:10px 24px;border-radius:22px;background:#fff;color:#215ab0;font-size:13px;font-weight:700;box-shadow:0 2px 8px #0000000d}.load-more:hover{background:#e7edfa}
+@media(max-width:480px){.album-section .album-strip{grid-auto-columns:clamp(140px,43vw,180px)}}
