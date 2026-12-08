@@ -113,6 +113,10 @@
     "pause_filled": {
       "glyph": "pause",
       "style": "solid rounded"
+    },
+    "crown_filled": {
+      "glyph": "crown",
+      "style": "solid rounded"
     }
   }
 }
