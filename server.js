@@ -1,4 +1,4 @@
-const {cleanReady,publicReady,resolveReady,checkReadyRelations}=require('./ready-content');
+const {cleanReady,resolveReady,checkReadyRelations}=require('./ready-content');
 const {validDisplayVersion,validCoverDimensions}=require('./pack-constraints');
 // Local development prototype. Admin authentication is experimental; do not expose in production.
 const http = require('node:http');
@@ -35,6 +35,7 @@ const limitRequest=rateLimiter();
 function send(res, code, body) { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosiff' }); res.end(JSON.stringify(body)); }
 const {sendCatalog}=require('./catalog-response');
 const {paginateCatalog}=require('./catalog-pagination');
+const {projectCatalog}=require('./catalog-projection');
 async function body(req) { let s = ''; for await (const c of req) { s += c; if (Buffer.byteLength(s) > 10 * 1024 * 1024) throw new Error('حجم درخواست بیش از حد مجاز است'); } try { return JSON.parse(s); } catch { throw new Error('JSON معتبر نیست'); } }
 async function optionalBody(req){let s='';for await(const c of req){s+=c;if(Buffer.byteLength(s)>4096)throw new Error('درخواست بیش از حد بزرگ است')}if(!s)return {};try{return JSON.parse(s)}catch{throw new Error('JSON معتبر نیست')}}
 function clean(input, {allowLegacyLessonLanguage=false}={}) {
@@ -148,7 +149,7 @@ async function handleRequest(req, res, options = {}) {
    return send(res,404,{error:'مسیر پیدا نشد'});
   }
   // Public prototype catalogue: published entries only, no user or draft data.
-  if(url.pathname==='/api/catalog/v1'&&req.method==='GET'){await writeQueue;const db=await read();const entries=(db.readyContent||[]).filter(x=>x.status==='published').map(x=>publicReady(db,x));const result=paginateCatalog(entries,url.searchParams);if(result.error)return send(res,result.status,{error:result.error});return await sendCatalog(req,res,result)}
+  if(url.pathname==='/api/catalog/v1'&&req.method==='GET'){await writeQueue;const db=await read();const entries=projectCatalog(db);const result=paginateCatalog(entries,url.searchParams);if(result.error)return send(res,result.status,{error:result.error});return await sendCatalog(req,res,result)}
   if (url.pathname.startsWith('/api/')) {
    if(!url.pathname.startsWith('/api/auth/')&&!url.pathname.startsWith('/api/community/')){const admin=options.testActor||await adminAuth.session(req);if(!admin)return send(res,401,{error:'ورود مدیر لازم است'});if(!options.testActor&&!['GET','HEAD'].includes(req.method)&&!sameOrigin(req))return send(res,403,{error:'مبدأ درخواست معتبر نیست'});req.admin=admin;const role=admin.role,content=url.pathname==='/api/content'||url.pathname.startsWith('/api/content/')||url.pathname==='/api/import',library=url.pathname.startsWith('/api/library'),android=url.pathname.startsWith('/api/android-settings'),ready=url.pathname==='/api/ready-content'||url.pathname.startsWith('/api/ready-content/'),moderation=url.pathname==='/api/comments'||url.pathname.startsWith('/api/comments/')||url.pathname==='/api/reports'||url.pathname.startsWith('/api/reports/');let allowed=role==='owner';if(role==='content_manager')allowed=content||library||android||ready;if(role==='teacher')allowed=content&&req.method==='GET'||/^\/api\/content\/[^/]+\/workflow$/.test(url.pathname)&&req.method==='POST'||library&&req.method==='GET';if(role==='comment_manager')allowed=moderation;if(!allowed)return send(res,403,{error:'مجوز این عملیات را ندارید'});if(role==='teacher'&&content&&!['GET','POST'].includes(req.method))return send(res,403,{error:'مجوز این عملیات را ندارید'});}
    if(url.pathname==='/api/ready-content'&&req.method==='GET'){await writeQueue;const db=await read();return send(res,200,(db.readyContent||[]).map(x=>resolveReady(db,x)))}
