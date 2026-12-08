@@ -1,0 +1,21 @@
+// Staging-only import. It does not switch the application to PostgreSQL.
+const crypto=require('node:crypto');
+const SCHEMA='reedance_import_stage';
+function canonical(value){if(Array.isArray(value))return '['+value.map(canonical).join(',')+']';if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(key=>JSON.stringify(key)+':'+canonical(value[key])).join(',')+'}';return JSON.stringify(value)}
+function parseSnapshot(text){let data;try{data=JSON.parse(text)}catch{throw Error('Input is not valid JSON')}if(!data||typeof data!=='object'||Array.isArray(data)||!Array.isArray(data.items))throw Error('Input must be a data object with an items array');return data}
+async function readStage(client){const properties=await client.query(`SELECT key,payload FROM ${SCHEMA}.properties ORDER BY key`);const collections=await client.query(`SELECT name,record_count FROM ${SCHEMA}.collections ORDER BY name`);const records=await client.query(`SELECT collection,position,payload FROM ${SCHEMA}.records ORDER BY collection,position`);const entries=properties.rows.map(r=>[r.key,r.payload]);const arrays=new Map(collections.rows.map(r=>[r.name,[]]));for(const r of records.rows){const list=arrays.get(r.collection);if(!list||Number(r.position)!==list.length)throw Error('Staging records are incomplete or out of order');list.push(r.payload)}for(const r of collections.rows){const list=arrays.get(r.name);if(list.length!==Number(r.record_count)||entries.some(([key])=>key===r.name))throw Error('Staging collection is inconsistent');entries.push([r.name,list])}return Object.fromEntries(entries)}
+async function importSnapshot(client,text){const data=parseSnapshot(text);const sourceHash=crypto.createHash('sha256').update(text).digest('hex');await client.query('BEGIN');try{
+ // No IF NOT EXISTS: a previous or concurrent import must never be overwritten.
+ await client.query(`CREATE SCHEMA ${SCHEMA}`);
+ await client.query(`REVOKE ALL ON SCHEMA ${SCHEMA} FROM PUBLIC`);
+ await client.query(`CREATE TABLE ${SCHEMA}.properties (key text PRIMARY KEY, payload jsonb NOT NULL)`);
+ await client.query(`CREATE TABLE ${SCHEMA}.collections (name text PRIMARY KEY, record_count integer NOT NULL CHECK (record_count >= 0))`);
+ await client.query(`CREATE TABLE ${SCHEMA}.records (collection text NOT NULL REFERENCES ${SCHEMA}.collections(name), position integer NOT NULL CHECK (position >= 0), payload jsonb NOT NULL, PRIMARY KEY(collection,position))`);
+ await client.query(`CREATE INDEX records_id_idx ON ${SCHEMA}.records (collection, (payload->>'id'))`);
+ await client.query(`CREATE INDEX records_target_idx ON ${SCHEMA}.records (collection, (payload->>'targetId'))`);
+ await client.query(`CREATE TABLE ${SCHEMA}.metadata (singleton boolean PRIMARY KEY DEFAULT true CHECK (singleton), format_version integer NOT NULL, source_sha256 text NOT NULL, imported_at timestamptz NOT NULL DEFAULT now())`);
+ await client.query(`INSERT INTO ${SCHEMA}.metadata (singleton,format_version,source_sha256) VALUES (true,1,$1)`,[sourceHash]);
+ let count=0;for(const [key,value] of Object.entries(data)){if(Array.isArray(value)){await client.query(`INSERT INTO ${SCHEMA}.collections (name,record_count) VALUES ($1,$2)`,[key,value.length]);for(let start=0;start<value.length;start+=200){const batch=value.slice(start,start+200);const params=[],values=batch.map((item,i)=>{const n=params.length;params.push(key,start+i,JSON.stringify(item));return `($${n+1},$${n+2},$${n+3}::jsonb)`});await client.query(`INSERT INTO ${SCHEMA}.records (collection,position,payload) VALUES ${values.join(',')}`,params);count+=batch.length}}else await client.query(`INSERT INTO ${SCHEMA}.properties (key,payload) VALUES ($1,$2::jsonb)`,[key,JSON.stringify(value)])}
+ const reconstructed=await readStage(client);if(canonical(reconstructed)!==canonical(data))throw Error('Staging verification failed');await client.query('COMMIT');return {sourceSha256:sourceHash,collections:Object.keys(data).filter(k=>Array.isArray(data[k])).length,records:count};
+ }catch(e){try{await client.query('ROLLBACK')}catch{}if(e.code==='42P06')throw Error('Staging schema already exists; no data was overwritten');throw e}}
+module.exports={SCHEMA,parseSnapshot,readStage,importSnapshot};

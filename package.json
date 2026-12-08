@@ -11,7 +11,8 @@
     "build:pack": "esbuild vendor/reedance/main/crypto/index.ts --bundle --platform=node --format=cjs --target=node20 --packages=external --outfile=pack-primitives.cjs",
     "test:browser": "node scripts/browser-smoke.js",
     "backup:create": "node scripts/backup.js create",
-    "backup:verify": "node scripts/backup.js verify"
+    "backup:verify": "node scripts/backup.js verify",
+    "db:stage-import": "node scripts/postgres-stage-import.js"
   },
   "engines": {
     "node": ">=20.9"
@@ -23,9 +24,11 @@
     "file-type": "^21.3.4",
     "ipaddr.js": "^2.5.0",
     "music-metadata": "^11.16.1",
+    "pg": "^8.23.1",
     "sharp": "^0.35.6"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "esbuild": "^0.25.12",
     "playwright-core": "^1.65.2"
   }
