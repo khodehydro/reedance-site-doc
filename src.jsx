@@ -1,5 +1,6 @@
 import React, {useState, useEffect, useRef} from 'react';
 import {createRoot} from 'react-dom/client';
+import '@fontsource-variable/inter';
 import '@fontsource/estedad/400.css';
 import '@fontsource/estedad/500.css';
 import '@fontsource/estedad/600.css';
