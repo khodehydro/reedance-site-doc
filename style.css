@@ -198,3 +198,10 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
 .premium-header{border-radius:999px}
 /* Keep the social panel compact and aligned with the footer cards. */
 .footer-social{padding:14px;border-radius:14px;background:#fff;border:1px solid #e9ecf0}.footer-social>span{color:#171719;font-size:12px;font-weight:700}.footer-social>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.footer-social a,.footer-social button{min-height:38px;border-radius:9px;font-size:12px;font-weight:600}.footer-social .app-icon{flex:none}
+/* Social links share the footer's typography, spacing and subdued surfaces. */
+.footer-social{width:100%;margin-top:22px;padding:16px;background:#fff;border:1px solid #e9ecf0;border-radius:16px;box-shadow:0 4px 15px #1d376008}
+.footer-social h3{margin:0 0 12px;font-size:13px;font-weight:700;line-height:1.5;color:#171719;text-align:start}
+.footer-social>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.footer-social a,.footer-social button{width:100%;min-width:0;min-height:40px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;border:1px solid #edf0f4;border-radius:10px;background:#f7f7fa;color:#344154;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap}
+.footer-social a:hover{background:#edf3fc;color:#215ab0}.footer-social button:disabled{color:#9099a4;cursor:not-allowed}
+@media(max-width:480px){.footer-social{padding:14px}.footer-social h3{font-size:12px}.footer-social a,.footer-social button{font-size:11px}}
