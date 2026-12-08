@@ -1,11 +1,11 @@
 import React, {useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import { Search, Bell, ChevronDown, ChevronRight, Home, Heart, Compass, UserRound, Hexagon, Settings, LogOut, Play, Pause, SkipBack, SkipForward, Volume2, Repeat2, RotateCcw, Menu, X } from 'lucide-react';
-import '@fontsource/estedad/arabic-400.css';
-import '@fontsource/estedad/arabic-500.css';
-import '@fontsource/estedad/arabic-600.css';
-import '@fontsource/estedad/arabic-700.css';
-import '@fontsource/estedad/arabic-800.css';
+import '@fontsource/estedad/400.css';
+import '@fontsource/estedad/500.css';
+import '@fontsource/estedad/600.css';
+import '@fontsource/estedad/700.css';
+import '@fontsource/estedad/800.css';
 import './style.css';
 
 const asset='/assets/';
