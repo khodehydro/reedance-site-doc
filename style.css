@@ -148,3 +148,9 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
  [dir="rtl"] .language-menu{left:auto;right:0}
 }
 @media(max-width:480px){[dir="rtl"] .app{padding-left:16px;padding-right:16px}[dir="rtl"] .hero-copy{width:72%}[dir="rtl"] .hero h2{margin-top:18px;font-size:18px}}
+/* A quieter premium entry, using the Android app's warm premium palette. */
+.premium-header{height:38px;display:inline-flex;gap:7px;padding:4px 12px 4px 5px;border:1px solid #e8dcc2;border-radius:22px;background:#fff;color:#59430f;box-shadow:0 2px 6px #2d220b08;transition:background .2s,border-color .2s,transform .2s}
+.premium-header:hover{background:#fffbf1;border-color:#dbc18b}.premium-header:active{transform:scale(.98)}
+.premium-header .premium-header-icon{width:28px;height:28px;border-radius:50%;background:#fff3d2;color:#a16c12}.premium-header strong{font-size:12px;line-height:1;white-space:nowrap}.premium-header>.app-icon:last-child{color:#aa9160}
+[dir="rtl"] .premium-header{padding:4px 5px 4px 12px}
+@media(max-width:1024px){.premium-header{height:36px;gap:6px;padding:4px 10px 4px 4px}.premium-header .premium-header-icon{width:26px;height:26px}.premium-header strong{font-size:11px}[dir="rtl"] .premium-header{padding:4px 4px 4px 10px}}
