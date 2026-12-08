@@ -196,3 +196,5 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
 @media(max-width:1024px){.sticky-header .player{height:42px;padding:0;background:transparent;box-shadow:none}.sticky-header .now img{width:34px;height:34px}}
 /* Match the other pill-shaped header controls. */
 .premium-header{border-radius:999px}
+/* Keep the social panel compact and aligned with the footer cards. */
+.footer-social{padding:14px;border-radius:14px;background:#fff;border:1px solid #e9ecf0}.footer-social>span{color:#171719;font-size:12px;font-weight:700}.footer-social>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.footer-social a,.footer-social button{min-height:38px;border-radius:9px;font-size:12px;font-weight:600}.footer-social .app-icon{flex:none}
