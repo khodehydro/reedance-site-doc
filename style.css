@@ -235,3 +235,8 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
 .sticky-header.is-scrolled .sticky-player-row{padding:25px 0 20px}
 @media(max-width:1024px){.sticky-header.is-scrolled .sticky-player-row{padding:12px 0 14px}}
 @media(prefers-reduced-motion:reduce){.sticky-player-row{transition:none}}
+/* Align the sidebar logo with the center of both desktop header states. */
+@media(min-width:1025px){
+ .sidebar,[dir="rtl"] .sidebar{padding-top:25px}
+ .sticky-header.is-scrolled .sticky-player-row{padding-top:28px;padding-bottom:17px}
+}
