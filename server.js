@@ -29,6 +29,28 @@ function clean(input) {
  }
  return item;
 }
+const userRoles = ['user', 'owner', 'content_manager', 'comment_manager', 'teacher'];
+function normalizePhone(value) {
+ if (typeof value !== 'string') throw new Error('شماره همراه معتبر نیست');
+ let phone = value.trim().replace(/[۰-۹٠-٩]/g, c => String('۰۱۲۳۴۵۶۷۸۹'.includes(c) ? '۰۱۲۳۴۵۶۷۸۹'.indexOf(c) : '٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/[\s()-]/g, '');
+ if (phone.startsWith('00')) phone = '+' + phone.slice(2);
+ if (/^09\d{9}$/.test(phone)) phone = '+98' + phone.slice(1);
+ if (!/^\+[1-9]\d{7,14}$/.test(phone)) throw new Error('شماره همراه را با کد کشور یا به صورت ۰۹ وارد کنید');
+ return phone;
+}
+function cleanUser(input) {
+ if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('داده کاربر معتبر نیست');
+ const { displayName, username, phone, role = 'user', membership = 'normal' } = input;
+ if (typeof displayName !== 'string' || !displayName.trim() || displayName.length > 100) throw new Error('نام نمایشی معتبر الزامی است');
+ if (typeof username !== 'string' || !/^[a-zA-Z0-9_][a-zA-Z0-9_.-]{2,31}$/.test(username)) throw new Error('آیدی باید ۳ تا ۳۲ حرف انگلیسی، عدد یا _ . - باشد');
+ if (!userRoles.includes(role) || !['normal','premium'].includes(membership)) throw new Error('نقش یا وضعیت کاربر معتبر نیست');
+ return {displayName:displayName.trim(), username, phone:normalizePhone(phone), role, membership};
+}
+function ensureUniqueUser(db, user, id) {
+ const users = db.users || [];
+ if (users.some(x => x.id !== id && x.phone === user.phone)) throw new Error('این شماره همراه قبلاً ثبت شده است');
+ if (users.some(x => x.id !== id && x.username.toLowerCase() === user.username.toLowerCase())) throw new Error('این آیدی قبلاً ثبت شده است');
+}
 function checkRelations(db, item) { if (item.type !== 'songs') return; for (const [field, type] of [['artistId', 'artists'], ['albumId', 'albums']]) if (item[field] && !db.items.some(x => x.id === item[field] && x.type === type)) throw new Error(type === 'artists' ? 'آرتیست انتخاب‌شده وجود ندارد' : 'آلبوم انتخاب‌شده وجود ندارد'); }
 function isReferenced(db, id) { return db.items.some(x => x.type === 'songs' && (x.artistId === id || x.albumId === id)); }
 function mutate(fn) { const next = writeQueue.then(async () => { const db = await read(); const result = fn(db); await fs.mkdir(path.dirname(DATA), { recursive: true }); const tmp = DATA + '.' + crypto.randomUUID() + '.tmp'; await fs.writeFile(tmp, JSON.stringify(db, null, 2)); await fs.rename(tmp, DATA); return result; }); writeQueue = next.catch(() => {}); return next; }
@@ -36,6 +58,11 @@ async function handler(req, res) {
  try {
   const url = new URL(req.url, 'http://localhost');
   if (url.pathname.startsWith('/api/')) {
+   if (req.method === 'GET' && url.pathname === '/api/users') { await writeQueue; return send(res, 200, (await read()).users || []); }
+   if (req.method === 'POST' && url.pathname === '/api/users') { const value = cleanUser(await body(req)); const user = await mutate(db => { db.users ||= []; ensureUniqueUser(db,value); const user = {id:crypto.randomUUID(), ...value, source:'manual', createdAt:new Date().toISOString(), updatedAt:new Date().toISOString()}; db.users.unshift(user); return user; }); return send(res,201,user); }
+   const userMatch = url.pathname.match(/^\/api\/users\/([a-f0-9-]+)$/);
+   if (userMatch && req.method === 'PUT') { const value = cleanUser(await body(req)); const user = await mutate(db => { const users=db.users || []; const index=users.findIndex(x=>x.id===userMatch[1]); if(index<0)return null; ensureUniqueUser(db,value,userMatch[1]); users[index]={...users[index],...value,updatedAt:new Date().toISOString()}; return users[index]; }); return user ? send(res,200,user) : send(res,404,{error:'کاربر پیدا نشد'}); }
+   if (userMatch && req.method === 'DELETE') { const found = await mutate(db=>{const users=db.users || [];const index=users.findIndex(x=>x.id===userMatch[1]);if(index<0)return false;users.splice(index,1);return true});return send(res,found?200:404,found?{ok:true}:{error:'کاربر پیدا نشد'}); }
    if (req.method === 'GET' && url.pathname === '/api/content') { await writeQueue; return send(res, 200, (await read()).items); }
    if (req.method === 'POST' && url.pathname === '/api/content') { const value = clean(await body(req)); const item = await mutate(db => { checkRelations(db, value); const item = { id: crypto.randomUUID(), ...value, updatedAt: new Date().toISOString() }; db.items.unshift(item); return item; }); return send(res, 201, item); }
    if (req.method === 'POST' && url.pathname === '/api/import') { const payload = await body(req); const values = Array.isArray(payload) ? payload : [payload]; if (!values.length || values.length > 500) throw new Error('بین ۱ تا ۵۰۰ مورد وارد کنید'); const cleanValues = values.map(clean); const items = await mutate(db => { cleanValues.forEach(value => checkRelations(db, value)); const items = cleanValues.map(value => ({ id: crypto.randomUUID(), ...value, updatedAt: new Date().toISOString() })); db.items.unshift(...items); return items; }); return send(res, 201, items); }

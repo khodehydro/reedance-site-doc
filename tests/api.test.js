@@ -12,6 +12,15 @@ test('content CRUD and atomic import validation', async () => {
  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
  const base = `http://127.0.0.1:${server.address().port}`;
  const request = async (url, method='GET', data) => { const r = await fetch(base+url, {method, headers:{'content-type':'application/json'}, body:data===undefined?undefined:JSON.stringify(data)}); return [r.status, await r.json()]; };
+ assert.deepEqual(await request('/api/users'), [200, []]);
+ let [userStatus, user] = await request('/api/users','POST',{displayName:'کاربر',username:'example',phone:'۰۹۱۲۱۲۳۴۵۶۷',role:'teacher',membership:'premium',source:'signup'});
+ assert.equal(userStatus,201); assert.equal(user.phone,'+989121234567'); assert.equal(user.source,'manual');
+ [userStatus] = await request('/api/users','POST',{displayName:'دیگری',username:'other',phone:'+989121234567'}); assert.equal(userStatus,400);
+ [userStatus] = await request('/api/users','POST',{displayName:'دیگری',username:'EXAMPLE',phone:'09121111111'}); assert.equal(userStatus,400);
+ [userStatus] = await request('/api/users','POST',{displayName:'دیگری',username:'other',phone:'no'}); assert.equal(userStatus,400);
+ [userStatus,user] = await request('/api/users/'+user.id,'PUT',{displayName:'نام جدید',username:'example',phone:'09121234567',role:'content_manager',membership:'normal',source:'signup'}); assert.equal(userStatus,200); assert.equal(user.source,'manual'); assert.equal(user.role,'content_manager');
+ [userStatus] = await request('/api/users/'+user.id,'DELETE'); assert.equal(userStatus,200);
+ assert.deepEqual(await request('/api/users'), [200, []]);
  assert.deepEqual(await request('/api/content'), [200, []]);
  let [status, item] = await request('/api/content','POST',{type:'songs',title:'آهنگ',access:'premium'}); assert.equal(status,201); assert.equal(item.status,'draft');
  [status] = await request('/api/content/'+item.id,'PUT',{type:'songs',title:'ویرایش',status:'published',access:'free'}); assert.equal(status,200);
