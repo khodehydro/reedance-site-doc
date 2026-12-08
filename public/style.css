@@ -128,3 +128,5 @@ dialog ::-webkit-scrollbar-corner, dialog::-webkit-scrollbar-corner {
 .nested-table-editor{grid-column:1/-1;margin:12px 0;padding:12px;border:1px solid var(--border,#d9e0ea);border-radius:10px}.nested-table-editor .table-wrap{margin:12px 0}.nested-table-editor td,.nested-table-editor th{min-width:160px;vertical-align:top}.nested-table-editor input:not([type=checkbox]){width:100%}.table-cell-dual{display:grid;gap:6px;min-width:160px}
 .thread-child{margin-inline-start:18px;padding-inline-start:12px;border-inline-start:2px solid var(--border,#cbd5e1)}#comment-thread-list{display:grid;gap:10px}.thread-node>.moderation-card{margin-bottom:10px}#comment-reply textarea{width:100%;resize:vertical}
 .uicon-download{mask-image:url("/icons/lucide/download.svg");-webkit-mask-image:url("/icons/lucide/download.svg")}
+
+.profile-info{min-width:0;flex:1}.profile-info strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.profile-logout{padding:7px 10px;flex:none}@media(max-width:680px){.sidebar .profile{display:flex;margin-top:10px;padding:10px 3px 0}.sidebar .profile-info{flex:1}}
