@@ -1,0 +1,4 @@
+// This builds an immutable test-only copy from an existing staging import.
+const {Pool}=require('pg');
+const {createCatalogPreview}=require('../db/catalog-preview');
+(async()=>{if(process.argv.slice(2).join(' ')!=='--confirm-test-database')throw Error('Use a dedicated test database and pass --confirm-test-database');if(!process.env.PGDATABASE||!process.env.PGUSER)throw Error('Set PGDATABASE and PGUSER for the test database');const pool=new Pool({max:1,connectionTimeoutMillis:5000});let client;try{client=await pool.connect();const result=await createCatalogPreview(client);console.log(`Test-only catalog preview created: ${result.items} published items; revision ${result.version}`)}finally{client?.release();await pool.end()}})().catch(e=>{console.error('Catalog preview failed:',e.message);process.exitCode=1});

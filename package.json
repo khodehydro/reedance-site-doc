@@ -12,7 +12,8 @@
     "test:browser": "node scripts/browser-smoke.js",
     "backup:create": "node scripts/backup.js create",
     "backup:verify": "node scripts/backup.js verify",
-    "db:stage-import": "node scripts/postgres-stage-import.js"
+    "db:stage-import": "node scripts/postgres-stage-import.js",
+    "db:catalog-preview": "node scripts/postgres-catalog-preview.js"
   },
   "engines": {
     "node": ">=20.9"
