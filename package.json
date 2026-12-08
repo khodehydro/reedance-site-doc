@@ -14,7 +14,8 @@
     "backup:verify": "node scripts/backup.js verify",
     "db:stage-import": "node scripts/postgres-stage-import.js",
     "db:catalog-preview": "node scripts/postgres-catalog-preview.js",
-    "backup:restore": "node scripts/restore-backup.js"
+    "backup:restore": "node scripts/restore-backup.js",
+    "db:init-experimental": "node scripts/postgres-init-experimental.js"
   },
   "engines": {
     "node": ">=20.9"

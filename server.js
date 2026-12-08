@@ -29,7 +29,11 @@ const contentLanguages = new Set(['en','tr','es','ko','de','fr','ru']);
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml' };
 let writeQueue = Promise.resolve();
 const requestContext = new AsyncLocalStorage();
-async function read() { try { return JSON.parse(await fs.readFile(DATA, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return { items: [] }; throw e; } }
+const storageMode=process.env.REEDANCE_STORAGE||'file';
+if(!['file','postgres-experimental'].includes(storageMode))throw Error('Unsupported REEDANCE_STORAGE');
+if(storageMode==='postgres-experimental'&&(!process.env.PGDATABASE||!process.env.PGUSER))throw Error('Experimental PostgreSQL requires PGDATABASE and PGUSER');
+const pgStore=storageMode==='postgres-experimental'?require('./db/snapshot-store').createSnapshotStore(new (require('pg').Pool)({max:4,connectionTimeoutMillis:5000})):null;
+async function read() { if(pgStore)return pgStore.read(); try { return JSON.parse(await fs.readFile(DATA, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return { items: [] }; throw e; } }
 const adminAuth=createAdminAuth({read});
 const limitRequest=rateLimiter();
 function send(res, code, body) { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosiff' }); res.end(JSON.stringify(body)); }
@@ -113,7 +117,11 @@ async function validateContent(db,item){
  return {errors,warnings};
 }
 const workflowTransitions={submit:{draft:'review'},approve:{review:'approved'},reject:{review:'draft',approved:'draft'},publish:{approved:'published'},unpublish:{published:'draft'}};
-function mutate(fn) { const next = writeQueue.then(async () => { const db = await read(); const context=requestContext.getStore();if(context?.req.admin&&!context.testActor){const current=await adminAuth.session(context.req);if(!current||current.id!==context.req.admin.id||current.role!==context.req.admin.role)throw new Error('دسترسی مدیر تغییر کرده است؛ دوباره وارد شوید')} const result = await fn(db); await fs.mkdir(path.dirname(DATA), { recursive: true }); const tmp = DATA + '.' + crypto.randomUUID() + '.tmp'; await fs.writeFile(tmp, JSON.stringify(db, null, 2), {mode:0o600}); await fs.rename(tmp, DATA); return result; }); writeQueue = next.catch(() => {}); return next; }
+function mutate(fn) { const next = writeQueue.then(async () => {
+ const apply=async db=>{const context=requestContext.getStore();if(context?.req.admin&&!context.testActor){const current=await adminAuth.session(context.req);if(!current||current.id!==context.req.admin.id||current.role!==context.req.admin.role)throw new Error('دسترسی مدیر تغییر کرده است؛ دوباره وارد شوید')}return fn(db)};
+ if(pgStore)return pgStore.mutate(apply);
+ const db=await read(),result=await apply(db);await fs.mkdir(path.dirname(DATA),{recursive:true});const tmp=DATA+'.'+crypto.randomUUID()+'.tmp';await fs.writeFile(tmp,JSON.stringify(db,null,2),{mode:0o600});await fs.rename(tmp,DATA);return result;
+ });writeQueue=next.catch(()=>{});return next; }
 const phoneAuth = createPhoneAuth({ normalizePhone, getProvider: async () => (await read()).smsProvider || 'smsir', createUser: async phone => mutate(db => {
  db.users ||= []; let user=db.users.find(x=>x.phone===phone);
  if (user && user.source !== 'signup') throw new Error('این حساب نیاز به بررسی دارد');
@@ -251,6 +259,6 @@ async function handleRequest(req, res, options = {}) {
   const data = await fs.readFile(full); res.writeHead(200, {'Content-Type': mime[path.extname(full)] || 'application/octet-stream', 'X-Content-Type-Options':'nosniff'}); res.end(data);
  } catch (e) { if (e.code === 'ENOENT') return send(res, 404, {error:'پیدا نشد'}); console.error(e); return send(res, 400, {error: e.message || 'خطا'}); }
 }
-if (require.main === module) { const server=http.createServer(handler); server.requestTimeout=0; server.listen(process.env.PORT || 3000, '0.0.0.0', () => console.log('Reedance panel listening on port ' + (process.env.PORT || 3000))); }
+if (require.main === module) { (async()=>{if(pgStore){await pgStore.read();console.warn('Experimental PostgreSQL storage: single process only; not production-ready.')}const server=http.createServer(handler);server.requestTimeout=0;server.listen(process.env.PORT || 3000,'0.0.0.0',()=>console.log('Reedance panel listening on port '+(process.env.PORT || 3000)))})().catch(async error=>{console.error('Storage startup failed:',error.message);if(pgStore)await pgStore.close();process.exitCode=1}) }
 const testHandler=(req,res)=>handler(req,res,{testActor:{id:'test-admin',role:'owner',displayName:'Test'}});
 module.exports = { handler, testHandler, clean, premiumEnd, bannerStatus, jalaliDay };

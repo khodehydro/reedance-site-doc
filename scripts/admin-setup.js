@@ -1,3 +1,4 @@
+if(process.env.REEDANCE_STORAGE&&process.env.REEDANCE_STORAGE!=='file'){console.error('This command only supports file storage; do not use with PostgreSQL.');process.exit(1)}
 // Run with the panel stopped. Password input is read in the local terminal, never from arguments.
 const {StringDecoder}=require('node:string_decoder');const fs=require('node:fs/promises');const path=require('node:path');const crypto=require('node:crypto');const readline=require('node:readline');const {hashPassword}=require('../admin-auth');const {existingUserSetupMode}=require('../admin-bootstrap');
 const file=process.env.DATA_FILE||path.join(__dirname,'..','data','content.json');
