@@ -260,3 +260,5 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
  .sticky-header-content{flex:1;min-width:0}
  .mobile-sign-out{display:flex}
 }
+/* The interface language switch lives alongside the account settings. */
+.site-language-choice{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:#215ab0;font-size:11px;font-weight:700}
