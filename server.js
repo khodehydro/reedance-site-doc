@@ -1,7 +1,8 @@
 const {cleanReady,resolveReady,checkReadyRelations}=require('./ready-content');
 const {validDisplayVersion,validCoverDimensions}=require('./pack-constraints');
 // Local development prototype. Admin authentication is experimental; do not expose in production.
-const http = require('node:http');
+const {createServer,listenPort,installShutdown}=require('./server-runtime');
+const {readJson}=require('./request-json');
 const fs = require('node:fs/promises');
 const streamFs = require('node:fs');
 const { Transform } = require('node:stream');
@@ -40,8 +41,8 @@ function send(res, code, body) { res.writeHead(code, { 'Content-Type': 'applicat
 const {sendCatalog}=require('./catalog-response');
 const {paginateCatalog}=require('./catalog-pagination');
 const {projectCatalog}=require('./catalog-projection');
-async function body(req) { let s = ''; for await (const c of req) { s += c; if (Buffer.byteLength(s) > 10 * 1024 * 1024) throw new Error('حجم درخواست بیش از حد مجاز است'); } try { return JSON.parse(s); } catch { throw new Error('JSON معتبر نیست'); } }
-async function optionalBody(req){let s='';for await(const c of req){s+=c;if(Buffer.byteLength(s)>4096)throw new Error('درخواست بیش از حد بزرگ است')}if(!s)return {};try{return JSON.parse(s)}catch{throw new Error('JSON معتبر نیست')}}
+function body(req){return readJson(req,{limit:10*1024*1024})}
+function optionalBody(req){return readJson(req,{limit:4096,optional:true})}
 function clean(input, {allowLegacyLessonLanguage=false}={}) {
  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('داده معتبر نیست');
  const { type, title, subtitle = '', access = 'free', status = 'draft', language = '', description = '', audioUrl = '', audioFileId = '', storyAudioFileId = '', lessonJson = null, sourceDraftJson = null, syncedLyricsJson = null, artistId = '', albumId = '', seasonId = '', imageUrl = '', imageFileId = '' } = input;
@@ -141,6 +142,8 @@ function handler(req,res,options={}){return requestContext.run({req,testActor:op
 async function handleRequest(req, res, options = {}) {
  try {
   const url = new URL(req.url, 'http://localhost');
+  if(req.method==='GET'&&url.pathname==='/health/live')return send(res,200,{status:'ok'});
+  if(req.method==='GET'&&url.pathname==='/health/ready'){try{const db=await read();if(!db||typeof db!=='object'||Array.isArray(db)||!Array.isArray(db.items))throw Error('Invalid data');return send(res,200,{status:'ready'})}catch{return send(res,503,{status:'unavailable'})}}
   if(url.pathname==='/analytics/opt-out'&&req.method==='POST'){const token=visitorCookie(req);if(token)await mutate(db=>{if(db.analyticsSecret)for(const [id,stats] of Object.entries(db.bannerAnalytics||{}))if(stats.visitors)delete stats.visitors[visitorHash(db.analyticsSecret,token,id)]});res.setHeader('Set-Cookie',`rd_visitor=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${process.env.ADMIN_SECURE_COOKIE==='1'?'; Secure':''}`);res.writeHead(204,{'Cache-Control':'no-store'});return res.end()}
   const eventMatch=url.pathname.match(/^\/(r|v)\/([a-f0-9-]{36})$/);
   if(eventMatch&&req.method==='GET'){
@@ -257,8 +260,8 @@ async function handleRequest(req, res, options = {}) {
   const full = path.resolve(ROOT, 'public', '.' + file);
   if (!full.startsWith(path.join(ROOT, 'public') + path.sep)) return send(res, 403, {error:'دسترسی مجاز نیست'});
   const data = await fs.readFile(full); res.writeHead(200, {'Content-Type': mime[path.extname(full)] || 'application/octet-stream', 'X-Content-Type-Options':'nosniff'}); res.end(data);
- } catch (e) { if (e.code === 'ENOENT') return send(res, 404, {error:'پیدا نشد'}); console.error(e); return send(res, 400, {error: e.message || 'خطا'}); }
+ } catch (e) { if (e.code === 'ENOENT') return send(res, 404, {error:'پیدا نشد'}); if(e.status===413||e.status===415){res.setHeader('Connection','close');return send(res,e.status,{error:e.message})} if(e.status===400)return send(res,400,{error:e.message}); console.error(e); return send(res, 400, {error: e.message || 'خطا'}); }
 }
-if (require.main === module) { (async()=>{if(pgStore){await pgStore.read();console.warn('Experimental PostgreSQL storage: single process only; not production-ready.')}const server=http.createServer(handler);server.requestTimeout=0;server.listen(process.env.PORT || 3000,'0.0.0.0',()=>console.log('Reedance panel listening on port '+(process.env.PORT || 3000)))})().catch(async error=>{console.error('Storage startup failed:',error.message);if(pgStore)await pgStore.close();process.exitCode=1}) }
+if (require.main === module) { (async()=>{const port=listenPort(process.env.PORT);if(pgStore){await pgStore.read();console.warn('Experimental PostgreSQL storage: single process only; not production-ready.')}const server=createServer(handler);installShutdown(server,async()=>{if(pgStore)await pgStore.close()});server.on('error',async error=>{console.error('Server failed:',error.message);if(pgStore)await pgStore.close();process.exitCode=1});server.listen(port,'0.0.0.0',()=>console.log('Reedance panel listening on port '+server.address().port))})().catch(async error=>{console.error('Storage startup failed:',error.message);if(pgStore)await pgStore.close();process.exitCode=1}) }
 const testHandler=(req,res)=>handler(req,res,{testActor:{id:'test-admin',role:'owner',displayName:'Test'}});
 module.exports = { handler, testHandler, clean, premiumEnd, bannerStatus, jalaliDay, closeStorage:()=>pgStore?.close() };
