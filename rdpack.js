@@ -1,3 +1,4 @@
+const {validDisplayVersion,validCoverDimensions}=require('./pack-constraints');
 // Offline artifact construction prototype. Do not expose as a release endpoint without
 // durable version coordination, authorization, artifact storage and Android installation tests.
 const crypto=require('node:crypto');
@@ -18,7 +19,7 @@ async function audioInfo(bytes){
 function assertMedia(declared,actual,prefix){if(!declared||declared.path!==prefix+'.'+actual.ext||declared.mimeType!==actual.mimeType||declared.sha256!==actual.sha256)throw Error(prefix+' media metadata mismatch');if(actual.durationMs!==undefined&&Math.abs(declared.durationMs-actual.durationMs)>1000)throw Error(prefix+' media duration mismatch')}
 async function buildSongPack({lesson,audio,cover,story,versionCode,displayVersion='1.0.0',releasedAt=new Date().toISOString()}){
  if(!Number.isInteger(versionCode)||versionCode<1||versionCode>2147483647)throw Error('invalid content version');
- if(!/^\d+\.\d+\.\d+$/.test(displayVersion))throw Error('invalid display version');
+ if(!validDisplayVersion(displayVersion))throw Error('invalid display version');
  if(typeof releasedAt!=='string'||!Number.isFinite(Date.parse(releasedAt))||new Date(releasedAt).toISOString()!==releasedAt)throw Error('invalid release date');
  const errors=contract.validateLessonStructure(lesson).filter(i=>i.severity==='error');if(errors.length)throw Error('lesson structure: '+errors.map(e=>`${e.path} ${e.message}`).slice(0,6).join('; '));
  const lessonBytes=Buffer.from(JSON.stringify(lesson,null,2));if(lessonBytes.length>4*1024*1024)throw Error('lesson exceeds 4 MiB');
@@ -31,7 +32,7 @@ async function buildSongPack({lesson,audio,cover,story,versionCode,displayVersio
  if(Boolean(lesson.media.storyAudio)!==Boolean(story))throw Error('story audio presence mismatch');
  if(story){const info=await audioInfo(story);assertMedia(lesson.media.storyAudio,info,'story');entries.push({name:lesson.media.storyAudio.path,data:story,compress:true})}
  if(Boolean(lesson.media.cover)!==Boolean(cover))throw Error('cover presence mismatch');
- if(cover){const image=sharp(cover,{limitInputPixels:40000000,failOn:'warning'});const metadata=await image.metadata();const kind={jpeg:['jpg','image/jpeg'],png:['png','image/png'],webp:['webp','image/webp']}[metadata.format];if(!kind||!metadata.width||!metadata.height)throw Error('invalid cover');await image.resize(1,1).raw().toBuffer();assertMedia(lesson.media.cover,{ext:kind[0],mimeType:kind[1],sha256:hash(cover)},'cover');entries.push({name:lesson.media.cover.path,data:cover,compress:true})}
+ if(cover){const image=sharp(cover,{limitInputPixels:40000000,failOn:'warning'});const metadata=await image.metadata();const kind={jpeg:['jpg','image/jpeg'],png:['png','image/png'],webp:['webp','image/webp']}[metadata.format];if(!kind||!validCoverDimensions(metadata))throw Error('invalid cover');await image.resize(1,1).raw().toBuffer();assertMedia(lesson.media.cover,{ext:kind[0],mimeType:kind[1],sha256:hash(cover)},'cover');entries.push({name:lesson.media.cover.path,data:cover,compress:true})}
  // Android rejects non-JSON entries with a compression ratio above 100:1.
  // STORE very compressible media rather than emitting a pack the installer rejects.
  let zip=primitives.buildZip(entries);const end=zip.length-22;if(zip.readUInt32LE(end)!==0x06054b50||zip.readUInt16LE(end+20)!==0)throw Error('unexpected ZIP layout');let pos=zip.readUInt32LE(end+16);const count=zip.readUInt16LE(end+10);let rebuild=false;for(let i=0;i<count;i++){if(zip.readUInt32LE(pos)!==0x02014b50)throw Error('unexpected ZIP directory');const compressed=zip.readUInt32LE(pos+20),size=zip.readUInt32LE(pos+24),nameLength=zip.readUInt16LE(pos+28),extraLength=zip.readUInt16LE(pos+30),commentLength=zip.readUInt16LE(pos+32),name=zip.subarray(pos+46,pos+46+nameLength).toString('ascii');const entry=entries.find(e=>e.name===name);if(!entry)throw Error('unexpected ZIP entry');if(name!=='lesson.json'&&size>compressed*100){entry.compress=false;rebuild=true}pos+=46+nameLength+extraLength+commentLength}if(rebuild)zip=primitives.buildZip(entries);
