@@ -18,7 +18,12 @@ test('content CRUD and atomic import validation', async () => {
  [status] = await request('/api/import','POST',[{type:'artists',title:'Artist'},{type:'wrong',title:'Invalid'}]); assert.equal(status,400);
  let [, list] = await request('/api/content'); assert.equal(list.length,1); assert.equal(list[0].title,'ویرایش');
  [status] = await request('/api/import','POST',[{type:'artists',title:'Artist'},{type:'albums',title:'Album'}]); assert.equal(status,201);
- [status, item] = await request('/api/content/'+item.id,'PUT',{type:'songs',title:'Song',language:'tr',audioUrl:'https://example.com/song.mp3',lessonJson:{songId:'song',lyrics:[]}}); assert.equal(status,200); assert.equal(item.language,'tr'); assert.equal(item.lessonJson.songId,'song'); assert.equal(item.audioUrl,'https://example.com/song.mp3');
+ [, list] = await request('/api/content'); const artist = list.find(x => x.type === 'artists'); const album = list.find(x => x.type === 'albums');
+ [status, item] = await request('/api/content/'+item.id,'PUT',{type:'songs',title:'Song',language:'tr',artistId:artist.id,albumId:album.id,audioUrl:'https://example.com/song.mp3',lessonJson:{songId:'song',lyrics:[]}}); assert.equal(status,200); assert.equal(item.language,'tr'); assert.equal(item.artistId,artist.id); assert.equal(item.albumId,album.id); assert.equal(item.lessonJson.songId,'song'); assert.equal(item.audioUrl,'https://example.com/song.mp3');
+ [status] = await request('/api/content/'+artist.id,'DELETE'); assert.equal(status,400);
+ [status] = await request('/api/content/'+album.id,'PUT',{type:'artists',title:'Changed'}); assert.equal(status,400);
+ [status] = await request('/api/content','POST',{type:'songs',title:'Bad',artistId:album.id}); assert.equal(status,400);
+ [status] = await request('/api/import','POST',[{type:'songs',title:'Bad',albumId:artist.id}]); assert.equal(status,400);
  [status] = await request('/api/content/'+item.id,'PUT',{type:'songs',title:'Song',language:'fa'}); assert.equal(status,400);
  [status] = await request('/api/content/'+item.id,'PUT',{type:'songs',title:'Song',audioUrl:'javascript:alert(1)'}); assert.equal(status,400);
  [status] = await request('/api/content/'+item.id,'PUT',{type:'songs',title:'Song',lessonJson:[]}); assert.equal(status,400);
