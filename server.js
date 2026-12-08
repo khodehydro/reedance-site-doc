@@ -6,7 +6,7 @@ const crypto = require('node:crypto');
 const ROOT = __dirname;
 const DATA = process.env.DATA_FILE || path.join(ROOT, 'data', 'content.json');
 const types = ['artists', 'albums', 'songs', 'seasons', 'lessons'];
-const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.woff2': 'font/woff2' };
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml' };
 let writeQueue = Promise.resolve();
 async function read() { try { return JSON.parse(await fs.readFile(DATA, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return { items: [] }; throw e; } }
 function send(res, code, body) { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosiff' }); res.end(JSON.stringify(body)); }
