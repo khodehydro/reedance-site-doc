@@ -154,3 +154,10 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
 .premium-header .premium-header-icon{width:28px;height:28px;border-radius:50%;background:#fff3d2;color:#a16c12}.premium-header strong{font-size:12px;line-height:1;white-space:nowrap}.premium-header>.app-icon:last-child{color:#aa9160}
 [dir="rtl"] .premium-header{padding:4px 5px 4px 12px}
 @media(max-width:1024px){.premium-header{height:36px;gap:6px;padding:4px 10px 4px 4px}.premium-header .premium-header-icon{width:26px;height:26px}.premium-header strong{font-size:11px}[dir="rtl"] .premium-header{padding:4px 4px 4px 10px}}
+/* Let search fill the space between the greeting and header actions on desktop. */
+@media(min-width:1025px){
+ .content>header{flex-wrap:nowrap;gap:24px}
+ .content>header h1{flex:none;white-space:nowrap}
+ .content>header>.search{flex:1;width:auto;min-width:100px}
+ .header-actions{flex:none;flex-wrap:nowrap}
+}
