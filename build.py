@@ -21,16 +21,9 @@ FA = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 def fa(n): return str(n).translate(FA)
 
 PALETTE = [
-    "linear-gradient(150deg,#0e7c66,#0a4d40)",
-    "linear-gradient(150deg,#7c3aed,#3b1470)",
-    "linear-gradient(150deg,#d97706,#92400e)",
-    "linear-gradient(150deg,#2563eb,#1e3a8a)",
-    "linear-gradient(150deg,#db2777,#831843)",
-    "linear-gradient(150deg,#0891b2,#164e63)",
-    "linear-gradient(150deg,#65a30d,#365314)",
-    "linear-gradient(150deg,#ea580c,#7c2d12)",
-    "linear-gradient(150deg,#4f46e5,#312e81)",
-    "linear-gradient(150deg,#0d9488,#134e4a)",
+    "#00C853", "#FF2E88", "#FFB300", "#2979FF", "#7C4DFF",
+    "#00B8D4", "#76FF03", "#FF6D00", "#651FFF", "#00BFA5",
+    "#F50057", "#6200EA", "#304FFE", "#00E676", "#FF9100",
 ]
 def color_for(slug): return PALETTE[sum(ord(c) for c in slug) % len(PALETTE)]
 
@@ -101,18 +94,39 @@ def featured(b, base, kicker="پیشنهاد چکیدا"):
     </div></div></section>'''
 
 def header(base):
-    return f'''<header class="topbar"><div class="container">
-      <button class="icon-btn burger" id="burger" aria-label="منو">☰</button>
+    return f'''<div class="topbar-mini"><div class="container">
+      <div class="tm-left">
+        <a href="{base}/account/log-in/" class="tm-link">ورود / ثبت‌نام</a>
+        <span class="tm-sep">|</span>
+        <a class="tm-buy" href="{base}/subscription/">خرید اشتراک</a>
+      </div>
+      <div class="spacer"></div>
+      <a class="logo-mini" href="{base}/">{BRAND}<span class="dot"></span> <span style="font-size:12px;font-weight:400;opacity:.85">chekida.com</span></a>
+    </div></div>
+    <header class="topbar"><div class="container">
       <a class="logo" href="{base}/">{BRAND}<span class="dot"></span></a>
       <div class="searchbox">
         <span class="sicon">⌕</span>
-        <input id="searchInput" type="text" placeholder="جستجو در کتاب‌ها و نویسندگان…" autocomplete="off">
+        <input id="searchInput" type="text" placeholder="کتاب یا نویسنده ی موردنظرت رو جستجو کن" autocomplete="off">
         <div class="search-results" id="searchResults"></div>
+      </div>
+      <div class="nav-chips">
+        <a href="{base}/categories/">همه دسته‌ها</a><span class="sep">|</span>
+        <a href="{base}/categories/">به صفحه کتاب‌ها</a><span class="sep">|</span>
+        <a href="{base}/more/free-books/">صدت‌های رایگان</a><span class="sep">|</span>
+        <a href="{base}/categories/">کسب و کار</a><span class="sep">|</span>
+        <a href="{base}/categories/">تاریخی</a><span class="sep">|</span>
+        <a href="{base}/categories/">توسعه فردی</a><span class="sep">|</span>
+        <a href="{base}/categories/">روانشناسی</a><span class="sep">|</span>
+        <a href="{base}/categories/">سیاسی</a><span class="sep">|</span>
+        <a href="{base}/categories/">فلسفی</a>
       </div>
       <div class="header-actions">
         <a class="icon-btn" href="{base}/favorites/" aria-label="علاقه‌مندی‌ها">♡<span class="badge fav-badge">۰</span></a>
-        <a class="btn btn-ghost" href="{base}/account/log-in/"><span>ورود / ثبت‌نام</span></a>
-        <a class="btn btn-primary" href="{base}/subscription/">اشتراک {BRAND}</a>
+        <a class="icon-btn" href="{base}/download/" aria-label="دانلود">⬇</a>
+        <a class="icon-btn" href="{base}/subscription/" aria-label="اشتراک">💎</a>
+        <a class="icon-btn" href="{base}/account/log-in/" aria-label="ورود">👤</a>
+        <a class="btn btn-pink" href="{base}/subscription/"><span>اشتراک {BRAND}</span></a>
       </div>
     </div></header>
     <nav id="mobileMenu" style="display:none;border-bottom:1px solid var(--line);background:#fff;padding:10px 20px">
