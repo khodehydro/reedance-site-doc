@@ -63,6 +63,15 @@ test('content CRUD and atomic import validation', async () => {
  [, list] = await request('/api/content'); assert.equal(list.find(x=>x.id===item.id).lessonJson.unknown.x,1);
  [status] = await request('/api/content/'+item.id,'DELETE'); assert.equal(status,200);
  [, list] = await request('/api/content'); assert.equal(list.length,2);
+ [status] = await request('/api/content','POST',{type:'lessons',title:'Missing season'});assert.equal(status,400);
+ [status] = await request('/api/content','POST',{type:'lessons',title:'Wrong season',seasonId:artist.id});assert.equal(status,400);
+ let [,season]=await request('/api/content','POST',{type:'seasons',title:'Season'});
+ let [,lesson]=await request('/api/content','POST',{type:'lessons',title:'Lesson',seasonId:season.id});assert.equal(lesson.seasonId,season.id);
+ [status,lesson]=await request('/api/content/'+lesson.id,'PUT',{type:'lessons',title:'Edited'});assert.equal(status,200);assert.equal(lesson.seasonId,season.id);
+ [status]=await request('/api/content/'+season.id,'DELETE');assert.equal(status,400);
+ [status]=await request('/api/content/'+season.id,'PUT',{type:'albums',title:'Wrong type'});assert.equal(status,400);
+ [status]=await request('/api/content/'+lesson.id,'DELETE');assert.equal(status,200);
+ [status]=await request('/api/content/'+season.id,'DELETE');assert.equal(status,200);
 });
 
 test('premium calendar month arithmetic and expired periods', () => {
