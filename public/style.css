@@ -134,3 +134,5 @@ dialog ::-webkit-scrollbar-corner, dialog::-webkit-scrollbar-corner {
 #ready-form [hidden]{display:none!important}
 
 .comment-target{display:inline-block;padding:4px 8px;border-radius:6px;background:var(--surface-soft);color:var(--text);font-weight:600}
+
+.ready-language-locked{display:flex;align-items:center;gap:8px;min-height:42px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface-soft);color:var(--muted);font-size:11px}.ready-language-locked img{width:20px;height:20px;object-fit:contain}
