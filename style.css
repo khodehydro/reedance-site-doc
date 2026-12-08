@@ -127,3 +127,24 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
 /* Keep the album strip scrollable without showing a scrollbar. */
 .album-section .album-strip{scrollbar-width:none;-ms-overflow-style:none}.album-section .album-strip::-webkit-scrollbar{display:none;width:0;height:0}
 .site-footer{text-align:center;margin:48px 0 20px;color:#8b8b95;font-size:12px}.site-footer strong{display:inline-block;font-weight:800;letter-spacing:.08em;color:#215ab0;margin-right:3px}.profile-preview-note a{color:#777}
+/* Site language is independent of the music-language filter. */
+.ui-language-toggle{display:grid;place-items:center;width:36px;height:36px;flex:none;background:#fff;border-radius:50%;font-size:12px;font-weight:700;color:#215ab0}.credits-link{padding:0;color:#777;text-decoration:underline;font-size:inherit}.premium-dialog a{color:#215ab0}
+[dir="rtl"] .app{padding-left:28px;padding-right:96px}
+[dir="rtl"] .sidebar{left:auto;right:0;padding:30px 28px 95px 0}
+[dir="rtl"] .player{left:28px;right:96px;direction:ltr}
+[dir="rtl"] .artist,[dir="rtl"] .album,[dir="rtl"] .profile-setting,[dir="rtl"] .premium-header,[dir="rtl"] .language-option{text-align:right}
+[dir="rtl"] .artist .app-icon:last-child,[dir="rtl"] .section-head .app-icon,[dir="rtl"] .profile-setting>.app-icon:last-child,[dir="rtl"] .premium-header>.app-icon:last-child{transform:scaleX(-1)}
+[dir="rtl"] .language-menu{right:auto;left:0}
+[dir="rtl"] .premium-close{right:auto;left:18px}
+[dir="rtl"] .profile-summary{padding-right:0;padding-left:32px}
+[dir="rtl"] .hero-copy{width:62%;margin-right:auto;text-align:right}
+[dir="rtl"] .hero h2,[dir="rtl"] h1{letter-spacing:0;line-height:1.5}
+[dir="rtl"] .site-footer strong{margin-right:0;margin-left:3px}
+@media(max-width:1024px){
+ .ui-language-toggle{grid-column:3;grid-row:3;justify-self:end}
+ .premium-header{grid-column:1 / 3;max-width:100%}
+ [dir="rtl"] .app{padding:0 20px calc(170px + env(safe-area-inset-bottom))}
+ [dir="rtl"] .player{left:50%;right:auto}
+ [dir="rtl"] .language-menu{left:auto;right:0}
+}
+@media(max-width:480px){[dir="rtl"] .app{padding-left:16px;padding-right:16px}[dir="rtl"] .hero-copy{width:72%}[dir="rtl"] .hero h2{margin-top:18px;font-size:18px}}
