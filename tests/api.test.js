@@ -13,6 +13,10 @@ test('content CRUD and atomic import validation', async () => {
  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
  const base = `http://127.0.0.1:${server.address().port}`;
  const request = async (url, method='GET', data) => { const r = await fetch(base+url, {method, headers:{'content-type':'application/json'}, body:data===undefined?undefined:JSON.stringify(data)}); return [r.status, await r.json()]; };
+ let [settingsStatus, settings] = await request('/api/settings/sms'); assert.equal(settingsStatus,200); assert.equal(settings.enabled,false); assert.equal(settings.smsir.keyConfigured,false);
+ [settingsStatus] = await request('/api/settings/sms','PUT',{provider:'melipayamak',apiKey:'not-saved'}); assert.equal(settingsStatus,200);
+ [,settings] = await request('/api/settings/sms'); assert.equal(settings.provider,'melipayamak'); assert.equal(JSON.stringify(settings).includes('not-saved'),false);
+ [settingsStatus] = await request('/api/auth/request-code','POST',{phone:'09121234567'}); assert.equal(settingsStatus,503);
  assert.deepEqual(await request('/api/users'), [200, []]);
  let [userStatus, user] = await request('/api/users','POST',{displayName:'کاربر',username:'example',phone:'۰۹۱۲۱۲۳۴۵۶۷',role:'teacher',membership:'premium',source:'signup'});
  assert.equal(userStatus,201); assert.equal(user.phone,'+989121234567'); assert.equal(user.source,'manual');

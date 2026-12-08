@@ -3,6 +3,8 @@ const http = require('node:http');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const sms = require('./sms');
+const { createPhoneAuth } = require('./phone-auth');
 const ROOT = __dirname;
 const DATA = process.env.DATA_FILE || path.join(ROOT, 'data', 'content.json');
 const types = ['artists', 'albums', 'songs', 'seasons', 'lessons'];
@@ -63,10 +65,25 @@ function ensureUniqueUser(db, user, id) {
 function checkRelations(db, item) { if (item.type !== 'songs') return; for (const [field, type] of [['artistId', 'artists'], ['albumId', 'albums']]) if (item[field] && !db.items.some(x => x.id === item[field] && x.type === type)) throw new Error(type === 'artists' ? 'آرتیست انتخاب‌شده وجود ندارد' : 'آلبوم انتخاب‌شده وجود ندارد'); }
 function isReferenced(db, id) { return db.items.some(x => x.type === 'songs' && (x.artistId === id || x.albumId === id)); }
 function mutate(fn) { const next = writeQueue.then(async () => { const db = await read(); const result = fn(db); await fs.mkdir(path.dirname(DATA), { recursive: true }); const tmp = DATA + '.' + crypto.randomUUID() + '.tmp'; await fs.writeFile(tmp, JSON.stringify(db, null, 2)); await fs.rename(tmp, DATA); return result; }); writeQueue = next.catch(() => {}); return next; }
+const phoneAuth = createPhoneAuth({ normalizePhone, getProvider: async () => (await read()).smsProvider || 'smsir', createUser: async phone => mutate(db => {
+ db.users ||= []; let user=db.users.find(x=>x.phone===phone);
+ if (user && user.source !== 'signup') throw new Error('این حساب نیاز به بررسی دارد');
+ if (!user) { const id=crypto.randomUUID(); user={id,phone,displayName:'کاربر جدید',username:'u_'+id.replace(/-/g,'').slice(0,20),role:'user',source:'signup',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};db.users.unshift(user); }
+ return user;
+}) });
 async function handler(req, res) {
  try {
   const url = new URL(req.url, 'http://localhost');
   if (url.pathname.startsWith('/api/')) {
+   if (req.method === 'GET' && url.pathname === '/api/settings/sms') { await writeQueue; const provider=(await read()).smsProvider || 'smsir'; const c=sms.config(); return send(res,200,{provider,enabled:process.env.ENABLE_EXPERIMENTAL_PHONE_AUTH==='1',smsir:{ready:sms.ready('smsir',c),templateId:c.smsir.templateId,parameter:c.smsir.parameter,keyConfigured:!!c.smsir.key},melipayamak:{ready:sms.ready('melipayamak',c),usernameConfigured:!!c.melipayamak.username,keyConfigured:!!c.melipayamak.key,sender:c.melipayamak.from}}); }
+   if (req.method === 'PUT' && url.pathname === '/api/settings/sms') { const input=await body(req); if(!['smsir','melipayamak'].includes(input?.provider))throw new Error('سرویس پیامک معتبر نیست'); await mutate(db=>{db.smsProvider=input.provider});return send(res,200,{ok:true}); }
+   if (url.pathname.startsWith('/api/auth/')) {
+    if(process.env.ENABLE_EXPERIMENTAL_PHONE_AUTH !== '1') return send(res,503,{error:'ثبت‌نام آزمایشی فعال نیست'});
+    if(req.method==='POST'&&url.pathname==='/api/auth/request-code'){const input=await body(req);return send(res,200,await phoneAuth.request(input?.phone,req.socket.remoteAddress||'unknown'));}
+    if(req.method==='POST'&&url.pathname==='/api/auth/verify-code'){const input=await body(req);try{return send(res,200,await phoneAuth.verify(input?.phone,input?.code))}catch{return send(res,400,{error:'تأیید کد یا ورود ناموفق بود'})}}
+    if(req.method==='GET'&&url.pathname==='/api/auth/me'){const token=(req.headers.authorization||'').match(/^Bearer ([A-Za-z0-9_-]+)$/)?.[1];const session=phoneAuth.session(token);if(!session)return send(res,401,{error:'نشست نامعتبر است'});await writeQueue;const user=(await read()).users?.find(u=>u.id===session.userId);return user?send(res,200,{id:user.id,displayName:user.displayName,phone:user.phone}):send(res,401,{error:'نشست نامعتبر است'});}
+    return send(res,404,{error:'مسیر پیدا نشد'});
+   }
    if (req.method === 'GET' && url.pathname === '/api/users') { await writeQueue; return send(res, 200, (await read()).users || []); }
    if (req.method === 'POST' && url.pathname === '/api/users') { const value = cleanUser(await body(req)); const user = await mutate(db => { db.users ||= []; ensureUniqueUser(db,value); const user = {id:crypto.randomUUID(), ...value, source:'manual', createdAt:new Date().toISOString(), updatedAt:new Date().toISOString()}; db.users.unshift(user); return user; }); return send(res,201,user); }
    if (req.method === 'POST' && url.pathname === '/api/users/premium-bulk') { const input=await body(req); const ids=input?.ids; const duration=input?.duration; if(!Array.isArray(ids)||ids.length<1||ids.length>1000||ids.some(id=>typeof id!=='string'||!/^[a-f0-9-]+$/.test(id))||new Set(ids).size!==ids.length) throw new Error('فهرست کاربران معتبر نیست'); const result=await mutate(db=>{const now=new Date();const end=premiumEnd(null,duration,now);const users=ids.map(id=>(db.users||[]).find(u=>u.id===id));if(users.some(u=>!u)) throw new Error('یک یا چند کاربر پیدا نشد');if(users.some(u=>hasPremium(u,now))) throw new Error('یک یا چند کاربر از قبل پریمیوم هستند');for(const u of users){u.premiumUntil=end;u.updatedAt=now.toISOString()}return users});return send(res,200,result); }
