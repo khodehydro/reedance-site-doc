@@ -205,3 +205,5 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
 .footer-social a,.footer-social button{width:100%;min-width:0;min-height:40px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;border:1px solid #edf0f4;border-radius:10px;background:#f7f7fa;color:#344154;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap}
 .footer-social a:hover{background:#edf3fc;color:#215ab0}.footer-social button:disabled{color:#9099a4;cursor:not-allowed}
 @media(max-width:480px){.footer-social{padding:14px}.footer-social h3{font-size:12px}.footer-social a,.footer-social button{font-size:11px}}
+/* Premium songs are marked beside their title, in either writing direction. */
+.song-title{display:flex;align-items:center;gap:6px;min-width:0;margin-top:8px}.song-title strong{min-width:0;margin-top:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.song-premium-crown{display:inline-flex;flex:none;align-items:center;color:#d69b1f}
