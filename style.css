@@ -72,3 +72,45 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
  .sidebar .navbottom{margin-top:auto}
  .content>header{margin:0 0 4px;padding:18px 0 16px}
 }
+
+/* Phone and tablet layout, inspired by the Android app's centered header,
+   floating three-destination navigation and compact player. */
+.mobile-brand,.mobile-navigation,.mobile-utility{display:none}
+@media(max-width:1024px){
+ .app{display:block;padding:0 20px calc(170px + env(safe-area-inset-bottom));min-height:100vh}
+ .sidebar{display:none}
+ .content{display:block;width:100%;min-width:0}
+ .content>header{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:10px;position:sticky;top:0;z-index:25;margin:0 0 16px;padding:12px 0 14px;background:#f2f2f7}
+ .content>header h1{display:none}
+ .mobile-brand{display:block;grid-column:2;grid-row:1;text-align:center;font-family:Estedad,Arial,sans-serif;font-size:21px;font-weight:800;line-height:1.2;color:#171719}
+ .header-actions{display:contents}
+ .language-picker{grid-column:1;grid-row:1;order:initial}
+ .language-trigger{height:40px;width:40px;justify-content:center;padding:0;background:transparent}
+ .language-trigger>.app-icon{display:none}
+ .language-trigger .flag-circle{width:32px;height:32px}
+ .language-menu{left:0;right:auto;max-height:min(65vh,440px);overflow-y:auto}
+ .profile{display:flex;grid-column:3;grid-row:1;justify-self:end;width:40px;height:40px;padding:2px;background:transparent}
+ .profile img{width:36px;height:36px}.profile .app-icon{display:none}
+ .search{grid-column:1 / -1;grid-row:2;order:initial;position:static!important;width:100%!important;height:42px;padding:0 14px;background:#fff;box-shadow:none!important}
+ .search input{font-size:14px}
+ .premium-header{grid-column:1 / 3;grid-row:3;order:initial;justify-self:start;height:36px;padding-right:12px}
+ .premium-header small{display:none}.premium-header-icon{width:27px;height:27px}.premium-header strong{font-size:11px}
+ .mobile-utility{display:flex;grid-column:3;grid-row:3;justify-self:end;gap:6px}
+ .mobile-utility button{width:34px;height:34px;display:grid;place-items:center;background:#fff;border-radius:50%}
+ .top{display:block}.hero{height:clamp(240px,42vw,340px);border-radius:28px}.hero-copy{padding:24px}.hero h2{font-size:clamp(21px,3.4vw,26px);margin:36px 0 12px}.hero p{font-size:13px}.play-hero{margin-top:28px}
+ .artists{padding-top:24px;margin:0}.artist-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.artist img{width:44px;height:44px}.artist strong,.artist small{font-size:13px}
+ .highlights{margin-top:28px}.album-grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:20px 14px}.cover{height:auto;aspect-ratio:1/1;border-radius:20px}
+ .player{position:fixed;z-index:35;left:50%;right:auto;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom));width:min(450px,calc(100% - 32px));height:58px;padding:7px 12px;gap:10px;border-radius:32px;box-shadow:0 3px 14px #0002}
+ .now{min-width:0;flex:1;overflow:hidden}.now img{width:40px;height:40px}.now div{min-width:0}.now strong,.now small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.transport{gap:14px}.transport button:first-child{display:none}.timeline,.volume,.player-actions{display:none}
+ .mobile-navigation{position:fixed;z-index:35;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:2px;width:min(260px,calc(100% - 32px));height:56px;padding:5px;background:#e4e4ea;border:1px solid #cdcdd4;border-radius:32px;box-shadow:0 3px 14px #0002}
+ .mobile-navigation button{height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;color:#55555f;border-radius:24px}.mobile-navigation button.active{background:#2e70df;color:white}.mobile-navigation button span:not(.app-icon){font-size:12px;font-weight:600}
+ .toast{bottom:calc(150px + env(safe-area-inset-bottom));right:16px;z-index:40}
+}
+@media(max-width:480px){
+ .app{padding-left:16px;padding-right:16px}
+ .content>header{gap:8px}
+ .hero{height:240px}.hero-copy{padding:20px}.hero h2{font-size:21px;margin-top:30px}.hero p{font-size:12px}.play-hero{margin-top:24px}
+ .artist-grid{gap:14px 10px}.artist img{width:40px;height:40px}.artist strong,.artist small{font-size:12px}
+ .album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+}
+@media(max-width:330px){.artist-grid{grid-template-columns:1fr}.mobile-brand{font-size:18px}.premium-header strong{font-size:10px}}
