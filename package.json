@@ -16,7 +16,8 @@
     "db:catalog-preview": "node scripts/postgres-catalog-preview.js",
     "backup:restore": "node scripts/restore-backup.js",
     "db:init-experimental": "node scripts/postgres-init-experimental.js",
-    "db:backup-experimental": "node scripts/postgres-backup.js"
+    "db:backup-experimental": "node scripts/postgres-backup.js",
+    "db:migrate-admin-sessions": "node scripts/postgres-admin-sessions-migrate.js"
   },
   "engines": {
     "node": ">=20.9"
