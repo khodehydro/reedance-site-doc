@@ -240,3 +240,13 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
  .sidebar,[dir="rtl"] .sidebar{padding-top:25px}
  .sticky-header.is-scrolled .sticky-player-row{padding-top:28px;padding-bottom:17px}
 }
+/* Reduce the vertical space occupied by the full and compact headers. */
+@media(min-width:1025px){
+ .sticky-header .header-collapse-inner>header{padding-top:16px;padding-bottom:12px}
+ .sidebar,[dir="rtl"] .sidebar{padding-top:16px}
+ .sticky-header.is-scrolled .sticky-player-row{padding-top:19px;padding-bottom:9px}
+}
+@media(max-width:1024px){
+ .sticky-header .header-collapse-inner>header{padding-top:8px;padding-bottom:8px}
+ .sticky-header.is-scrolled .sticky-player-row{padding-top:8px;padding-bottom:8px}
+}
