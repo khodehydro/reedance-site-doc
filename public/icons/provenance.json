@@ -117,6 +117,56 @@
     "crown_filled": {
       "glyph": "crown",
       "style": "solid rounded"
+    },
+    "telegram": {
+      "glyph": "telegram",
+      "style": "brands"
+    },
+    "instagram": {
+      "glyph": "instagram",
+      "style": "brands"
+    },
+    "linkedin": {
+      "glyph": "linkedin",
+      "style": "brands"
+    },
+    "github": {
+      "glyph": "github",
+      "style": "brands"
+    },
+    "phone-call": {
+      "glyph": "phone-call",
+      "style": "regular rounded"
+    },
+    "envelope": {
+      "glyph": "envelope",
+      "style": "regular rounded"
+    },
+    "interrogation": {
+      "glyph": "interrogation",
+      "style": "regular rounded"
+    },
+    "download": {
+      "glyph": "download",
+      "style": "regular rounded"
+    },
+    "link": {
+      "glyph": "link",
+      "style": "regular rounded"
+    },
+    "smartphone": {
+      "glyph": "smartphone",
+      "style": "regular rounded"
+    }
+  },
+  "brand_assets": {
+    "myket.png": {
+      "source": "https://myket.ir/logo",
+      "note": "Official Myket icon; retain original colors."
+    },
+    "bazaar.png": {
+      "source": "https://github.com/khodehydro/reedance-android/tree/arena%2F52f06eda-reedance-android",
+      "note": "Copied from the Android project drawable resources."
     }
   }
 }
