@@ -34,3 +34,4 @@ dialog{max-height:90vh}
 /* Song inputs share the same form grid and surfaces as the other fields. */
 .song-fields:not([hidden]){display:contents}.song-field{display:flex;flex-direction:column;gap:7px;min-width:0}.song-field label{min-width:0}.song-fields input[type=file]{font:inherit;min-height:42px;max-width:100%}.song-fields input[type=file]::file-selector-button{border:0;border-radius:5px;background:var(--surface-soft);color:var(--text);font:inherit;margin-inline-end:8px;padding:3px 7px;cursor:pointer}.lesson-info{gap:4px}.lesson-info:has(button:not([hidden])) #lesson-info{display:none}.lesson-info:has(button[hidden]:first-of-type) #lesson-info{display:none}
 #subtitle-field[hidden]{display:none}
+.user-check{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}.user-check:disabled{cursor:not-allowed}.secondary:disabled{opacity:.5;cursor:not-allowed}
