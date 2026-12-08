@@ -161,3 +161,8 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
  .content>header>.search{flex:1;width:auto;min-width:100px}
  .header-actions{flex:none;flex-wrap:nowrap}
 }
+/* Solid subscription button inspired by the reference, in Reedance blue. */
+.premium-header{height:42px;flex-direction:row-reverse;gap:9px;padding:0 18px;border:0;border-radius:14px;background:#2e70df;color:#fff;box-shadow:none}
+.premium-header:hover{background:#215ab0}.premium-header .premium-header-icon{width:17px;height:17px;border-radius:0;background:transparent;color:inherit}.premium-header strong{font-size:12px;font-weight:700;line-height:1.4}
+[dir="rtl"] .premium-header{flex-direction:row;padding:0 18px}
+@media(max-width:1024px){.premium-header{height:38px;padding:0 14px}.premium-header .premium-header-icon{width:16px;height:16px}.premium-header strong{font-size:11px}[dir="rtl"] .premium-header{padding:0 14px}}
