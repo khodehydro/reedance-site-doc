@@ -1,0 +1,118 @@
+{
+  "package": "@flaticon/flaticon-uicons",
+  "version": "3.3.1",
+  "icons": {
+    "home": {
+      "glyph": "home",
+      "style": "regular rounded"
+    },
+    "explore": {
+      "glyph": "compass-alt",
+      "style": "regular rounded"
+    },
+    "library": {
+      "glyph": "books",
+      "style": "regular rounded"
+    },
+    "user": {
+      "glyph": "user",
+      "style": "regular rounded"
+    },
+    "settings": {
+      "glyph": "settings",
+      "style": "regular rounded"
+    },
+    "search": {
+      "glyph": "search",
+      "style": "regular rounded"
+    },
+    "globe": {
+      "glyph": "globe",
+      "style": "regular rounded"
+    },
+    "check": {
+      "glyph": "check",
+      "style": "regular rounded"
+    },
+    "heart": {
+      "glyph": "heart",
+      "style": "regular rounded"
+    },
+    "bell": {
+      "glyph": "bell",
+      "style": "regular rounded"
+    },
+    "step-backward": {
+      "glyph": "step-backward",
+      "style": "regular rounded"
+    },
+    "step-forward": {
+      "glyph": "step-forward",
+      "style": "regular rounded"
+    },
+    "angle-small-down": {
+      "glyph": "angle-small-down",
+      "style": "regular rounded"
+    },
+    "angle-small-right": {
+      "glyph": "angle-small-right",
+      "style": "regular rounded"
+    },
+    "cross-small": {
+      "glyph": "cross-small",
+      "style": "regular rounded"
+    },
+    "sign-out-alt": {
+      "glyph": "sign-out-alt",
+      "style": "regular rounded"
+    },
+    "rotate-left": {
+      "glyph": "rotate-left",
+      "style": "regular rounded"
+    },
+    "repeat": {
+      "glyph": "arrows-repeat",
+      "style": "regular rounded"
+    },
+    "play": {
+      "glyph": "play",
+      "style": "regular rounded"
+    },
+    "pause": {
+      "glyph": "pause",
+      "style": "regular rounded"
+    },
+    "volume": {
+      "glyph": "volume",
+      "style": "regular rounded"
+    },
+    "home_filled": {
+      "glyph": "home",
+      "style": "solid rounded"
+    },
+    "explore_filled": {
+      "glyph": "compass-alt",
+      "style": "solid rounded"
+    },
+    "library_filled": {
+      "glyph": "books",
+      "style": "solid rounded"
+    },
+    "heart_filled": {
+      "glyph": "heart",
+      "style": "solid rounded"
+    },
+    "bell_filled": {
+      "glyph": "bell",
+      "style": "solid rounded"
+    },
+    "play_filled": {
+      "glyph": "play",
+      "style": "solid rounded"
+    },
+    "pause_filled": {
+      "glyph": "pause",
+      "style": "solid rounded"
+    }
+  }
+}
