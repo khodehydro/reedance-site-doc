@@ -1,7 +1,7 @@
 const sections = {
  dashboard: {title:'داشبورد', icon:'home'}, artists:{title:'آرتیست‌ها', icon:'user', one:'آرتیست'}, albums:{title:'آلبوم‌ها',icon:'library',one:'آلبوم'}, songs:{title:'آهنگ‌ها',icon:'notes',one:'آهنگ'}, seasons:{title:'فصل‌های ری‌تاک',icon:'lines',one:'فصل ری‌تاک'}, lessons:{title:'درس‌ها',icon:'lyrics',one:'درس'}, users:{title:'کاربران',icon:'user'}, comments:{title:'کامنت‌ها',icon:'lines'}, library:{title:'کتابخانه فایل‌ها',icon:'library'}, android:{title:'تنظیمات اندروید',icon:'settings'}, settings:{title:'تنظیمات سایت',icon:'settings'}
 };
-let current='dashboard', items=[], users=[], comments=[], reports=[], libraryFiles=[], query='', commentFilter='pending';
+let current='dashboard', items=[], users=[], comments=[], reports=[], libraryFiles=[], libraryGroups=[], libraryStats=null, query='', commentFilter='pending';
 const selectedUsers = new Set(); let premiumTargets = [];
 const $=s=>document.querySelector(s);
 const windowIcon = name => `<span class="uicon uicon-${name}" aria-hidden="true"></span>`;
@@ -11,7 +11,7 @@ updateThemeButton();
 const escapeHTML=s=>String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(url,options={}) {const r=await fetch(url,{...options,headers:{'Content-Type':'application/json',...options.headers}});const result=await r.json();if(!r.ok)throw new Error(result.error||'خطایی رخ داد');return result;}
 function toast(text){const t=$('#toast');t.textContent=text;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),3500)}
-async function load(){try{[items,users,comments,reports,libraryFiles]=await Promise.all([api('/api/content'),api('/api/users'),api('/api/comments'),api('/api/reports'),api('/api/library')]);for(const id of selectedUsers){const u=users.find(x=>x.id===id);if(!u||isPremium(u))selectedUsers.delete(id)}render()}catch(e){toast(e.message)}}
+async function load(){try{[items,users,comments,reports,libraryFiles,libraryGroups,libraryStats]=await Promise.all([api('/api/content'),api('/api/users'),api('/api/comments'),api('/api/reports'),api('/api/library'),api('/api/library/groups'),api('/api/library/stats')]);for(const id of selectedUsers){const u=users.find(x=>x.id===id);if(!u||isPremium(u))selectedUsers.delete(id)}render()}catch(e){toast(e.message)}}
 function navigate(name){current=name;query='';render();window.scrollTo(0,0)}
 const languages = [{code:'en',name:'انگلیسی',flag:'gb'},{code:'tr',name:'ترکی',flag:'tr'},{code:'es',name:'اسپانیایی',flag:'es'},{code:'ko',name:'کره‌ای',flag:'kr'},{code:'de',name:'آلمانی',flag:'de'},{code:'fr',name:'فرانسوی',flag:'fr'},{code:'ru',name:'روسی',flag:'ru'}];
 let imageLoading=false, imageGeneration=0;
