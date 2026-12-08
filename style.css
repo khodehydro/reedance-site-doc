@@ -191,3 +191,6 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
 .highlights,.artists{scroll-margin-top:175px}
 @media(max-width:1024px){.sticky-header{padding-bottom:10px}.sticky-header>header{position:static}.sticky-header .player{height:54px;padding:7px 12px;border-radius:16px}.sticky-header .transport{gap:8px}.sticky-header .transport button:first-child{display:grid}.sticky-header .now img{width:38px;height:38px}.app{padding-bottom:calc(90px + env(safe-area-inset-bottom))}.highlights,.artists{scroll-margin-top:245px}}
 @media(max-width:480px){.sticky-header .player{gap:8px}.sticky-header .transport{gap:2px}.sticky-header .now strong,.sticky-header .now small{font-size:11px}}
+/* Compact, transparent mini player aligned to the search field's height. */
+.sticky-header{padding-bottom:8px}.sticky-header .player{height:36px;padding:0;background:transparent;box-shadow:none;border-radius:0;gap:12px}.sticky-header .now{gap:8px}.sticky-header .now img{width:32px;height:32px}.sticky-header .now strong,.sticky-header .now small{font-size:11px;line-height:1.2}.sticky-header .now small{margin-top:2px}.sticky-header .transport button,.sticky-header .player-favorite{width:32px;height:32px}
+@media(max-width:1024px){.sticky-header .player{height:42px;padding:0;background:transparent;box-shadow:none}.sticky-header .now img{width:34px;height:34px}}
