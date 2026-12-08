@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import { Search, Bell, ChevronDown, ChevronRight, Home, Heart, Compass, UserRound, Hexagon, Settings, LogOut, Play, Pause, SkipBack, SkipForward, Volume2, Repeat2, RotateCcw, Menu, X } from 'lucide-react';
 import '@fontsource/estedad/400.css';
@@ -10,31 +10,47 @@ import './style.css';
 
 const asset='/assets/';
 const artists=[
- {name:'Rosalia',listeners:'3.7M',img:'rosalia-portrait-singer-1.jpg'},
- {name:'Kendrick Lamar',listeners:'2.3M',img:'kendrick-lamar-portrait-musician-1.jpg'},
- {name:'Travis Scott',listeners:'1.7M',img:'travis-scott-portrait-singer-1.webp'},
- {name:'Billie Eilish',listeners:'4.5M',img:'billie-eilish-portrait-singer-1.jpg'},
- {name:'Beyonce',listeners:'8.4M',img:'beyonce-portrait-singer-cowboy-hat-1.png'},
- {name:'Taylor Swift',listeners:'6.2M',img:'taylor-swift-portrait-singer-1.jpg'},
+ {name:'Rosalia',language:'Spanish',listeners:'3.7M',img:'rosalia-portrait-singer-1.jpg'},
+ {name:'Kendrick Lamar',language:'English',listeners:'2.3M',img:'kendrick-lamar-portrait-musician-1.jpg'},
+ {name:'Travis Scott',language:'English',listeners:'1.7M',img:'travis-scott-portrait-singer-1.webp'},
+ {name:'Billie Eilish',language:'English',listeners:'4.5M',img:'billie-eilish-portrait-singer-1.jpg'},
+ {name:'Beyonce',language:'English',listeners:'8.4M',img:'beyonce-portrait-singer-cowboy-hat-1.png'},
+ {name:'Taylor Swift',language:'English',listeners:'6.2M',img:'taylor-swift-portrait-singer-1.jpg'},
 ];
 const albums=[
- {title:'Starboy',artist:'The Weeknd',img:'the-weeknd-starboy-album-cover-1.png'},
- {title:'Fame',artist:'Ariana Grande',img:'ariana-grande-eternal-sunshine-album-cov-1.png'},
- {title:'To Pimp a Butterfly',artist:'Kendrick Lamar',img:'kendrick-lamar-to-pimp-a-butterfly-album-1.jpg'},
- {title:'Cowboy Carter',artist:'Beyonce',img:'beyonce-cowboy-carter-album-cover-1.jpg'},
+ {language:'English',title:'Starboy',artist:'The Weeknd',img:'the-weeknd-starboy-album-cover-1.png'},
+ {language:'English',title:'Eternal Sunshine',artist:'Ariana Grande',img:'ariana-grande-eternal-sunshine-album-cov-1.png'},
+ {language:'English',title:'To Pimp a Butterfly',artist:'Kendrick Lamar',img:'kendrick-lamar-to-pimp-a-butterfly-album-1.jpg'},
+ {language:'English',title:'Cowboy Carter',artist:'Beyonce',img:'beyonce-cowboy-carter-album-cover-1.jpg'},
+ {language:'Spanish',title:'MOTOMAMI',artist:'ROSALÍA',img:'rosalia-motomami-album-cover-1.jpg'},
+ {language:'English',title:'Future Nostalgia',artist:'Dua Lipa',img:'dua-lipa-future-nostalgia-album-cover-1.jpg'},
+ {language:'Turkish',title:'Şımarık',artist:'Tarkan',img:'tarkan-simarik-album-cover-1.jpg'},
+ {language:'Spanish',title:'Un Verano Sin Ti',artist:'Bad Bunny',img:'bad-bunny-un-verano-sin-ti-album-cover-1.jpg'},
+ {language:'Russian',title:'YAMAKASI',artist:'Miyagi & Andy Panda',img:'miyagi-andy-panda-yamakasi-album-cover-1.jpg'},
+ {language:'German',title:'Mutter',artist:'Rammstein',img:'rammstein-mutter-album-cover-1.jpg'},
+ {language:'English',title:'Born To Die',artist:'Lana Del Rey',img:'lana-del-rey-born-to-die-portrait-album--1.jpg'},
+];
+const languages=[['English','us'],['Turkish','tr'],['Spanish','es'],['Russian','ru'],['German','de'],['Korean','kr']];
+const banners=[
+ {badge:'🔥 New Release',title:<>Turn Up the Volume<br/>with Gaga</>,description:<>Step into her world of bold<br/>sound and fearless style.</>,image:'/hero.png',track:{title:'New Release',artist:'Lady Gaga',img:'../hero.png'},action:'Play'},
+ {badge:'✦ Artist Spotlight',title:<>Find your rhythm<br/>with ROSALÍA</>,description:<>A world of sound, style<br/>and unforgettable energy.</>,image:asset+'rosalia-portrait-singer-1.jpg',track:albums[4],action:'Play'},
+ {badge:'✦ Discover on Lunio',title:<>Your next favorite<br/>is waiting.</>,description:<>Explore fresh sounds and<br/>find something new to love.</>,image:asset+'dua-lipa-future-nostalgia-album-cover-1.jpg',track:albums[5],action:'Explore'},
 ];
 function App(){
  const [playing,setPlaying]=useState(true),[liked,setLiked]=useState(true),[active,setActive]=useState('Home'),[query,setQuery]=useState(''),[track,setTrack]=useState({title:'Born To Die',artist:'Lana Del Rey',img:'lana-del-rey-born-to-die-portrait-album--1.jpg'}),[progress,setProgress]=useState(72),[volume,setVolume]=useState(62),[notice,setNotice]=useState(''),[repeat,setRepeat]=useState(false);
+ const [language,setLanguage]=useState('All'),[slide,setSlide]=useState(0);
+ useEffect(()=>{const timer=setInterval(()=>setSlide(current=>(current+1)%banners.length),6000);return ()=>clearInterval(timer)},[]);
+ const banner=banners[slide];
  const nav=[['Home',Home],['Favorites',Heart],['Explore',Compass],['Profile',UserRound],['Library',Hexagon]];
- const filteredAlbums=albums.filter(a=>(a.title+' '+a.artist).toLowerCase().includes(query.toLowerCase()));
- const filteredArtists=artists.filter(a=>a.name.toLowerCase().includes(query.toLowerCase()));
+ const filteredAlbums=albums.filter(a=>(language==='All'||a.language===language)&&(a.title+' '+a.artist).toLowerCase().includes(query.toLowerCase()));
+ const filteredArtists=artists.filter(a=>(language==='All'||a.language===language)&&a.name.toLowerCase().includes(query.toLowerCase()));
  const choose=(a)=>{setTrack(a);setPlaying(true);setProgress(0)};
  const notify=(s)=>{setNotice(s);setTimeout(()=>setNotice(''),2500)};
  return <div className="page"><main className="app"><aside className="sidebar"><div className="brand"><div className="brandmark"><i/><i/><i/><i/><i/><i/><i/></div><span>Lunio</span></div><nav>{nav.map(([name,Icon])=><button key={name} className={'navbtn '+(active===name?'selected':'')} aria-label={name} title={name} onClick={()=>{setActive(name); if(name!=='Home') notify(name+' selected')}}><Icon size={20} fill="currentColor" strokeWidth={2.3}/></button>)}</nav><div className="navbottom"><button className="navbtn" aria-label="Settings" onClick={()=>notify('Settings selected')}><Settings size={20} fill="currentColor"/></button><button className="navbtn" aria-label="Log out" onClick={()=>notify('See you next time!')}><LogOut size={20} fill="currentColor"/></button></div></aside>
- <section className="content"><header><h1>Hello, <span>Alex!</span></h1><div className="header-actions"><label className="search"><Search size={22}/><input placeholder="Search music..." value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button aria-label="Clear search" onClick={()=>setQuery('')}><X size={15}/></button>}</label><button className="round notification" aria-label="Notifications" onClick={()=>notify('You’re all caught up!')}><Bell size={19} fill="currentColor"/><b/></button><button className="profile" onClick={()=>notify('Hello, Alex!')}><img src={asset+'kendrick-lamar-portrait-musician-1.jpg'}/><ChevronDown size={17}/></button></div></header>
- <div className="top"><section className="hero"><div className="hero-copy"><div className="badge">🔥 New Release</div><h2>Turn Up the Volume<br/>with Gaga</h2><p>Step into her world of bold<br/>sound and fearless style.</p><button className="play-hero" onClick={()=>{setTrack({title:'New Release',artist:'Lady Gaga',img:'../hero.png'});setPlaying(!playing)}}>{playing&&track.artist==='Lady Gaga'?<Pause size={16} fill="currentColor"/>:<Play size={16} fill="currentColor"/>} Play</button></div></section>
- <section className="artists"><div className="section-head"><h3>Your Top Artists</h3><button onClick={()=>notify('Your top artists')}>See More <ChevronRight size={16}/></button></div><div className="artist-grid">{filteredArtists.map(a=><button className="artist" key={a.name} onClick={()=>notify('Now exploring '+a.name)}><img src={asset+a.img}/><span><strong>{a.name}</strong><small>{a.listeners} Listeners</small></span><ChevronRight size={16}/></button>)}</div></section></div>
- <section className="highlights"><div className="section-head"><h3>Listening Highlights</h3><button onClick={()=>notify('Your listening highlights')}>See More <ChevronRight size={16}/></button></div><div className="album-grid">{filteredAlbums.map(a=><button className="album" key={a.title} onClick={()=>choose(a)}><div className="cover"><img src={asset+a.img}/><span className="cover-play"><Play size={20} fill="currentColor"/></span></div><strong>{a.title}</strong><small>{a.artist}</small></button>)}</div>{query&&!filteredAlbums.length&&!filteredArtists.length&&<p className="empty">No music found for “{query}”.</p>}</section>
+ <section className="content"><header><h1>Hello, <span>Alex!</span></h1><div className="header-actions"><div className="languages" aria-label="Filter music by language"><button className={'language-all '+(language==='All'?'is-active':'')} onClick={()=>setLanguage('All')} aria-pressed={language==='All'}>All</button>{languages.map(([name,code])=><button key={name} className={'language-flag '+(language===name?'is-active':'')} title={name==='Korean'?'Korean — coming soon':name} aria-label={name==='Korean'?'Korean, coming soon':name} aria-pressed={language===name} disabled={name==='Korean'} onClick={()=>setLanguage(name)}><img src={'/flags/'+code+'.svg'} alt="" />{name==='Korean'&&<span className="soon">Soon</span>}</button>)}</div><label className="search"><Search size={22}/><input placeholder="Search music..." value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button aria-label="Clear search" onClick={()=>setQuery('')}><X size={15}/></button>}</label><button className="round notification" aria-label="Notifications" onClick={()=>notify('You’re all caught up!')}><Bell size={19} fill="currentColor"/><b/></button><button className="profile" onClick={()=>notify('Hello, Alex!')}><img src={asset+'kendrick-lamar-portrait-musician-1.jpg'}/><ChevronDown size={17}/></button></div></header>
+ <div className="top"><section className="hero" style={{backgroundImage:`url("${banner.image}")`}} aria-label="Featured music"><div className="hero-copy"><div className="badge">{banner.badge}</div><h2>{banner.title}</h2><p>{banner.description}</p><button className="play-hero" onClick={()=>{if(track.title===banner.track.title){setPlaying(!playing)}else{choose(banner.track)}}}>{playing&&track.title===banner.track.title?<Pause size={16} fill="currentColor"/>:<Play size={16} fill="currentColor"/>} {banner.action}</button></div><div className="banner-dots" aria-label="Choose featured banner">{banners.map((item,index)=><button key={index} className={index===slide?'active':''} aria-label={'Show banner '+(index+1)} aria-pressed={index===slide} onClick={()=>setSlide(index)}/>)}</div></section>
+ <section className="artists"><div className="section-head"><h3>Your Top Artists</h3><button onClick={()=>notify('Your top artists')}>See More <ChevronRight size={16}/></button></div><div className="artist-grid">{filteredArtists.map(a=><button className="artist" key={a.name} onClick={()=>notify('Now exploring '+a.name)}><img src={asset+a.img}/><span><strong>{a.name}</strong><small>{a.listeners} Listeners</small></span><ChevronRight size={16}/></button>)}</div>{!filteredArtists.length&&<p className="artist-empty">No artists in this selection yet.</p>}</section></div>
+ <section className="highlights"><div className="section-head"><h3>Listening Highlights</h3><button onClick={()=>notify('Your listening highlights')}>See More <ChevronRight size={16}/></button></div><div className="album-grid">{filteredAlbums.map(a=><button className="album" key={a.title} onClick={()=>choose(a)}><div className="cover"><img src={asset+a.img}/><span className="cover-play"><Play size={20} fill="currentColor"/></span></div><strong>{a.title}</strong><small>{a.artist}</small></button>)}</div>{!filteredAlbums.length&&<p className="empty">No music found{query?` for “${query}”`:" for this language yet"}.</p>}</section>
  <div className="player"><div className="now"><img src={asset+track.img}/><div><strong>{track.title}</strong><small>{track.artist}</small></div></div><div className="transport"><button aria-label="Previous track" onClick={()=>{let i=albums.findIndex(a=>a.title===track.title);choose(albums[(i+albums.length-1)%albums.length])}}><SkipBack size={20} fill="currentColor"/></button><button aria-label={playing?'Pause':'Play'} onClick={()=>setPlaying(!playing)}>{playing?<Pause size={22} fill="currentColor"/>:<Play size={22} fill="currentColor"/>}</button><button aria-label="Next track" onClick={()=>{let i=albums.findIndex(a=>a.title===track.title);choose(albums[(i+1)%albums.length])}}><SkipForward size={20} fill="currentColor"/></button></div><div className="timeline"><span>{Math.floor(progress*192/100/60)}:{String(Math.floor(progress*192/100%60)).padStart(2,'0')}</span><input aria-label="Track progress" type="range" min="0" max="100" value={progress} onChange={e=>setProgress(+e.target.value)} style={{'--value':progress+'%'}}/><span>3:12</span></div><div className="volume"><Volume2 size={20} fill="currentColor"/><input aria-label="Volume" type="range" value={volume} onChange={e=>setVolume(+e.target.value)} style={{'--value':volume+'%'}}/></div><div className="player-actions"><button aria-label="Favorite" className={liked?'red':''} onClick={()=>setLiked(!liked)}><Heart size={21} fill={liked?'currentColor':'none'}/></button><button aria-label="Repeat" className={repeat?'red':''} onClick={()=>setRepeat(!repeat)}><Repeat2 size={20}/></button><button aria-label="Restart track" onClick={()=>setProgress(0)}><RotateCcw size={20}/></button></div></div>
  </section>{notice&&<div className="toast">{notice}</div>}</main></div>
 }
