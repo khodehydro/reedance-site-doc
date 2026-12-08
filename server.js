@@ -10,14 +10,23 @@ const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=u
 let writeQueue = Promise.resolve();
 async function read() { try { return JSON.parse(await fs.readFile(DATA, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return { items: [] }; throw e; } }
 function send(res, code, body) { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosiff' }); res.end(JSON.stringify(body)); }
-async function body(req) { let s = ''; for await (const c of req) { s += c; if (Buffer.byteLength(s) > 1024 * 1024) throw new Error('حجم درخواست بیش از حد مجاز است'); } try { return JSON.parse(s); } catch { throw new Error('JSON معتبر نیست'); } }
+async function body(req) { let s = ''; for await (const c of req) { s += c; if (Buffer.byteLength(s) > 5 * 1024 * 1024) throw new Error('حجم درخواست بیش از حد مجاز است'); } try { return JSON.parse(s); } catch { throw new Error('JSON معتبر نیست'); } }
 function clean(input) {
  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('داده معتبر نیست');
- const { type, title, subtitle = '', access = 'free', status = 'draft', language = '', description = '' } = input;
+ const { type, title, subtitle = '', access = 'free', status = 'draft', language = '', description = '', audioUrl = '', lessonJson = null } = input;
  if (!types.includes(type) || typeof title !== 'string' || !title.trim() || title.length > 150) throw new Error('نوع و عنوان معتبر الزامی است');
  if (!['free', 'premium'].includes(access) || !['draft', 'published'].includes(status)) throw new Error('وضعیت یا دسترسی معتبر نیست');
  for (const s of [subtitle, language, description]) if (typeof s !== 'string' || s.length > 5000) throw new Error('متن معتبر نیست');
- return { type, title: title.trim(), subtitle: subtitle.trim(), access, status, language: language.trim(), description: description.trim() };
+ const item = { type, title: title.trim(), subtitle: subtitle.trim(), access, status, language: language.trim(), description: description.trim() };
+ if (type === 'songs') {
+  if (language && !['en', 'tr', 'es', 'ko', 'de', 'fr', 'ru'].includes(language)) throw new Error('زبان آهنگ معتبر نیست');
+  if (typeof audioUrl !== 'string' || audioUrl.length > 2048) throw new Error('لینک پخش معتبر نیست');
+  if (audioUrl.trim()) { let link; try { link = new URL(audioUrl.trim()); } catch { throw new Error('لینک پخش معتبر نیست'); } if (!['http:', 'https:'].includes(link.protocol) || link.username || link.password) throw new Error('لینک پخش باید HTTP یا HTTPS باشد'); }
+  if (lessonJson !== null && (typeof lessonJson !== 'object' || Array.isArray(lessonJson))) throw new Error('فایل آموزشی باید یک شیء JSON باشد');
+  if (lessonJson !== null && Buffer.byteLength(JSON.stringify(lessonJson), 'utf8') > 4 * 1024 * 1024) throw new Error('حجم فایل آموزشی بیش از ۴ مگابایت است');
+  item.audioUrl = audioUrl.trim(); item.lessonJson = lessonJson;
+ }
+ return item;
 }
 function mutate(fn) { const next = writeQueue.then(async () => { const db = await read(); const result = fn(db); await fs.mkdir(path.dirname(DATA), { recursive: true }); const tmp = DATA + '.' + crypto.randomUUID() + '.tmp'; await fs.writeFile(tmp, JSON.stringify(db, null, 2)); await fs.rename(tmp, DATA); return result; }); writeQueue = next.catch(() => {}); return next; }
 async function handler(req, res) {
