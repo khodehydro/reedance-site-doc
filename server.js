@@ -261,4 +261,4 @@ async function handleRequest(req, res, options = {}) {
 }
 if (require.main === module) { (async()=>{if(pgStore){await pgStore.read();console.warn('Experimental PostgreSQL storage: single process only; not production-ready.')}const server=http.createServer(handler);server.requestTimeout=0;server.listen(process.env.PORT || 3000,'0.0.0.0',()=>console.log('Reedance panel listening on port '+(process.env.PORT || 3000)))})().catch(async error=>{console.error('Storage startup failed:',error.message);if(pgStore)await pgStore.close();process.exitCode=1}) }
 const testHandler=(req,res)=>handler(req,res,{testActor:{id:'test-admin',role:'owner',displayName:'Test'}});
-module.exports = { handler, testHandler, clean, premiumEnd, bannerStatus, jalaliDay };
+module.exports = { handler, testHandler, clean, premiumEnd, bannerStatus, jalaliDay, closeStorage:()=>pgStore?.close() };

@@ -1,4 +1,4 @@
-if(process.env.REEDANCE_STORAGE&&process.env.REEDANCE_STORAGE!=='file'){console.error('This command only supports file storage; do not use with PostgreSQL.');process.exit(1)}
+if(process.env.REEDANCE_STORAGE&&process.env.REEDANCE_STORAGE!=='file'&&process.argv[2]!=='verify'){console.error('This command only supports file storage; do not use with PostgreSQL.');process.exit(1)}
 const path=require('node:path');
 const fs=require('node:fs/promises');
 const {createBackup,verifyBackup}=require('../backup');
