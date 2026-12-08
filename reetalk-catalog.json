@@ -1,0 +1,3453 @@
+{
+  "source": "khodehydro/reedance-android:arena/52f06eda-reedance-android android/app/src/main/assets/reetalk_catalog.json",
+  "sourceRevision": "bff640074b668b249104c85c4d8576d4661b2ecf",
+  "topics": [
+    {
+      "id": "introductions",
+      "code": "t01",
+      "titleFa": "معرفی و آشنایی",
+      "titleEn": "Introductions",
+      "scenarios": [
+        {
+          "code": "s01",
+          "titleFa": "اولین سلام سارا و امیر"
+        },
+        {
+          "code": "s02",
+          "titleFa": "علی اهل کجاست؟"
+        },
+        {
+          "code": "s03",
+          "titleFa": "روز اول کلاس مریم"
+        },
+        {
+          "code": "s04",
+          "titleFa": "شماره‌ات را بده، نیما!"
+        },
+        {
+          "code": "s05",
+          "titleFa": "همسایه تازه‌وارد طبقه سوم"
+        },
+        {
+          "code": "s06",
+          "titleFa": "رضا، این لیلاست"
+        },
+        {
+          "code": "s07",
+          "titleFa": "غریبه‌ها در مهمانی نگار"
+        },
+        {
+          "code": "s08",
+          "titleFa": "پویا چه‌کاره است؟"
+        },
+        {
+          "code": "s09",
+          "titleFa": "روز اول آرش در شرکت"
+        },
+        {
+          "code": "s10",
+          "titleFa": "همسفر قطار شیراز"
+        },
+        {
+          "code": "s11",
+          "titleFa": "کارت ویزیت الهام"
+        },
+        {
+          "code": "s12",
+          "titleFa": "معرفی دکتر کامرانی در اجلاس"
+        }
+      ]
+    },
+    {
+      "id": "family-and-friends",
+      "code": "t02",
+      "titleFa": "خانواده و دوستان",
+      "titleEn": "Family and friends",
+      "scenarios": [
+        {
+          "code": "s01",
+          "titleFa": "خانواده پرجمعیت حمید"
+        },
+        {
+          "code": "s02",
+          "titleFa": "آلبوم عکس مینا"
+        },
+        {
+          "code": "s03",
+          "titleFa": "چند تا خواهر داری؟"
+        },
+        {
+          "code": "s04",
+          "titleFa": "دوست صمیمی سینا"
+        },
+        {
+          "code": "s05",
+          "titleFa": "قرار جمعه با بچه‌ها"
+        },
+        {
+          "code": "s06",
+          "titleFa": "تولدت مبارک، عمه جان!"
+        },
+        {
+          "code": "s07",
+          "titleFa": "مدرسه پسر رویا"
+        },
+        {
+          "code": "s08",
+          "titleFa": "خاطره باغ پدربزرگ"
+        },
+        {
+          "code": "s09",
+          "titleFa": "دعوای برادرهای امیر"
+        },
+        {
+          "code": "s10",
+          "titleFa": "آشتی نازنین و پریا"
+        },
+        {
+          "code": "s11",
+          "titleFa": "پدر سخت‌گیر، پسر امروزی"
+        },
+        {
+          "code": "s12",
+          "titleFa": "خانواده دیروز، خانواده امروز"
+        }
+      ]
+    },
+    {
+      "id": "daily-life-and-habits",
+      "code": "t03",
+      "titleFa": "زندگی روزمره و عادت‌ها",
+      "titleEn": "Daily life and habits",
+      "scenarios": [
+        {
+          "code": "s01",
+          "titleFa": "صبح‌های زود رضا"
+        },
+        {
+          "code": "s02",
+          "titleFa": "ساعت چند است؟"
+        },
+        {
+          "code": "s03",
+          "titleFa": "کارهای خانه مریم"
+        },
+        {
+          "code": "s04",
+          "titleFa": "جمعه، روز استراحت"
+        },
+        {
+          "code": "s05",
+          "titleFa": "شنبه تا جمعه نیما"
+        },
+        {
+          "code": "s06",
+          "titleFa": "نوبت ظرف‌شستن کیست؟"
+        },
+        {
+          "code": "s07",
+          "titleFa": "شب‌بیداری‌های سارا"
+        },
+        {
+          "code": "s08",
+          "titleFa": "برنامه هفته بعد"
+        },
+        {
+          "code": "s09",
+          "titleFa": "خداحافظ سیگار، آرش!"
+        },
+        {
+          "code": "s10",
+          "titleFa": "الهام همیشه عجله دارد"
+        },
+        {
+          "code": "s11",
+          "titleFa": "راز روزهای پربار"
+        },
+        {
+          "code": "s12",
+          "titleFa": "زندگی برای کار یا کار برای زندگی؟"
+        }
+      ]
+    },
+    {
+      "id": "housing-and-rent",
+      "code": "t04",
+      "titleFa": "خانه و اجاره",
+      "titleEn": "Housing and renting",
+      "scenarios": [
+        {
+          "code": "s01",
+          "titleFa": "خانه کوچک لیلا"
+        },
+        {
+          "code": "s02",
+          "titleFa": "پلاک ۱۲، طبقه دوم"
+        },
+        {
+          "code": "s03",
+          "titleFa": "بازدید از آپارتمان نو"
+        },
+        {
+          "code": "s04",
+          "titleFa": "مبل برای خانه جدید"
+        },
+        {
+          "code": "s05",
+          "titleFa": "شیر آب چکه می‌کند"
+        },
+        {
+          "code": "s06",
+          "titleFa": "چانه‌زنی سر اجاره"
+        },
+        {
+          "code": "s07",
+          "titleFa": "لوله‌کش کی می‌آید؟"
+        },
+        {
+          "code": "s08",
+          "titleFa": "همسایه پرسروصدا"
+        },
+        {
+          "code": "s09",
+          "titleFa": "بند ۷ قرارداد"
+        },
+        {
+          "code": "s10",
+          "titleFa": "ودیعه‌ام را پس بده!"
+        },
+        {
+          "code": "s11",
+          "titleFa": "اسباب‌کشی حمید"
+        },
+        {
+          "code": "s12",
+          "titleFa": "وام خانه اول"
+        }
+      ]
+    },
+    {
+      "id": "food-and-restaurants",
+      "code": "t05",
+      "titleFa": "غذا و رستوران",
+      "titleEn": "Food and restaurants",
+      "scenarios": [
+        {
+          "code": "s01",
+          "titleFa": "یک قهوه، لطفاً"
+        },
+        {
+          "code": "s02",
+          "titleFa": "ناهار ساده سینا"
+        },
+        {
+          "code": "s03",
+          "titleFa": "صورت‌حساب، لطفاً"
+        },
+        {
+          "code": "s04",
+          "titleFa": "میز برای چهار نفر"
+        },
+        {
+          "code": "s05",
+          "titleFa": "این غذا چه دارد؟"
+        },
+        {
+          "code": "s06",
+          "titleFa": "پیتزای بیرون‌بر"
+        },
+        {
+          "code": "s07",
+          "titleFa": "نگار و حساسیت به بادام"
+        },
+        {
+          "code": "s08",
+          "titleFa": "من این را سفارش ندادم!"
+        },
+        {
+          "code": "s09",
+          "titleFa": "شام کجا برویم؟"
+        },
+        {
+          "code": "s10",
+          "titleFa": "آن استیک واقعاً خوب بود؟"
+        },
+        {
+          "code": "s11",
+          "titleFa": "منوی جشن نامزدی"
+        },
+        {
+          "code": "s12",
+          "titleFa": "گفتگو با سرآشپز"
+        }
+      ]
+    },
+    {
+      "id": "grocery-and-daily-shopping",
+      "code": "t06",
+      "titleFa": "خرید روزانه و سوپرمارکت",
+      "titleEn": "Groceries and supermarkets",
+      "scenarios": [
+        {
+          "code": "s01",
+          "titleFa": "سیب کیلویی چند؟"
+        },
+        {
+          "code": "s02",
+          "titleFa": "شیر کجاست؟"
+        },
+        {
+          "code": "s03",
+          "titleFa": "در صف صندوق"
+        },
+        {
+          "code": "s04",
+          "titleFa": "نان تازه صبح"
+        },
+        {
+          "code": "s05",
+          "titleFa": "نیم کیلو گوشت چرخ‌کرده"
+        },
+        {
+          "code": "s06",
+          "titleFa": "کیسه می‌خواهید؟"
+        },
+        {
+          "code": "s07",
+          "titleFa": "فهرست خرید هم‌خانه‌ها"
+        },
+        {
+          "code": "s08",
+          "titleFa": "صبح جمعه در بازار"
+        },
+        {
+          "code": "s09",
+          "titleFa": "ماست تاریخ‌گذشته"
+        },
+        {
+          "code": "s10",
+          "titleFa": "ارگانیک ارزشش را دارد؟"
+        },
+        {
+          "code": "s11",
+          "titleFa": "سفارش اینترنتی که نرسید"
+        },
+        {
+          "code": "s12",
+          "titleFa": "غذاهایی که دور می‌ریزیم"
+        }
+      ]
+    },
+    {
+      "id": "clothes-shopping",
+      "code": "t07",
+      "titleFa": "خرید لباس",
+      "titleEn": "Clothes shopping",
+      "scenarios": [
+        {
+          "code": "s01",
+          "titleFa": "این پیراهن چند است؟"
+        },
+        {
+          "code": "s02",
+          "titleFa": "سایز مدیوم دارید؟"
+        },
+        {
+          "code": "s03",
+          "titleFa": "مریم در اتاق پرو"
+        },
+        {
+          "code": "s04",
+          "titleFa": "کفش شماره ۴۲"
+        },
+        {
+          "code": "s05",
+          "titleFa": "حراج آخر فصل"
+        },
+        {
+          "code": "s06",
+          "titleFa": "هدیه‌ای برای رویا"
+        },
+        {
+          "code": "s07",
+          "titleFa": "شلوار تنگ است"
+        },
+        {
+          "code": "s08",
+          "titleFa": "پولم را پس می‌خواهم"
+        },
+        {
+          "code": "s09",
+          "titleFa": "برای عروسی چه بپوشم؟"
+        },
+        {
+          "code": "s10",
+          "titleFa": "سفارشی که گم شد"
+        },
+        {
+          "code": "s11",
+          "titleFa": "پارچه‌ای که آب رفت"
+        },
+        {
+          "code": "s12",
+          "titleFa": "قیمت واقعی لباس ارزان"
+        }
+      ]
+    },
+    {
+      "id": "money-and-banking",
+      "code": "t08",
+      "titleFa": "پول و بانک",
+      "titleEn": "Money and banking",
+      "scenarios": [
+        {
+          "code": "s01",
+          "titleFa": "دلار به یورو"
+        },
+        {
+          "code": "s02",
+          "titleFa": "اولین حساب بانکی پریا"
+        },
+        {
+          "code": "s03",
+          "titleFa": "خودپرداز کارتم را خورد"
+        },
+        {
+          "code": "s04",
+          "titleFa": "کارمزد این حساب چقدر است؟"
+        },
+        {
+          "code": "s05",
+          "titleFa": "کارتم گم شده!"
+        },
+        {
+          "code": "s06",
+          "titleFa": "پول برای مادر"
+        },
+        {
+          "code": "s07",
+          "titleFa": "حساب‌وکتاب آخر ماه"
+        },
+        {
+          "code": "s08",
+          "titleFa": "وام برای ماشین"
+        },
+        {
+          "code": "s09",
+          "titleFa": "این خرید مال من نیست!"
+        },
+        {
+          "code": "s10",
+          "titleFa": "پس‌اندازم را چه کنم؟"
+        },
+        {
+          "code": "s11",
+          "titleFa": "نقشه بازنشستگی بهرام"
+        },
+        {
+          "code": "s12",
+          "titleFa": "تورم و جیب مردم"
+        }
+      ]
+    },
+    {
+      "id": "city-transport",
+      "code": "t09",
+      "titleFa": "حمل‌ونقل شهری",
+      "titleEn": "Urban transport",
+      "scenarios": [
+        {
+          "code": "s01",
+          "titleFa": "یک بلیت تا مرکز شهر"
+        },
+        {
+          "code": "s02",
+          "titleFa": "آقا، فرودگاه!"
+        },
+        {
+          "code": "s03",
+          "titleFa": "قطار بعدی کی است؟"
+        },
+        {
+          "code": "s04",
+          "titleFa": "کارت ماهانه مترو"
+        },
+        {
+          "code": "s05",
+          "titleFa": "کجا خط عوض کنم؟"
+        },
+        {
+          "code": "s06",
+          "titleFa": "دوچرخه‌سواری در شهر"
+        },
+        {
+          "code": "s07",
+          "titleFa": "اتوبوس نیامد"
+        },
+        {
+          "code": "s08",
+          "titleFa": "کیفم در تاکسی ماند"
+        },
+        {
+          "code": "s09",
+          "titleFa": "ماشین کرایه‌ای آرش"
+        },
+        {
+          "code": "s10",
+          "titleFa": "بلیتت کجاست؟"
+        },
+        {
+          "code": "s11",
+          "titleFa": "تصادف سر چهارراه"
+        },
+        {
+          "code": "s12",
+          "titleFa": "ترافیک بی‌پایان"
+        }
+      ]
+    },
+    {
+      "id": "travel-and-airport",
+      "code": "t10",
+      "titleFa": "سفر و فرودگاه",
+      "titleEn": "Travel and airports",
+      "scenarios": [
+        {
+          "code": "s01",
+          "titleFa": "پاسپورت، لطفاً"
+        },
+        {
+          "code": "s02",
+          "titleFa": "گیت ۱۴ کجاست؟"
+        },
+        {
+          "code": "s03",
+          "titleFa": "چمدان سنگین سارا"
+        },
+        {
+          "code": "s04",
+          "titleFa": "بلیت ارزان استانبول"
+        },
+        {
+          "code": "s05",
+          "titleFa": "چای یا قهوه؟"
+        },
+        {
+          "code": "s06",
+          "titleFa": "چمدانم کجاست؟"
+        },
+        {
+          "code": "s07",
+          "titleFa": "پرواز تأخیر دارد"
+        },
+        {
+          "code": "s08",
+          "titleFa": "چیزی برای اظهار دارید؟"
+        },
+        {
+          "code": "s09",
+          "titleFa": "پروازم لغو شد!"
+        },
+        {
+          "code": "s10",
+          "titleFa": "جاماندن در فرانکفورت"
+        },
+        {
+          "code": "s11",
+          "titleFa": "مصاحبه ویزای کامران"
+        },
+        {
+          "code": "s12",
+          "titleFa": "سه شهر در یک هفته"
+        }
+      ]
+    }
+  ],
+  "languages": [
+    "en",
+    "es",
+    "tr"
+  ],
+  "scenarioMetadata": {
+    "en-t01-s01": {
+      "titleEn": "Hello and Introductions",
+      "level": "A1",
+      "titleFa": "سلام و آشنایی",
+      "learningStats": {
+        "turns": 8,
+        "words": 22,
+        "grammar": 5,
+        "phrases": 8,
+        "questions": 3
+      }
+    },
+    "en-t01-s02": {
+      "titleEn": "Where Are You From?",
+      "level": "A1",
+      "titleFa": "اهل کجایی؟",
+      "learningStats": {
+        "turns": 8,
+        "words": 37,
+        "grammar": 8,
+        "phrases": 8,
+        "questions": 5
+      }
+    },
+    "en-t01-s03": {
+      "titleEn": "Class Introductions",
+      "level": "A1",
+      "titleFa": "معرفی در کلاس",
+      "learningStats": {
+        "turns": 8,
+        "words": 42,
+        "grammar": 7,
+        "phrases": 9,
+        "questions": 4
+      }
+    },
+    "en-t01-s04": {
+      "titleEn": "Phone Number and Email",
+      "level": "A1",
+      "titleFa": "شماره و ایمیل",
+      "learningStats": {
+        "turns": 8,
+        "words": 47,
+        "grammar": 10,
+        "phrases": 11,
+        "questions": 5
+      }
+    },
+    "en-t01-s05": {
+      "titleFa": "همسایه جدید",
+      "titleEn": "The New Neighbor",
+      "level": "A2",
+      "learningStats": {
+        "turns": 10,
+        "words": 77,
+        "grammar": 7,
+        "phrases": 10,
+        "questions": 4
+      }
+    },
+    "en-t01-s06": {
+      "titleFa": "معرفی یک دوست",
+      "titleEn": "Introducing a Friend",
+      "level": "A2",
+      "learningStats": {
+        "turns": 10,
+        "words": 74,
+        "grammar": 8,
+        "phrases": 9,
+        "questions": 5
+      }
+    },
+    "en-t01-s07": {
+      "titleFa": "آشنایی در مهمانی",
+      "titleEn": "Meeting at a Party",
+      "level": "A2",
+      "learningStats": {
+        "turns": 10,
+        "words": 72,
+        "grammar": 7,
+        "phrases": 10,
+        "questions": 5
+      }
+    },
+    "en-t01-s08": {
+      "titleFa": "شغل و سرگرمی",
+      "titleEn": "Work and Hobbies",
+      "level": "A2",
+      "learningStats": {
+        "turns": 10,
+        "words": 74,
+        "grammar": 7,
+        "phrases": 8,
+        "questions": 5
+      }
+    },
+    "en-t01-s09": {
+      "titleFa": "روز اول کار",
+      "titleEn": "First Day at Work",
+      "level": "B1",
+      "learningStats": {
+        "turns": 12,
+        "words": 93,
+        "grammar": 7,
+        "phrases": 11,
+        "questions": 6
+      }
+    },
+    "en-t01-s10": {
+      "titleFa": "گفت‌وگو در قطار",
+      "titleEn": "Chatting on the Train",
+      "level": "B1",
+      "learningStats": {
+        "turns": 12,
+        "words": 87,
+        "grammar": 8,
+        "phrases": 7,
+        "questions": 5
+      }
+    },
+    "en-t01-s11": {
+      "titleFa": "پیشنهاد همکاری",
+      "titleEn": "Exploring Collaboration",
+      "level": "B2",
+      "learningStats": {
+        "turns": 14,
+        "words": 104,
+        "grammar": 7,
+        "phrases": 11,
+        "questions": 6
+      }
+    },
+    "en-t01-s12": {
+      "titleFa": "سخنران همایش",
+      "titleEn": "The Conference Speaker",
+      "level": "C1",
+      "learningStats": {
+        "turns": 16,
+        "words": 126,
+        "grammar": 10,
+        "phrases": 13,
+        "questions": 7
+      }
+    },
+    "en-t02-s01": {
+      "titleEn": "A Big Family",
+      "level": "A1",
+      "titleFa": "خانواده پرجمعیت حمید",
+      "learningStats": {
+        "turns": 8,
+        "words": 58,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t02-s02": {
+      "titleEn": "Mina’s Photo Album",
+      "level": "A1",
+      "titleFa": "آلبوم عکس مینا",
+      "learningStats": {
+        "turns": 8,
+        "words": 71,
+        "grammar": 5,
+        "phrases": 7,
+        "questions": 5
+      }
+    },
+    "en-t02-s03": {
+      "titleEn": "Brothers and Sisters",
+      "level": "A1",
+      "titleFa": "چند تا خواهر داری؟",
+      "learningStats": {
+        "turns": 8,
+        "words": 51,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t02-s04": {
+      "titleEn": "Sina’s Best Friend",
+      "level": "A2",
+      "titleFa": "دوست صمیمی سینا",
+      "learningStats": {
+        "turns": 10,
+        "words": 83,
+        "grammar": 6,
+        "phrases": 7,
+        "questions": 5
+      }
+    },
+    "en-t02-s05": {
+      "titleEn": "Friday Plans with Friends",
+      "level": "A2",
+      "titleFa": "قرار جمعه با بچه‌ها",
+      "learningStats": {
+        "turns": 10,
+        "words": 78,
+        "grammar": 6,
+        "phrases": 7,
+        "questions": 5
+      }
+    },
+    "en-t02-s06": {
+      "titleEn": "Happy Birthday, Aunt!",
+      "level": "A2",
+      "titleFa": "تولدت مبارک، عمه جان!",
+      "learningStats": {
+        "turns": 10,
+        "words": 82,
+        "grammar": 6,
+        "phrases": 7,
+        "questions": 5
+      }
+    },
+    "en-t02-s07": {
+      "titleEn": "Children at School",
+      "level": "A2",
+      "titleFa": "بچه‌ها در مدرسه",
+      "learningStats": {
+        "turns": 12,
+        "words": 106,
+        "grammar": 6,
+        "phrases": 7,
+        "questions": 5
+      }
+    },
+    "en-t02-s08": {
+      "titleEn": "Memories of Grandfather’s Garden",
+      "level": "B1",
+      "titleFa": "خاطره باغ پدربزرگ",
+      "learningStats": {
+        "turns": 12,
+        "words": 97,
+        "grammar": 6,
+        "phrases": 7,
+        "questions": 6
+      }
+    },
+    "en-t02-s09": {
+      "titleEn": "Brothers Who Keep Arguing",
+      "level": "B1",
+      "titleFa": "دعوای برادرهای امیری",
+      "learningStats": {
+        "turns": 12,
+        "words": 105,
+        "grammar": 6,
+        "phrases": 7,
+        "questions": 6
+      }
+    },
+    "en-t02-s10": {
+      "titleEn": "Making Up after a Disagreement",
+      "level": "B1",
+      "titleFa": "آشتی نازنین و پریا",
+      "learningStats": {
+        "turns": 12,
+        "words": 102,
+        "grammar": 6,
+        "phrases": 7,
+        "questions": 5
+      }
+    },
+    "en-t02-s11": {
+      "titleEn": "Strict Rules and Growing Independence",
+      "level": "B2",
+      "titleFa": "پدر سخت‌گیر، پسر امروزی",
+      "learningStats": {
+        "turns": 14,
+        "words": 123,
+        "grammar": 7,
+        "phrases": 7,
+        "questions": 6
+      }
+    },
+    "en-t02-s12": {
+      "titleEn": "Families Then and Now",
+      "level": "C1",
+      "titleFa": "خانواده دیروز، خانواده امروز",
+      "learningStats": {
+        "turns": 16,
+        "words": 131,
+        "grammar": 8,
+        "phrases": 8,
+        "questions": 7
+      }
+    },
+    "en-t03-s01": {
+      "titleEn": "Reza’s Early Mornings",
+      "level": "A1",
+      "titleFa": "صبح‌های زود رضا",
+      "learningStats": {
+        "turns": 8,
+        "words": 61,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t03-s02": {
+      "titleEn": "What Time Is It?",
+      "level": "A1",
+      "titleFa": "ساعت چند است؟",
+      "learningStats": {
+        "turns": 8,
+        "words": 60,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t03-s03": {
+      "titleEn": "Maryam’s Household Chores",
+      "level": "A1",
+      "titleFa": "کارهای خانه مریم",
+      "learningStats": {
+        "turns": 8,
+        "words": 67,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t03-s04": {
+      "titleEn": "Friday, a Day to Relax",
+      "level": "A1",
+      "titleFa": "جمعه، روز استراحت",
+      "learningStats": {
+        "turns": 8,
+        "words": 64,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t03-s05": {
+      "titleEn": "Nima’s Week",
+      "level": "A2",
+      "titleFa": "شنبه تا جمعه نیما",
+      "learningStats": {
+        "turns": 10,
+        "words": 75,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t03-s06": {
+      "titleEn": "Whose Turn to Wash Up?",
+      "level": "A2",
+      "titleFa": "نوبت ظرف‌شستن کیست؟",
+      "learningStats": {
+        "turns": 10,
+        "words": 87,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t03-s07": {
+      "titleEn": "Waking during the Night",
+      "level": "A2",
+      "titleFa": "شب‌بیداری‌های سارا",
+      "learningStats": {
+        "turns": 10,
+        "words": 94,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t03-s08": {
+      "titleEn": "Planning Next Week",
+      "level": "A2",
+      "titleFa": "برنامه هفته بعد",
+      "learningStats": {
+        "turns": 10,
+        "words": 78,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t03-s09": {
+      "titleEn": "Arash Quits Smoking",
+      "level": "B1",
+      "titleFa": "خداحافظ سیگار، آرش!",
+      "learningStats": {
+        "turns": 12,
+        "words": 102,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t03-s10": {
+      "titleEn": "Always in a Hurry",
+      "level": "B1",
+      "titleFa": "الهام همیشه عجله دارد",
+      "learningStats": {
+        "turns": 12,
+        "words": 100,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t03-s11": {
+      "titleEn": "The Secret of Productive Days",
+      "level": "B2",
+      "titleFa": "راز روزهای پربار",
+      "learningStats": {
+        "turns": 14,
+        "words": 117,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t03-s12": {
+      "titleEn": "Living to Work or Working to Live?",
+      "level": "C1",
+      "titleFa": "زندگی برای کار یا کار برای زندگی؟",
+      "learningStats": {
+        "turns": 16,
+        "words": 122,
+        "grammar": 8,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t04-s01": {
+      "titleEn": "Leila’s Small House",
+      "level": "A1",
+      "titleFa": "خانه کوچک لیلا",
+      "learningStats": {
+        "turns": 8,
+        "words": 51,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t04-s02": {
+      "titleEn": "Number Twelve, Second Floor",
+      "level": "A1",
+      "titleFa": "پلاک ۱۲، طبقه دوم",
+      "learningStats": {
+        "turns": 8,
+        "words": 65,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t04-s03": {
+      "titleEn": "Viewing a New Apartment",
+      "level": "A2",
+      "titleFa": "بازدید از آپارتمان نو",
+      "learningStats": {
+        "turns": 10,
+        "words": 77,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t04-s04": {
+      "titleEn": "A Sofa for the New Home",
+      "level": "A2",
+      "titleFa": "مبل برای خانه جدید",
+      "learningStats": {
+        "turns": 10,
+        "words": 82,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t04-s05": {
+      "titleEn": "The Faucet Is Dripping",
+      "level": "A2",
+      "titleFa": "شیر آب چکه می‌کند",
+      "learningStats": {
+        "turns": 10,
+        "words": 89,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t04-s06": {
+      "titleEn": "Negotiating the Rent",
+      "level": "B1",
+      "titleFa": "چانه‌زنی سر اجاره",
+      "learningStats": {
+        "turns": 12,
+        "words": 97,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t04-s07": {
+      "titleEn": "When Is the Plumber Coming?",
+      "level": "B1",
+      "titleFa": "لوله‌کش کی می‌آید؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 100,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t04-s08": {
+      "titleEn": "The Noisy Neighbor",
+      "level": "B1",
+      "titleFa": "همسایه پرسروصدا",
+      "learningStats": {
+        "turns": 12,
+        "words": 101,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t04-s09": {
+      "titleEn": "Clause Seven",
+      "level": "B2",
+      "titleFa": "بند ۷ قرارداد",
+      "learningStats": {
+        "turns": 14,
+        "words": 117,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t04-s10": {
+      "titleEn": "Return My Deposit!",
+      "level": "B2",
+      "titleFa": "ودیعه‌ام را پس بده!",
+      "learningStats": {
+        "turns": 14,
+        "words": 109,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t04-s11": {
+      "titleEn": "Hamid’s Move",
+      "level": "B2",
+      "titleFa": "اسباب‌کشی حمید",
+      "learningStats": {
+        "turns": 14,
+        "words": 105,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t04-s12": {
+      "titleEn": "A Mortgage for a First Home",
+      "level": "C1",
+      "titleFa": "وام خانه اول",
+      "learningStats": {
+        "turns": 16,
+        "words": 140,
+        "grammar": 8,
+        "phrases": 6,
+        "questions": 7
+      }
+    },
+    "en-t05-s01": {
+      "titleEn": "A Coffee, Please",
+      "level": "A1",
+      "titleFa": "یک قهوه، لطفاً",
+      "learningStats": {
+        "turns": 8,
+        "words": 59,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t05-s02": {
+      "titleEn": "Sina’s Simple Lunch",
+      "level": "A1",
+      "titleFa": "ناهار ساده سینا",
+      "learningStats": {
+        "turns": 8,
+        "words": 63,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t05-s03": {
+      "titleEn": "The Bill, Please",
+      "level": "A1",
+      "titleFa": "صورت‌حساب، لطفاً",
+      "learningStats": {
+        "turns": 9,
+        "words": 73,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t05-s04": {
+      "titleEn": "A Table for Four",
+      "level": "A2",
+      "titleFa": "میز برای چهار نفر",
+      "learningStats": {
+        "turns": 10,
+        "words": 80,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t05-s05": {
+      "titleEn": "What Is in This Dish?",
+      "level": "A2",
+      "titleFa": "این غذا چه دارد؟",
+      "learningStats": {
+        "turns": 10,
+        "words": 77,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t05-s06": {
+      "titleEn": "A Takeaway Pizza",
+      "level": "A2",
+      "titleFa": "پیتزای بیرون‌بر",
+      "learningStats": {
+        "turns": 10,
+        "words": 83,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t05-s07": {
+      "titleEn": "Nigar’s Nut Allergy",
+      "level": "B1",
+      "titleFa": "نگار و حساسیت به بادام",
+      "learningStats": {
+        "turns": 12,
+        "words": 102,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t05-s08": {
+      "titleEn": "I Did Not Order This!",
+      "level": "B1",
+      "titleFa": "من این را سفارش ندادم!",
+      "learningStats": {
+        "turns": 13,
+        "words": 107,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t05-s09": {
+      "titleEn": "Where Shall We Have Dinner?",
+      "level": "B1",
+      "titleFa": "شام کجا برویم؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 104,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t05-s10": {
+      "titleEn": "Was That Steak Really Good?",
+      "level": "B2",
+      "titleFa": "آن استیک واقعاً خوب بود؟",
+      "learningStats": {
+        "turns": 14,
+        "words": 115,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t05-s11": {
+      "titleEn": "The Engagement Party Menu",
+      "level": "B2",
+      "titleFa": "منوی جشن نامزدی",
+      "learningStats": {
+        "turns": 14,
+        "words": 111,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t05-s12": {
+      "titleEn": "A Conversation with the Head Chef",
+      "level": "C1",
+      "titleFa": "گفتگو با سرآشپز",
+      "learningStats": {
+        "turns": 16,
+        "words": 120,
+        "grammar": 8,
+        "phrases": 6,
+        "questions": 7
+      }
+    },
+    "en-t06-s01": {
+      "titleEn": "How Much Are Apples per Kilo?",
+      "level": "A1",
+      "titleFa": "سیب کیلویی چند؟",
+      "learningStats": {
+        "turns": 8,
+        "words": 47,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t06-s02": {
+      "titleEn": "Where Can I Find the Milk?",
+      "level": "A1",
+      "titleFa": "شیر کجاست؟",
+      "learningStats": {
+        "turns": 10,
+        "words": 65,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t06-s03": {
+      "titleEn": "At the Checkout Line",
+      "level": "A1",
+      "titleFa": "در صف صندوق",
+      "learningStats": {
+        "turns": 10,
+        "words": 70,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t06-s04": {
+      "titleEn": "Fresh Bread in the Morning",
+      "level": "A1",
+      "titleFa": "نان تازه صبح",
+      "learningStats": {
+        "turns": 10,
+        "words": 70,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t06-s05": {
+      "titleEn": "Half a Kilo of Minced Meat",
+      "level": "A2",
+      "titleFa": "نیم کیلو گوشت چرخ‌کرده",
+      "learningStats": {
+        "turns": 10,
+        "words": 70,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t06-s06": {
+      "titleEn": "Do You Want a Bag?",
+      "level": "A2",
+      "titleFa": "کیسه می‌خواهید؟",
+      "learningStats": {
+        "turns": 10,
+        "words": 70,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t06-s07": {
+      "titleEn": "Roommates' Shopping List",
+      "level": "A2",
+      "titleFa": "فهرست خرید هم‌خانه‌ها",
+      "learningStats": {
+        "turns": 10,
+        "words": 78,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t06-s08": {
+      "titleEn": "Friday Morning at the Market",
+      "level": "A2",
+      "titleFa": "صبح جمعه در بازار",
+      "learningStats": {
+        "turns": 10,
+        "words": 86,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t06-s09": {
+      "titleEn": "Yogurt Past Its Date",
+      "level": "B1",
+      "titleFa": "ماست تاریخ‌گذشته",
+      "learningStats": {
+        "turns": 12,
+        "words": 91,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t06-s10": {
+      "titleEn": "Is Organic Worth It?",
+      "level": "B1",
+      "titleFa": "ارگانیک ارزشش را دارد؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 93,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t06-s11": {
+      "titleEn": "The Online Order That Did Not Arrive",
+      "level": "B2",
+      "titleFa": "سفارش اینترنتی که نرسید",
+      "learningStats": {
+        "turns": 15,
+        "words": 112,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t06-s12": {
+      "titleEn": "The Food We Throw Away",
+      "level": "C1",
+      "titleFa": "غذاهایی که دور می‌ریزیم",
+      "learningStats": {
+        "turns": 16,
+        "words": 119,
+        "grammar": 8,
+        "phrases": 6,
+        "questions": 7
+      }
+    },
+    "en-t07-s01": {
+      "titleEn": "How Much Is This Shirt?",
+      "level": "A1",
+      "titleFa": "این پیراهن چند است؟",
+      "learningStats": {
+        "turns": 8,
+        "words": 54,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t07-s02": {
+      "titleEn": "Do You Have It in Medium?",
+      "level": "A1",
+      "titleFa": "سایز مدیوم دارید؟",
+      "learningStats": {
+        "turns": 10,
+        "words": 66,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t07-s03": {
+      "titleEn": "Maryam in the Fitting Room",
+      "level": "A1",
+      "titleFa": "مریم در اتاق پرو",
+      "learningStats": {
+        "turns": 10,
+        "words": 68,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t07-s04": {
+      "titleEn": "Shoes in Size Forty-Two",
+      "level": "A2",
+      "titleFa": "کفش شماره ۴۲",
+      "learningStats": {
+        "turns": 10,
+        "words": 71,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t07-s05": {
+      "titleEn": "The End-of-Season Sale",
+      "level": "A2",
+      "titleFa": "حراج آخر فصل",
+      "learningStats": {
+        "turns": 12,
+        "words": 90,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t07-s06": {
+      "titleEn": "A Gift for Roya",
+      "level": "A2",
+      "titleFa": "هدیه‌ای برای رویا",
+      "learningStats": {
+        "turns": 11,
+        "words": 82,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t07-s07": {
+      "titleEn": "The Trousers Are Too Tight",
+      "level": "B1",
+      "titleFa": "شلوار تنگ است",
+      "learningStats": {
+        "turns": 12,
+        "words": 89,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t07-s08": {
+      "titleEn": "I Want My Money Back",
+      "level": "B1",
+      "titleFa": "پولم را پس می‌خواهم",
+      "learningStats": {
+        "turns": 12,
+        "words": 83,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t07-s09": {
+      "titleEn": "What Should I Wear to the Wedding?",
+      "level": "B1",
+      "titleFa": "برای عروسی چه بپوشم؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 87,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t07-s10": {
+      "titleEn": "The Order That Got Lost",
+      "level": "B2",
+      "titleFa": "سفارشی که گم شد",
+      "learningStats": {
+        "turns": 14,
+        "words": 104,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t07-s11": {
+      "titleEn": "The Fabric That Faded",
+      "level": "B2",
+      "titleFa": "پارچه‌ای که آب رفت",
+      "learningStats": {
+        "turns": 14,
+        "words": 108,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t07-s12": {
+      "titleEn": "The Real Cost of Cheap Clothes",
+      "level": "C1",
+      "titleFa": "قیمت واقعی لباس ارزان",
+      "learningStats": {
+        "turns": 16,
+        "words": 119,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 7
+      }
+    },
+    "en-t08-s01": {
+      "titleEn": "Dollars into Euros",
+      "level": "A1",
+      "titleFa": "دلار به یورو",
+      "learningStats": {
+        "turns": 10,
+        "words": 65,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t08-s02": {
+      "titleEn": "Parisa's First Bank Account",
+      "level": "A2",
+      "titleFa": "اولین حساب بانکی پریسا",
+      "learningStats": {
+        "turns": 12,
+        "words": 77,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t08-s03": {
+      "titleEn": "The ATM Swallowed My Card",
+      "level": "A2",
+      "titleFa": "خودپرداز کارتم را خورد",
+      "learningStats": {
+        "turns": 13,
+        "words": 92,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t08-s04": {
+      "titleEn": "What Are the Fees on This Account?",
+      "level": "A2",
+      "titleFa": "کارمزد این حساب چقدر است؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 80,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t08-s05": {
+      "titleEn": "I Have Lost My Card!",
+      "level": "B1",
+      "titleFa": "کارتم گم شده!",
+      "learningStats": {
+        "turns": 14,
+        "words": 96,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t08-s06": {
+      "titleEn": "Money for Mother",
+      "level": "B1",
+      "titleFa": "پول برای مادر",
+      "learningStats": {
+        "turns": 12,
+        "words": 79,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t08-s07": {
+      "titleEn": "End-of-Month Accounts",
+      "level": "B1",
+      "titleFa": "حساب‌وکتاب آخر ماه",
+      "learningStats": {
+        "turns": 12,
+        "words": 99,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t08-s08": {
+      "titleEn": "A Loan for a Car",
+      "level": "B2",
+      "titleFa": "وام برای ماشین",
+      "learningStats": {
+        "turns": 14,
+        "words": 107,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t08-s09": {
+      "titleEn": "This Purchase Is Not Mine!",
+      "level": "B2",
+      "titleFa": "این خرید مال من نیست!",
+      "learningStats": {
+        "turns": 14,
+        "words": 109,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t08-s10": {
+      "titleEn": "What Should I Do with My Savings?",
+      "level": "B2",
+      "titleFa": "پس‌اندازم را چه کنم؟",
+      "learningStats": {
+        "turns": 16,
+        "words": 110,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t08-s11": {
+      "titleEn": "Farzad's Retirement Plan",
+      "level": "C1",
+      "titleFa": "نقشه بازنشستگی فرزاد",
+      "learningStats": {
+        "turns": 16,
+        "words": 123,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 7
+      }
+    },
+    "en-t08-s12": {
+      "titleEn": "Inflation and People's Pockets",
+      "level": "C1",
+      "titleFa": "تورم و جیب مردم",
+      "learningStats": {
+        "turns": 16,
+        "words": 143,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 7
+      }
+    },
+    "en-t09-s01": {
+      "titleEn": "One Ticket to the City Center",
+      "level": "A1",
+      "titleFa": "یک بلیت تا مرکز شهر",
+      "learningStats": {
+        "turns": 10,
+        "words": 60,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t09-s02": {
+      "titleEn": "To the Airport, Please!",
+      "level": "A1",
+      "titleFa": "آقا، فرودگاه!",
+      "learningStats": {
+        "turns": 12,
+        "words": 78,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t09-s03": {
+      "titleEn": "When Is the Next Train?",
+      "level": "A1",
+      "titleFa": "قطار بعدی کی است؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 70,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t09-s04": {
+      "titleEn": "A Monthly Metro Pass",
+      "level": "A2",
+      "titleFa": "کارت ماهانه مترو",
+      "learningStats": {
+        "turns": 12,
+        "words": 75,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t09-s05": {
+      "titleEn": "Where Do I Change Lines?",
+      "level": "A2",
+      "titleFa": "کجا خط عوض کنم؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 81,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t09-s06": {
+      "titleEn": "Cycling in the City",
+      "level": "A2",
+      "titleFa": "دوچرخه‌سواری در شهر",
+      "learningStats": {
+        "turns": 12,
+        "words": 88,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t09-s07": {
+      "titleEn": "The Bus Did Not Come",
+      "level": "A2",
+      "titleFa": "اتوبوس نیامد",
+      "learningStats": {
+        "turns": 12,
+        "words": 85,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t09-s08": {
+      "titleEn": "I Left My Bag in the Taxi",
+      "level": "B1",
+      "titleFa": "کیفم در تاکسی ماند",
+      "learningStats": {
+        "turns": 14,
+        "words": 94,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t09-s09": {
+      "titleEn": "Reza's Rental Car",
+      "level": "B1",
+      "titleFa": "ماشین کرایه‌ای رضا",
+      "learningStats": {
+        "turns": 12,
+        "words": 86,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t09-s10": {
+      "titleEn": "Where Is Your Ticket?",
+      "level": "B1",
+      "titleFa": "بلیتت کجاست؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 91,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t09-s11": {
+      "titleEn": "A Crash at the Crossroads",
+      "level": "B2",
+      "titleFa": "تصادف سر چهارراه",
+      "learningStats": {
+        "turns": 14,
+        "words": 100,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t09-s12": {
+      "titleEn": "Endless Traffic",
+      "level": "C1",
+      "titleFa": "ترافیک بی‌پایان",
+      "learningStats": {
+        "turns": 16,
+        "words": 125,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t10-s01": {
+      "titleEn": "Passport, Please",
+      "level": "A1",
+      "titleFa": "پاسپورت، لطفاً",
+      "learningStats": {
+        "turns": 9,
+        "words": 62,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t10-s02": {
+      "titleEn": "Where Is Gate 14?",
+      "level": "A1",
+      "titleFa": "گیت ۱۴ کجاست؟",
+      "learningStats": {
+        "turns": 10,
+        "words": 72,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t10-s03": {
+      "titleEn": "Sara's Heavy Suitcase",
+      "level": "A2",
+      "titleFa": "چمدان سنگین سارا",
+      "learningStats": {
+        "turns": 11,
+        "words": 71,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t10-s04": {
+      "titleEn": "A Cheap Ticket to Istanbul",
+      "level": "A2",
+      "titleFa": "بلیت ارزان استانبول",
+      "learningStats": {
+        "turns": 12,
+        "words": 90,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t10-s05": {
+      "titleEn": "Tea or Coffee?",
+      "level": "A2",
+      "titleFa": "چای یا قهوه؟",
+      "learningStats": {
+        "turns": 11,
+        "words": 83,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t10-s06": {
+      "titleEn": "Where Is My Suitcase?",
+      "level": "B1",
+      "titleFa": "چمدانم کجاست؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 102,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t10-s07": {
+      "titleEn": "The Flight Is Delayed",
+      "level": "B1",
+      "titleFa": "پرواز تأخیر دارد",
+      "learningStats": {
+        "turns": 12,
+        "words": 90,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t10-s08": {
+      "titleEn": "Anything to Declare?",
+      "level": "B1",
+      "titleFa": "چیزی برای اظهار دارید؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 70,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "en-t10-s09": {
+      "titleEn": "My Flight Was Canceled!",
+      "level": "B2",
+      "titleFa": "پروازم لغو شد!",
+      "learningStats": {
+        "turns": 14,
+        "words": 104,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t10-s10": {
+      "titleEn": "Missing the Flight",
+      "level": "B2",
+      "titleFa": "جاماندن از پرواز",
+      "learningStats": {
+        "turns": 14,
+        "words": 104,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t10-s11": {
+      "titleEn": "Kamran's Visa Interview",
+      "level": "B2",
+      "titleFa": "مصاحبه ویزای کامران",
+      "learningStats": {
+        "turns": 14,
+        "words": 103,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "en-t10-s12": {
+      "titleEn": "Three Cities in One Week",
+      "level": "C1",
+      "titleFa": "سه شهر در یک هفته",
+      "learningStats": {
+        "turns": 16,
+        "words": 119,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t01-s01": {
+      "titleEn": "Hello and Introductions",
+      "level": "A1",
+      "titleFa": "سلام و آشنایی",
+      "learningStats": {
+        "turns": 8,
+        "words": 21,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t01-s02": {
+      "titleEn": "Where Are You From?",
+      "level": "A1",
+      "titleFa": "اهل کجایی؟",
+      "learningStats": {
+        "turns": 8,
+        "words": 32,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t01-s03": {
+      "titleEn": "Introducing Yourself in Class",
+      "level": "A1",
+      "titleFa": "معرفی در کلاس",
+      "learningStats": {
+        "turns": 8,
+        "words": 34,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t01-s04": {
+      "titleEn": "Phone Number and Email",
+      "level": "A1",
+      "titleFa": "شماره و ایمیل",
+      "learningStats": {
+        "turns": 8,
+        "words": 37,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t01-s05": {
+      "titleEn": "The New Neighbor",
+      "level": "A2",
+      "titleFa": "همسایهٔ جدید",
+      "learningStats": {
+        "turns": 10,
+        "words": 65,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t01-s06": {
+      "titleEn": "Introducing a Friend",
+      "level": "A2",
+      "titleFa": "معرفی یک دوست",
+      "learningStats": {
+        "turns": 10,
+        "words": 66,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t01-s07": {
+      "titleEn": "Meeting at a Party",
+      "level": "A2",
+      "titleFa": "آشنایی در مهمانی",
+      "learningStats": {
+        "turns": 10,
+        "words": 57,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t01-s08": {
+      "titleEn": "Work and Leisure",
+      "level": "A2",
+      "titleFa": "شغل و سرگرمی",
+      "learningStats": {
+        "turns": 10,
+        "words": 67,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t01-s09": {
+      "titleEn": "The First Day at Work",
+      "level": "B1",
+      "titleFa": "روز اول کار",
+      "learningStats": {
+        "turns": 12,
+        "words": 88,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t01-s10": {
+      "titleEn": "A Conversation on the Train",
+      "level": "B1",
+      "titleFa": "گفت‌وگو در قطار",
+      "learningStats": {
+        "turns": 12,
+        "words": 76,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t01-s11": {
+      "titleEn": "Professional Networking and Collaboration",
+      "level": "B2",
+      "titleFa": "آشنایی حرفه‌ای و همکاری",
+      "learningStats": {
+        "turns": 14,
+        "words": 96,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t01-s12": {
+      "titleEn": "The Conference Speaker",
+      "level": "C1",
+      "titleFa": "سخنران همایش",
+      "learningStats": {
+        "turns": 16,
+        "words": 135,
+        "grammar": 8,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t02-s01": {
+      "titleEn": "Hamid's Large Family",
+      "level": "A1",
+      "titleFa": "خانواده پرجمعیت حمید",
+      "learningStats": {
+        "turns": 8,
+        "words": 52,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t02-s02": {
+      "titleEn": "Mina's Photo Album",
+      "level": "A1",
+      "titleFa": "آلبوم عکس مینا",
+      "learningStats": {
+        "turns": 8,
+        "words": 54,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t02-s03": {
+      "titleEn": "How Many Siblings Do You Have?",
+      "level": "A1",
+      "titleFa": "چند خواهر و برادر داری؟",
+      "learningStats": {
+        "turns": 8,
+        "words": 40,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t02-s04": {
+      "titleEn": "Sina's Closest Friend",
+      "level": "A2",
+      "titleFa": "دوست صمیمی سینا",
+      "learningStats": {
+        "turns": 10,
+        "words": 62,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t02-s05": {
+      "titleEn": "Friday Plans with Friends",
+      "level": "A2",
+      "titleFa": "قرار جمعه با دوستان",
+      "learningStats": {
+        "turns": 10,
+        "words": 62,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t02-s06": {
+      "titleEn": "Happy Birthday, Auntie!",
+      "level": "A2",
+      "titleFa": "تولدت مبارک، خاله جان!",
+      "learningStats": {
+        "turns": 10,
+        "words": 67,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t02-s07": {
+      "titleEn": "Children at School",
+      "level": "A2",
+      "titleFa": "بچه‌ها در مدرسه",
+      "learningStats": {
+        "turns": 12,
+        "words": 87,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t02-s08": {
+      "titleEn": "Memories of Grandfather's Garden",
+      "level": "B1",
+      "titleFa": "خاطره باغ پدربزرگ",
+      "learningStats": {
+        "turns": 12,
+        "words": 88,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t02-s09": {
+      "titleEn": "Amiri's Brothers Keep Arguing",
+      "level": "B1",
+      "titleFa": "دعوای برادرهای امیری",
+      "learningStats": {
+        "turns": 12,
+        "words": 91,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t02-s10": {
+      "titleEn": "Nazanin and Parisa Make Up",
+      "level": "B1",
+      "titleFa": "آشتی نازنین و پریسا",
+      "learningStats": {
+        "turns": 12,
+        "words": 74,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t02-s11": {
+      "titleEn": "A Strict Father and a Son’s Freedom",
+      "level": "B2",
+      "titleFa": "پدر سخت‌گیر و آزادی فرزند",
+      "learningStats": {
+        "turns": 14,
+        "words": 114,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t02-s12": {
+      "titleEn": "Families Then and Now",
+      "level": "C1",
+      "titleFa": "خانواده دیروز، خانواده امروز",
+      "learningStats": {
+        "turns": 16,
+        "words": 128,
+        "grammar": 8,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t03-s01": {
+      "titleEn": "Reza’s Early Mornings",
+      "level": "A1",
+      "titleFa": "صبح‌های زود رضا",
+      "learningStats": {
+        "turns": 8,
+        "words": 46,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t03-s02": {
+      "titleEn": "What Time Is It?",
+      "level": "A1",
+      "titleFa": "ساعت چند است؟",
+      "learningStats": {
+        "turns": 8,
+        "words": 45,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t03-s03": {
+      "titleEn": "Maryam’s Housework",
+      "level": "A1",
+      "titleFa": "کارهای خانه مریم",
+      "learningStats": {
+        "turns": 8,
+        "words": 63,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t03-s04": {
+      "titleEn": "Friday, Time to Relax",
+      "level": "A1",
+      "titleFa": "جمعه، فرصتی برای استراحت",
+      "learningStats": {
+        "turns": 8,
+        "words": 60,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t03-s05": {
+      "titleEn": "Nima’s Weekly Routine",
+      "level": "A2",
+      "titleFa": "برنامه هفتگی نیما",
+      "learningStats": {
+        "turns": 10,
+        "words": 72,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t03-s06": {
+      "titleEn": "Whose Turn Is It to Wash Up?",
+      "level": "A2",
+      "titleFa": "نوبت ظرف‌شستن کیست؟",
+      "learningStats": {
+        "turns": 10,
+        "words": 73,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t03-s07": {
+      "titleEn": "Sara Wakes in the Night",
+      "level": "A2",
+      "titleFa": "بیدارشدن‌های نیمه‌شب سارا",
+      "learningStats": {
+        "turns": 10,
+        "words": 72,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t03-s08": {
+      "titleEn": "Planning Next Week",
+      "level": "A2",
+      "titleFa": "برنامه هفته بعد",
+      "learningStats": {
+        "turns": 10,
+        "words": 70,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t03-s09": {
+      "titleEn": "Goodbye Cigarettes, Arash!",
+      "level": "B1",
+      "titleFa": "خداحافظ سیگار، آرش!",
+      "learningStats": {
+        "turns": 12,
+        "words": 94,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t03-s10": {
+      "titleEn": "Elham Is Always Rushing",
+      "level": "B1",
+      "titleFa": "الهام همیشه عجله دارد",
+      "learningStats": {
+        "turns": 12,
+        "words": 79,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t03-s11": {
+      "titleEn": "The Secret to Productive Days",
+      "level": "B2",
+      "titleFa": "راز روزهای پربار",
+      "learningStats": {
+        "turns": 14,
+        "words": 102,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t03-s12": {
+      "titleEn": "Live to Work or Work to Live?",
+      "level": "C1",
+      "titleFa": "زندگی برای کار یا کار برای زندگی؟",
+      "learningStats": {
+        "turns": 16,
+        "words": 125,
+        "grammar": 8,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t04-s01": {
+      "titleEn": "Leila’s Small Home",
+      "level": "A1",
+      "titleFa": "خانه کوچک لیلا",
+      "learningStats": {
+        "turns": 8,
+        "words": 41,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t04-s02": {
+      "titleEn": "Apartment Twelve, Second Floor",
+      "level": "A1",
+      "titleFa": "آپارتمان ۱۲، طبقه دوم",
+      "learningStats": {
+        "turns": 8,
+        "words": 45,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t04-s03": {
+      "titleEn": "Viewing an Apartment",
+      "level": "A2",
+      "titleFa": "بازدید از آپارتمان",
+      "learningStats": {
+        "turns": 10,
+        "words": 66,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t04-s04": {
+      "titleEn": "A Sofa for the New Home",
+      "level": "A2",
+      "titleFa": "مبل برای خانه جدید",
+      "learningStats": {
+        "turns": 10,
+        "words": 70,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t04-s05": {
+      "titleEn": "The Tap Is Dripping",
+      "level": "A2",
+      "titleFa": "شیر آب چکه می‌کند",
+      "learningStats": {
+        "turns": 10,
+        "words": 64,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t04-s06": {
+      "titleEn": "Negotiating the Rent",
+      "level": "B1",
+      "titleFa": "چانه‌زنی سر اجاره",
+      "learningStats": {
+        "turns": 12,
+        "words": 75,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t04-s07": {
+      "titleEn": "When Is the Plumber Coming?",
+      "level": "B1",
+      "titleFa": "لوله‌کش کی می‌آید؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 88,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t04-s08": {
+      "titleEn": "The Noisy Neighbor",
+      "level": "B1",
+      "titleFa": "همسایه پرسروصدا",
+      "learningStats": {
+        "turns": 12,
+        "words": 86,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t04-s09": {
+      "titleEn": "Clause Seven of the Contract",
+      "level": "B2",
+      "titleFa": "بند ۷ قرارداد",
+      "learningStats": {
+        "turns": 14,
+        "words": 106,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t04-s10": {
+      "titleEn": "Requesting the Deposit Back",
+      "level": "B2",
+      "titleFa": "پیگیری بازپرداخت ودیعه",
+      "learningStats": {
+        "turns": 14,
+        "words": 107,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t04-s11": {
+      "titleEn": "Hamid’s Move",
+      "level": "B2",
+      "titleFa": "اسباب‌کشی حمید",
+      "learningStats": {
+        "turns": 14,
+        "words": 88,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t04-s12": {
+      "titleEn": "A Mortgage for a First Home",
+      "level": "C1",
+      "titleFa": "وام خانه اول",
+      "learningStats": {
+        "turns": 16,
+        "words": 136,
+        "grammar": 8,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t05-s01": {
+      "titleEn": "A Coffee, Please",
+      "level": "A1",
+      "titleFa": "یک قهوه، لطفاً",
+      "learningStats": {
+        "turns": 8,
+        "words": 43,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t05-s02": {
+      "titleEn": "Sina’s Simple Lunch",
+      "level": "A1",
+      "titleFa": "ناهار ساده سینا",
+      "learningStats": {
+        "turns": 8,
+        "words": 50,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t05-s03": {
+      "titleEn": "The Bill, Please",
+      "level": "A1",
+      "titleFa": "صورت‌حساب، لطفاً",
+      "learningStats": {
+        "turns": 9,
+        "words": 42,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t05-s04": {
+      "titleEn": "A Table for Four",
+      "level": "A2",
+      "titleFa": "میز برای چهار نفر",
+      "learningStats": {
+        "turns": 10,
+        "words": 55,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t05-s05": {
+      "titleEn": "What Is in This Dish?",
+      "level": "A2",
+      "titleFa": "این غذا چه دارد؟",
+      "learningStats": {
+        "turns": 10,
+        "words": 56,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t05-s06": {
+      "titleEn": "A Takeaway Pizza",
+      "level": "A2",
+      "titleFa": "پیتزای بیرون‌بر",
+      "learningStats": {
+        "turns": 10,
+        "words": 56,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t05-s07": {
+      "titleEn": "Nigar’s Almond Allergy",
+      "level": "B1",
+      "titleFa": "نگار و حساسیت به بادام",
+      "learningStats": {
+        "turns": 12,
+        "words": 77,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t05-s08": {
+      "titleEn": "I Did Not Order This!",
+      "level": "B1",
+      "titleFa": "من این را سفارش ندادم!",
+      "learningStats": {
+        "turns": 13,
+        "words": 80,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t05-s09": {
+      "titleEn": "Where Shall We Have Dinner?",
+      "level": "B1",
+      "titleFa": "شام کجا برویم؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 84,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t05-s10": {
+      "titleEn": "Was That Steak Really Good?",
+      "level": "B2",
+      "titleFa": "آن استیک واقعاً خوب بود؟",
+      "learningStats": {
+        "turns": 14,
+        "words": 97,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t05-s11": {
+      "titleEn": "The Engagement Celebration Menu",
+      "level": "B2",
+      "titleFa": "منوی جشن نامزدی",
+      "learningStats": {
+        "turns": 14,
+        "words": 108,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t05-s12": {
+      "titleEn": "A Conversation with the Chef",
+      "level": "C1",
+      "titleFa": "گفتگو با سرآشپز",
+      "learningStats": {
+        "turns": 16,
+        "words": 101,
+        "grammar": 8,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t06-s01": {
+      "titleEn": "How Much Are Apples per Kilo?",
+      "level": "A1",
+      "titleFa": "سیب کیلویی چند؟",
+      "learningStats": {
+        "turns": 8,
+        "words": 32,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t06-s02": {
+      "titleEn": "Where Can I Find the Milk?",
+      "level": "A1",
+      "titleFa": "شیر کجاست؟",
+      "learningStats": {
+        "turns": 10,
+        "words": 53,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t06-s03": {
+      "titleEn": "At the Checkout",
+      "level": "A1",
+      "titleFa": "در صف صندوق",
+      "learningStats": {
+        "turns": 10,
+        "words": 53,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t06-s04": {
+      "titleEn": "Fresh Bread in the Morning",
+      "level": "A1",
+      "titleFa": "نان تازه صبح",
+      "learningStats": {
+        "turns": 10,
+        "words": 51,
+        "grammar": 5,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t06-s05": {
+      "titleEn": "Half a Kilo of Minced Meat",
+      "level": "A2",
+      "titleFa": "نیم کیلو گوشت چرخ‌کرده",
+      "learningStats": {
+        "turns": 10,
+        "words": 59,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t06-s06": {
+      "titleEn": "Do You Want a Bag?",
+      "level": "A2",
+      "titleFa": "کیسه می‌خواهید؟",
+      "learningStats": {
+        "turns": 10,
+        "words": 63,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t06-s07": {
+      "titleEn": "Roommates’ Shopping List",
+      "level": "A2",
+      "titleFa": "فهرست خرید هم‌خانه‌ها",
+      "learningStats": {
+        "turns": 10,
+        "words": 69,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t06-s08": {
+      "titleEn": "Friday Morning at the Market",
+      "level": "A2",
+      "titleFa": "صبح جمعه در بازار",
+      "learningStats": {
+        "turns": 10,
+        "words": 70,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t06-s09": {
+      "titleEn": "Yogurt Past Its Use-By Date",
+      "level": "B1",
+      "titleFa": "ماست تاریخ‌گذشته",
+      "learningStats": {
+        "turns": 12,
+        "words": 79,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t06-s10": {
+      "titleEn": "Is Organic Worth It?",
+      "level": "B1",
+      "titleFa": "ارگانیک ارزشش را دارد؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 98,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t06-s11": {
+      "titleEn": "The Online Order That Has Not Arrived",
+      "level": "B2",
+      "titleFa": "سفارش اینترنتی که نرسید",
+      "learningStats": {
+        "turns": 15,
+        "words": 115,
+        "grammar": 7,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t06-s12": {
+      "titleEn": "The Food We Throw Away",
+      "level": "C1",
+      "titleFa": "غذاهایی که دور می‌ریزیم",
+      "learningStats": {
+        "turns": 16,
+        "words": 136,
+        "grammar": 8,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t07-s01": {
+      "titleEn": "How Much Is This Shirt?",
+      "level": "A1",
+      "titleFa": "این پیراهن چند است؟",
+      "learningStats": {
+        "turns": 8,
+        "words": 43,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t07-s02": {
+      "titleEn": "Do You Have It in Medium?",
+      "level": "A1",
+      "titleFa": "سایز مدیوم دارید؟",
+      "learningStats": {
+        "turns": 10,
+        "words": 62,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t07-s03": {
+      "titleEn": "Maryam in the Fitting Room",
+      "level": "A1",
+      "titleFa": "مریم در اتاق پرو",
+      "learningStats": {
+        "turns": 10,
+        "words": 54,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t07-s04": {
+      "titleEn": "Shoes in Size Forty-Two",
+      "level": "A2",
+      "titleFa": "کفش شماره ۴۲",
+      "learningStats": {
+        "turns": 10,
+        "words": 59,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t07-s05": {
+      "titleEn": "The End-of-Season Sale",
+      "level": "A2",
+      "titleFa": "حراج آخر فصل",
+      "learningStats": {
+        "turns": 12,
+        "words": 85,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t07-s06": {
+      "titleEn": "A Gift for Roya",
+      "level": "A2",
+      "titleFa": "هدیه‌ای برای رویا",
+      "learningStats": {
+        "turns": 11,
+        "words": 74,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t07-s07": {
+      "titleEn": "The Trousers Are Too Tight",
+      "level": "B1",
+      "titleFa": "شلوار تنگ است",
+      "learningStats": {
+        "turns": 12,
+        "words": 69,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t07-s08": {
+      "titleEn": "I Want My Money Back",
+      "level": "B1",
+      "titleFa": "پولم را پس می‌خواهم",
+      "learningStats": {
+        "turns": 12,
+        "words": 74,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t07-s09": {
+      "titleEn": "What Should I Wear to the Wedding?",
+      "level": "B1",
+      "titleFa": "برای عروسی چه بپوشم؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 91,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t07-s10": {
+      "titleEn": "The Order That Got Lost",
+      "level": "B2",
+      "titleFa": "سفارشی که گم شد",
+      "learningStats": {
+        "turns": 14,
+        "words": 107,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t07-s11": {
+      "titleEn": "The Fabric That Faded",
+      "level": "B2",
+      "titleFa": "پارچه‌ای که آب رفت",
+      "learningStats": {
+        "turns": 14,
+        "words": 107,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t07-s12": {
+      "titleEn": "The Real Cost of Cheap Clothes",
+      "level": "C1",
+      "titleFa": "قیمت واقعی لباس ارزان",
+      "learningStats": {
+        "turns": 16,
+        "words": 137,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t08-s01": {
+      "titleEn": "Dollars into Euros",
+      "level": "A1",
+      "titleFa": "دلار به یورو",
+      "learningStats": {
+        "turns": 10,
+        "words": 43,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t08-s02": {
+      "titleEn": "Parisa's First Bank Account",
+      "level": "A2",
+      "titleFa": "اولین حساب بانکی پریسا",
+      "learningStats": {
+        "turns": 12,
+        "words": 80,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t08-s03": {
+      "titleEn": "The ATM Swallowed My Card",
+      "level": "A2",
+      "titleFa": "خودپرداز کارتم را خورد",
+      "learningStats": {
+        "turns": 13,
+        "words": 99,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t08-s04": {
+      "titleEn": "What Are the Fees on This Account?",
+      "level": "A2",
+      "titleFa": "کارمزد این حساب چقدر است؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 80,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t08-s05": {
+      "titleEn": "I Have Lost My Card!",
+      "level": "B1",
+      "titleFa": "کارتم گم شده!",
+      "learningStats": {
+        "turns": 14,
+        "words": 112,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t08-s06": {
+      "titleEn": "Money for Mother",
+      "level": "B1",
+      "titleFa": "پول برای مادر",
+      "learningStats": {
+        "turns": 12,
+        "words": 94,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t08-s07": {
+      "titleEn": "End-of-Month Accounts",
+      "level": "B1",
+      "titleFa": "حساب‌وکتاب آخر ماه",
+      "learningStats": {
+        "turns": 12,
+        "words": 93,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t08-s08": {
+      "titleEn": "A Loan for a Car",
+      "level": "B2",
+      "titleFa": "وام برای ماشین",
+      "learningStats": {
+        "turns": 14,
+        "words": 117,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t08-s09": {
+      "titleEn": "This Purchase Is Not Mine!",
+      "level": "B2",
+      "titleFa": "این خرید مال من نیست!",
+      "learningStats": {
+        "turns": 14,
+        "words": 114,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t08-s10": {
+      "titleEn": "What Should I Do with My Savings?",
+      "level": "B2",
+      "titleFa": "پس‌اندازم را چه کنم؟",
+      "learningStats": {
+        "turns": 16,
+        "words": 139,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t08-s11": {
+      "titleEn": "Farzad's Retirement Plan",
+      "level": "C1",
+      "titleFa": "نقشه بازنشستگی فرزاد",
+      "learningStats": {
+        "turns": 16,
+        "words": 143,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t08-s12": {
+      "titleEn": "Inflation and People's Pockets",
+      "level": "C1",
+      "titleFa": "تورم و جیب مردم",
+      "learningStats": {
+        "turns": 16,
+        "words": 148,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t09-s01": {
+      "titleEn": "One Ticket to the City Center",
+      "level": "A1",
+      "titleFa": "یک بلیت تا مرکز شهر",
+      "learningStats": {
+        "turns": 10,
+        "words": 55,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t09-s02": {
+      "titleEn": "To the Airport, Please!",
+      "level": "A1",
+      "titleFa": "آقا، فرودگاه!",
+      "learningStats": {
+        "turns": 12,
+        "words": 82,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t09-s03": {
+      "titleEn": "When Is the Next Train?",
+      "level": "A1",
+      "titleFa": "قطار بعدی کی است؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 61,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t09-s04": {
+      "titleEn": "A Monthly Metro Pass",
+      "level": "A2",
+      "titleFa": "کارت ماهانه مترو",
+      "learningStats": {
+        "turns": 12,
+        "words": 81,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t09-s05": {
+      "titleEn": "Where Do I Change Lines?",
+      "level": "A2",
+      "titleFa": "کجا خط عوض کنم؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 75,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t09-s06": {
+      "titleEn": "Cycling in the City",
+      "level": "A2",
+      "titleFa": "دوچرخه‌سواری در شهر",
+      "learningStats": {
+        "turns": 12,
+        "words": 96,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t09-s07": {
+      "titleEn": "The Bus Did Not Come",
+      "level": "A2",
+      "titleFa": "اتوبوس نیامد",
+      "learningStats": {
+        "turns": 12,
+        "words": 83,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t09-s08": {
+      "titleEn": "I Left My Bag in the Taxi",
+      "level": "B1",
+      "titleFa": "کیفم در تاکسی ماند",
+      "learningStats": {
+        "turns": 14,
+        "words": 101,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t09-s09": {
+      "titleEn": "Reza's Rental Car",
+      "level": "B1",
+      "titleFa": "ماشین کرایه‌ای رضا",
+      "learningStats": {
+        "turns": 12,
+        "words": 82,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t09-s10": {
+      "titleEn": "Where Is Your Ticket?",
+      "level": "B1",
+      "titleFa": "بلیتت کجاست؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 80,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t09-s11": {
+      "titleEn": "A Crash at the Crossroads",
+      "level": "B2",
+      "titleFa": "تصادف سر چهارراه",
+      "learningStats": {
+        "turns": 14,
+        "words": 103,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t09-s12": {
+      "titleEn": "Endless Traffic",
+      "level": "C1",
+      "titleFa": "ترافیک بی‌پایان",
+      "learningStats": {
+        "turns": 16,
+        "words": 136,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t10-s01": {
+      "titleEn": "Passport, Please",
+      "level": "A1",
+      "titleFa": "پاسپورت، لطفاً",
+      "learningStats": {
+        "turns": 9,
+        "words": 57,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t10-s02": {
+      "titleEn": "Where Is Gate 14?",
+      "level": "A1",
+      "titleFa": "گیت ۱۴ کجاست؟",
+      "learningStats": {
+        "turns": 10,
+        "words": 72,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t10-s03": {
+      "titleEn": "Sara's Heavy Suitcase",
+      "level": "A2",
+      "titleFa": "چمدان سنگین سارا",
+      "learningStats": {
+        "turns": 11,
+        "words": 72,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t10-s04": {
+      "titleEn": "A Cheap Ticket to Istanbul",
+      "level": "A2",
+      "titleFa": "بلیت ارزان استانبول",
+      "learningStats": {
+        "turns": 12,
+        "words": 92,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t10-s05": {
+      "titleEn": "Tea or Coffee?",
+      "level": "A2",
+      "titleFa": "چای یا قهوه؟",
+      "learningStats": {
+        "turns": 11,
+        "words": 77,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t10-s06": {
+      "titleEn": "Where Is My Suitcase?",
+      "level": "B1",
+      "titleFa": "چمدانم کجاست؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 100,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t10-s07": {
+      "titleEn": "The Flight Is Delayed",
+      "level": "B1",
+      "titleFa": "پرواز تأخیر دارد",
+      "learningStats": {
+        "turns": 12,
+        "words": 83,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t10-s08": {
+      "titleEn": "Anything to Declare?",
+      "level": "B1",
+      "titleFa": "چیزی برای اظهار دارید؟",
+      "learningStats": {
+        "turns": 12,
+        "words": 81,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 5
+      }
+    },
+    "tr-t10-s09": {
+      "titleEn": "My Flight Was Canceled!",
+      "level": "B2",
+      "titleFa": "پروازم لغو شد!",
+      "learningStats": {
+        "turns": 14,
+        "words": 107,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t10-s10": {
+      "titleEn": "Missing the Flight",
+      "level": "B2",
+      "titleFa": "جاماندن از پرواز",
+      "learningStats": {
+        "turns": 14,
+        "words": 110,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t10-s11": {
+      "titleEn": "Kamran's Visa Interview",
+      "level": "B2",
+      "titleFa": "مصاحبه ویزای کامران",
+      "learningStats": {
+        "turns": 14,
+        "words": 126,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    },
+    "tr-t10-s12": {
+      "titleEn": "Three Cities in One Week",
+      "level": "C1",
+      "titleFa": "سه شهر در یک هفته",
+      "learningStats": {
+        "turns": 16,
+        "words": 144,
+        "grammar": 6,
+        "phrases": 6,
+        "questions": 6
+      }
+    }
+  }
+}
