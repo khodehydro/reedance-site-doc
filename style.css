@@ -207,3 +207,23 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
 @media(max-width:480px){.footer-social{padding:14px}.footer-social h3{font-size:12px}.footer-social a,.footer-social button{font-size:11px}}
 /* Premium songs are marked beside their title, in either writing direction. */
 .song-title{display:flex;align-items:center;gap:6px;min-width:0;margin-top:8px}.song-title strong{min-width:0;margin-top:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.song-premium-crown{display:inline-flex;flex:none;align-items:center;color:#d69b1f}
+/* The full header gracefully gives way to the player and app link on scroll. */
+.header-collapse{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s ease}
+.header-collapse-inner{min-height:0;overflow:visible}
+.header-collapse header{transition:opacity .2s ease,transform .3s ease}
+.is-scrolled .header-collapse{grid-template-rows:0fr}
+.is-scrolled .header-collapse-inner{overflow:hidden}
+.is-scrolled .header-collapse header{opacity:0;transform:translateY(-10px);pointer-events:none}
+.sticky-player-row{display:flex;align-items:center;gap:12px;min-width:0}
+.sticky-header .sticky-player-row .player{flex:1;min-width:0;width:auto}
+.compact-download-slot{display:grid;grid-template-columns:0fr;opacity:0;overflow:hidden;transition:grid-template-columns .3s ease,opacity .2s ease}
+.compact-download{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;overflow:hidden;white-space:nowrap;height:36px;padding:0;border-radius:22px;background:#2e70df;color:white;text-decoration:none;font-size:12px;font-weight:700;transition:padding .3s ease}
+.is-scrolled .compact-download-slot{grid-template-columns:1fr;opacity:1}
+.is-scrolled .compact-download{padding:0 14px}
+.compact-download:hover{background:#215ab0}
+#app-download{scroll-margin-top:80px}
+@media(max-width:480px){.sticky-player-row{gap:6px}.compact-download{font-size:10px}.is-scrolled .compact-download{padding:0 10px}.compact-download .app-icon{width:14px!important;height:14px!important}}
+@media(prefers-reduced-motion:reduce){.header-collapse,.header-collapse header,.compact-download-slot,.compact-download{transition:none}}
+.compact-download-slot{display:block;flex:0 1 auto;max-width:0;transition:max-width .3s ease,opacity .2s ease}
+.is-scrolled .compact-download-slot{max-width:220px}
+@media(prefers-reduced-motion:reduce){.compact-download-slot{transition:none}}
