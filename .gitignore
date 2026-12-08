@@ -6,3 +6,4 @@ data/*.json
 .env.*
 !.env.example
 data/library/
+data/exports/
