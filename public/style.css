@@ -132,3 +132,5 @@ dialog ::-webkit-scrollbar-corner, dialog::-webkit-scrollbar-corner {
 .profile-info{min-width:0;flex:1}.profile-info strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.profile-logout{padding:7px 10px;flex:none}@media(max-width:680px){.sidebar .profile{display:flex;margin-top:10px;padding:10px 3px 0}.sidebar .profile-info{flex:1}}
 
 #ready-form [hidden]{display:none!important}
+
+.comment-target{display:inline-block;padding:4px 8px;border-radius:6px;background:var(--surface-soft);color:var(--text);font-weight:600}
