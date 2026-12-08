@@ -29,3 +29,16 @@ h1{font-size:30px;letter-spacing:-.8px}
  .highlights{margin-top:24px}.album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.cover{aspect-ratio:1.2;border-radius:20px}
  .player{left:10px;right:10px;bottom:10px;transform:none;width:auto;height:64px;padding:8px 12px;gap:10px}.now{min-width:0;flex:1}.now img{width:42px;height:42px}.now strong,.now small{font-size:12px}.transport{gap:10px}.timeline,.volume,.player-actions{display:none}
 }
+
+/* The dashboard itself fills the viewport rather than sitting inside a card. */
+body{background:#efefef}
+.page{display:block;min-height:100vh;padding:0;background:#efefef}
+.app{width:100%;min-height:100vh;padding:30px 28px 105px;border-radius:0;box-shadow:none;background:transparent}
+.cover{height:clamp(140px, 17vw, 200px);aspect-ratio:auto}
+.player{left:96px;right:28px;width:auto;transform:none}
+@media(max-width:750px){
+ .page{padding:0}
+ .app{padding:20px 14px 100px}
+ .cover{height:auto;aspect-ratio:1.2}
+ .player{left:10px;right:10px;width:auto}
+}
