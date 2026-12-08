@@ -47,8 +47,8 @@ test('content CRUD and atomic import validation', async () => {
  [status] = await request('/api/content/'+item.id,'PUT',{type:'songs',title:'ویرایش',status:'published',access:'free'}); assert.equal(status,200);
  [status] = await request('/api/import','POST',[{type:'artists',title:'Artist'},{type:'wrong',title:'Invalid'}]); assert.equal(status,400);
  let [, list] = await request('/api/content'); assert.equal(list.length,1); assert.equal(list[0].title,'ویرایش');
- [status] = await request('/api/import','POST',[{type:'artists',title:'Artist'},{type:'albums',title:'Album'}]); assert.equal(status,201);
- [, list] = await request('/api/content'); const artist = list.find(x => x.type === 'artists'); const album = list.find(x => x.type === 'albums');
+ [status] = await request('/api/import','POST',[{type:'artists',title:'Artist'}]); assert.equal(status,201);
+ [, list] = await request('/api/content'); const artist = list.find(x => x.type === 'artists'); let [,album]=await request('/api/content','POST',{type:'albums',title:'Album',artistId:artist.id});
  [status, item] = await request('/api/content/'+item.id,'PUT',{type:'songs',title:'Song',language:'tr',artistId:artist.id,albumId:album.id,audioUrl:'https://example.com/song.mp3',lessonJson:{songId:'song',lyrics:[]}}); assert.equal(status,200); assert.equal(item.language,'tr'); assert.equal(item.artistId,artist.id); assert.equal(item.albumId,album.id); assert.equal(item.lessonJson.songId,'song'); assert.equal(item.audioUrl,'https://example.com/song.mp3');
  [status] = await request('/api/content/'+artist.id,'DELETE'); assert.equal(status,400);
  [status] = await request('/api/content/'+album.id,'PUT',{type:'artists',title:'Changed'}); assert.equal(status,400);

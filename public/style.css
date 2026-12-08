@@ -120,3 +120,4 @@ dialog ::-webkit-scrollbar-corner, dialog::-webkit-scrollbar-corner {
 .file-button::before{--action-icon:url('/icons/lucide/upload.svg')}.file-card a[download]::before{--action-icon:url('/icons/lucide/download.svg')}
 #group-delete::before{--action-icon:url('/icons/lucide/trash-2.svg')}#bulk-premium::before{--action-icon:url('/icons/lucide/crown.svg')}[data-copy-track]::before{--action-icon:url('/icons/lucide/link.svg')}
 .file-button{display:inline-flex;flex-direction:row;align-items:center;gap:0}
+#content-artist[hidden]{display:none}.badge.review{background:var(--accent-soft);color:var(--accent-text)}.badge.approved{background:var(--surface-raised);color:var(--text)}
