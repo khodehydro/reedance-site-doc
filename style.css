@@ -194,3 +194,5 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
 /* Compact, transparent mini player aligned to the search field's height. */
 .sticky-header{padding-bottom:8px}.sticky-header .player{height:36px;padding:0;background:transparent;box-shadow:none;border-radius:0;gap:12px}.sticky-header .now{gap:8px}.sticky-header .now img{width:32px;height:32px}.sticky-header .now strong,.sticky-header .now small{font-size:11px;line-height:1.2}.sticky-header .now small{margin-top:2px}.sticky-header .transport button,.sticky-header .player-favorite{width:32px;height:32px}
 @media(max-width:1024px){.sticky-header .player{height:42px;padding:0;background:transparent;box-shadow:none}.sticky-header .now img{width:34px;height:34px}}
+/* Match the other pill-shaped header controls. */
+.premium-header{border-radius:999px}
