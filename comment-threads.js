@@ -1,0 +1,7 @@
+// The legacy comments have no parentId and are treated as roots.
+const MAX_REPLY_DEPTH=3;
+function commentMap(comments){return new Map((comments||[]).map(c=>[c.id,c]))}
+function chain(comment,map){const seen=new Set();let node=comment,depth=0;while(node){if(seen.has(node.id))return null;seen.add(node.id);if(node.status!=='approved'||node.targetId!==comment.targetId)return null;if(!node.parentId)return {depth};depth++;if(depth>MAX_REPLY_DEPTH)return null;node=map.get(node.parentId);if(!node)return null}return null}
+function replyDepth(parent,targetId,map){if(!parent||parent.targetId!==targetId)throw Error('کامنت والد پیدا نشد یا متعلق به محتوای دیگری است');const result=chain(parent,map);if(!result)throw Error('کامنت والد یا یکی از والدهای آن قابل نمایش نیست');if(result.depth>=MAX_REPLY_DEPTH)throw Error('حداکثر عمق پاسخ‌ها سه سطح است');return result.depth+1}
+function publicComments(db,targetId){const map=commentMap(db.comments),users=new Map((db.users||[]).map(u=>[u.id,u]));return [...map.values()].filter(c=>c.targetId===targetId&&chain(c,map)).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt))||a.id.localeCompare(b.id)).map(c=>({id:c.id,parentId:c.parentId||null,depth:chain(c,map).depth,text:c.text,createdAt:c.createdAt,updatedAt:c.updatedAt||c.createdAt,author:users.get(c.authorId)?.displayName||c.authorNameSnapshot||'کاربر',authorKind:c.authorKind==='admin'?'admin':'user'}))}
+module.exports={MAX_REPLY_DEPTH,commentMap,chain,replyDepth,publicComments};
