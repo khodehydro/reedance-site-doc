@@ -1,0 +1,23 @@
+const { test, after } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const os = require('node:os');
+const path = require('node:path');
+const http = require('node:http');
+const dir = path.join(os.tmpdir(), `reedance-test-${process.pid}`);
+process.env.DATA_FILE = path.join(dir, 'content.json');
+const server = http.createServer(require('../server').handler);
+after(async () => { await new Promise(resolve => server.close(resolve)); await fs.rm(dir, {recursive:true, force:true}); });
+test('content CRUD and atomic import validation', async () => {
+ await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+ const base = `http://127.0.0.1:${server.address().port}`;
+ const request = async (url, method='GET', data) => { const r = await fetch(base+url, {method, headers:{'content-type':'application/json'}, body:data===undefined?undefined:JSON.stringify(data)}); return [r.status, await r.json()]; };
+ assert.deepEqual(await request('/api/content'), [200, []]);
+ let [status, item] = await request('/api/content','POST',{type:'songs',title:'آهنگ',access:'premium'}); assert.equal(status,201); assert.equal(item.status,'draft');
+ [status] = await request('/api/content/'+item.id,'PUT',{type:'songs',title:'ویرایش',status:'published',access:'free'}); assert.equal(status,200);
+ [status] = await request('/api/import','POST',[{type:'artists',title:'Artist'},{type:'wrong',title:'Invalid'}]); assert.equal(status,400);
+ let [, list] = await request('/api/content'); assert.equal(list.length,1); assert.equal(list[0].title,'ویرایش');
+ [status] = await request('/api/import','POST',[{type:'artists',title:'Artist'},{type:'albums',title:'Album'}]); assert.equal(status,201);
+ [status] = await request('/api/content/'+item.id,'DELETE'); assert.equal(status,200);
+ [, list] = await request('/api/content'); assert.equal(list.length,2);
+});
