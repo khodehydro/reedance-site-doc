@@ -64,13 +64,13 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
 .app{padding:0 28px 105px 96px}
 .sidebar{position:fixed;z-index:30;top:0;bottom:0;left:0;width:96px;padding:30px 0 95px 28px;background:#f2f2f7}
 .sidebar .navbottom{margin-top:auto}
-.content>header{position:sticky;top:0;z-index:25;margin:0 0 4px;padding:25px 0 20px;background:#f2f2f7}
+.sticky-header>header{position:sticky;top:0;z-index:25;margin:0 0 4px;padding:25px 0 20px;background:#f2f2f7}
 @media(max-width:750px){
  .app{padding:0 14px 100px 62px}
  .sidebar{width:62px;padding:20px 0 88px 14px}
  .sidebar nav{margin-top:85px}
  .sidebar .navbottom{margin-top:auto}
- .content>header{margin:0 0 4px;padding:18px 0 16px}
+ .sticky-header>header{margin:0 0 4px;padding:18px 0 16px}
 }
 
 /* Phone and tablet layout, inspired by the Android app's centered header,
@@ -80,8 +80,8 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
  .app{display:block;padding:0 20px calc(170px + env(safe-area-inset-bottom));min-height:100vh}
  .sidebar{display:none}
  .content{display:block;width:100%;min-width:0}
- .content>header{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:10px;position:sticky;top:0;z-index:25;margin:0 0 16px;padding:12px 0 14px;background:#f2f2f7}
- .content>header h1{display:none}
+ .sticky-header>header{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:10px;position:sticky;top:0;z-index:25;margin:0 0 16px;padding:12px 0 14px;background:#f2f2f7}
+ .sticky-header>header h1{display:none}
  .mobile-brand{display:block;grid-column:2;grid-row:1;text-align:center;font-family:Estedad,sans-serif;font-size:21px;font-weight:800;line-height:1.2;color:#171719}
  .header-actions{display:contents}
  .language-picker{grid-column:1;grid-row:1;order:initial}
@@ -108,7 +108,7 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
 }
 @media(max-width:480px){
  .app{padding-left:16px;padding-right:16px}
- .content>header{gap:8px}
+ .sticky-header>header{gap:8px}
  .hero{height:240px}.hero-copy{padding:20px}.hero h2{font-size:21px;margin-top:30px}.hero p{font-size:12px}.play-hero{margin-top:24px}
  .artist-grid{gap:14px 10px}.artist img{width:40px;height:40px}.artist strong,.artist small{font-size:12px}
  .album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
@@ -156,9 +156,9 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
 @media(max-width:1024px){.premium-header{height:36px;gap:6px;padding:4px 10px 4px 4px}.premium-header .premium-header-icon{width:26px;height:26px}.premium-header strong{font-size:11px}[dir="rtl"] .premium-header{padding:4px 4px 4px 10px}}
 /* Let search fill the space between the greeting and header actions on desktop. */
 @media(min-width:1025px){
- .content>header{flex-wrap:nowrap;gap:24px}
- .content>header h1{flex:none;white-space:nowrap}
- .content>header>.search{flex:1;width:auto;min-width:100px}
+ .sticky-header>header{flex-wrap:nowrap;gap:24px}
+ .sticky-header>header h1{flex:none;white-space:nowrap}
+ .sticky-header>header>.search{flex:1;width:auto;min-width:100px}
  .header-actions{flex:none;flex-wrap:nowrap}
 }
 /* Solid subscription button inspired by the reference, in Reedance blue. */
@@ -182,3 +182,12 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
 @media(max-width:360px){.support-actions{margin-inline-start:0}}
 /* Real store marks and matching UIcons for support and social channels. */
 .store-logo{display:block;width:27px;height:27px;object-fit:contain;border-radius:50%;flex:none}.store-logo.bazaar-logo{background:#00ad62;padding:4px}.download-symbol{display:grid;place-items:center;flex:none;min-width:27px}.download-tile:disabled{opacity:1}.download-tile:disabled span:not(.download-symbol){opacity:.7}.footer-downloads .store-logo{width:25px;height:25px}.footer-social>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.footer-social a,.footer-social button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:37px;background:#f2f2f7;padding:8px 6px;border-radius:8px;color:#344154;text-decoration:none;font-size:11px}.footer-social a:hover{background:#e7edfa;color:#215ab0}.footer-social button:disabled{color:#999;cursor:not-allowed}.support-link .app-icon{transform:none!important}
+/* Header and minimal player stick together, leaving only content to scroll. */
+.sticky-header{position:sticky;top:0;z-index:25;background:#f2f2f7;padding-bottom:12px}
+.sticky-header>header{position:static}
+.sticky-header .player{position:static;transform:none;inset:auto;width:100%;height:58px;margin:0;display:flex;gap:20px;padding:8px 18px;border-radius:18px;background:#fff;box-shadow:0 3px 14px #1726380a;direction:ltr}
+.sticky-header .now{flex:1;min-width:0;overflow:hidden}.sticky-header .now img{width:42px;height:42px}.sticky-header .now div{min-width:0}.sticky-header .now strong,.sticky-header .now small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sticky-header .transport{display:flex;gap:18px}.sticky-header .transport button,.player-favorite{display:grid;place-items:center;width:34px;height:34px;padding:0;flex:none;border-radius:50%}.sticky-header .transport button:hover,.player-favorite:hover{background:#f2f2f7}
+.highlights,.artists{scroll-margin-top:175px}
+@media(max-width:1024px){.sticky-header{padding-bottom:10px}.sticky-header>header{position:static}.sticky-header .player{height:54px;padding:7px 12px;border-radius:16px}.sticky-header .transport{gap:8px}.sticky-header .transport button:first-child{display:grid}.sticky-header .now img{width:38px;height:38px}.app{padding-bottom:calc(90px + env(safe-area-inset-bottom))}.highlights,.artists{scroll-margin-top:245px}}
+@media(max-width:480px){.sticky-header .player{gap:8px}.sticky-header .transport{gap:2px}.sticky-header .now strong,.sticky-header .now small{font-size:11px}}
