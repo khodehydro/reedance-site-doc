@@ -1,0 +1,5 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {normalizeText,checkAccountRate,rateLimiter,checkDisk}=require('../safeguards');
+test('account and IP abuse safeguards normalize content and enforce bounded rates',()=>{
+ assert.equal(normalizeText(' HＥLLO\u200b   World '),'hello world');const now=Date.now(),db={comments:[{authorId:'u',createdAt:new Date(now-1000).toISOString()}]};assert.throws(()=>checkAccountRate(db,'u','comment',now),/۳۰/);assert.doesNotThrow(()=>checkAccountRate(db,'another','comment',now));const limiter=rateLimiter(()=>now);assert.equal(limiter('x',2,1000),true);assert.equal(limiter('x',2,1000),true);assert.equal(limiter('x',2,1000),false);
+});
+test('disk protection is reserve-based, not a fixed maximum file size',async()=>{const old=process.env.LIBRARY_DISK_RESERVE_BYTES;try{process.env.LIBRARY_DISK_RESERVE_BYTES='9007199254740991';await assert.rejects(checkDisk(process.cwd()),/فضای آزاد/)}finally{if(old===undefined)delete process.env.LIBRARY_DISK_RESERVE_BYTES;else process.env.LIBRARY_DISK_RESERVE_BYTES=old}});

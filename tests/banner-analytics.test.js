@@ -1,0 +1,13 @@
+const {test,after}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs/promises');const os=require('node:os');const path=require('node:path');const http=require('node:http');
+const dir=path.join(os.tmpdir(),`reedance-analytics-${process.pid}`);process.env.DATA_FILE=path.join(dir,'content.json');const server=http.createServer(require('../server').testHandler);after(async()=>{await new Promise(r=>server.close(r));await fs.rm(dir,{recursive:true,force:true})});
+test('banner event counts, consented unique devices, opt-out and deactivated banners',async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${server.address().port}`;const json=async(url,method='GET',data)=>{const r=await fetch(base+url,{method,headers:{'content-type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});return [r.status,await r.json()]};
+ const [,banner]=await json('/api/android-settings/banners','POST',{title:'Advertisement',type:'advertisement',link:'https://example.com/'});const pathView='/v/'+banner.id;
+ let r=await fetch(base+pathView);assert.equal(r.status,204);assert.equal(r.headers.get('set-cookie'),null);
+ r=await fetch(base+pathView+'?consent=1');assert.equal(r.status,204);const cookie=r.headers.get('set-cookie').split(';')[0];assert.ok(cookie.startsWith('rd_visitor='));
+ r=await fetch(base+pathView,{headers:{cookie}});assert.equal(r.status,204);r=await fetch(base+'/r/'+banner.id,{redirect:'manual',headers:{cookie,'user-agent':'Android Mobile'}});assert.equal(r.status,302);
+ await fetch(base+pathView,{headers:{cookie,dnt:'1'}});await fetch(base+pathView,{headers:{'user-agent':'Googlebot'}});
+ let [,analytics]=await json('/api/android-settings/analytics');const stats=analytics[banner.id];assert.equal(stats.impressions,3);assert.equal(stats.total,1);assert.equal(stats.uniqueViewers30Days,1);assert.equal(stats.uniqueClickers30Days,1);assert.equal(Math.round(stats.ctr),33);assert.equal('visitors' in stats,false);assert.equal(JSON.stringify(analytics).includes(cookie.split('=')[1]),false);
+ r=await fetch(base+'/analytics/opt-out',{method:'POST',headers:{cookie}});assert.equal(r.status,204);assert.match(r.headers.get('set-cookie'),/Max-Age=0/);[,analytics]=await json('/api/android-settings/analytics');assert.equal(analytics[banner.id].uniqueViewers30Days,0);assert.equal(analytics[banner.id].impressions,3);
+ await json('/api/android-settings/banners/'+banner.id,'PUT',{title:'Expired',type:'advertisement',link:'https://example.com/',schedule:{mode:'range',start:'1401/01/01',end:'1401/01/01'}});assert.equal((await fetch(base+pathView)).status,404);
+});
