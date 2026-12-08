@@ -84,3 +84,39 @@ dialog ::-webkit-scrollbar-thumb:hover, dialog::-webkit-scrollbar-thumb:hover {
 dialog ::-webkit-scrollbar-corner, dialog::-webkit-scrollbar-corner {
   background: var(--surface-soft);
 }
+
+/* Context-specific icons: existing Reedance symbols and locally hosted Lucide icons. */
+.uicon-disc-3{mask-image:url('/icons/lucide/disc-3.svg');-webkit-mask-image:url('/icons/lucide/disc-3.svg')}
+.uicon-folder-open{mask-image:url('/icons/lucide/folder-open.svg');-webkit-mask-image:url('/icons/lucide/folder-open.svg')}
+.uicon-folder{mask-image:url('/icons/lucide/folder.svg');-webkit-mask-image:url('/icons/lucide/folder.svg')}
+.uicon-message-circle{mask-image:url('/icons/lucide/message-circle.svg');-webkit-mask-image:url('/icons/lucide/message-circle.svg')}
+.uicon-smartphone{mask-image:url('/icons/lucide/smartphone.svg');-webkit-mask-image:url('/icons/lucide/smartphone.svg')}
+.uicon-users{mask-image:url('/icons/lucide/users.svg');-webkit-mask-image:url('/icons/lucide/users.svg')}
+.uicon-flag{mask-image:url('/icons/lucide/flag.svg');-webkit-mask-image:url('/icons/lucide/flag.svg')}
+.uicon-file-check{mask-image:url('/icons/lucide/file-check.svg');-webkit-mask-image:url('/icons/lucide/file-check.svg')}
+.uicon-file-pen{mask-image:url('/icons/lucide/file-pen.svg');-webkit-mask-image:url('/icons/lucide/file-pen.svg')}
+.uicon-crown{mask-image:url('/icons/lucide/crown.svg');-webkit-mask-image:url('/icons/lucide/crown.svg')}
+.uicon-user-round-check{mask-image:url('/icons/lucide/user-round-check.svg');-webkit-mask-image:url('/icons/lucide/user-round-check.svg')}
+.uicon-user-round-plus{mask-image:url('/icons/lucide/user-round-plus.svg');-webkit-mask-image:url('/icons/lucide/user-round-plus.svg')}
+.uicon-file{mask-image:url('/icons/lucide/file.svg');-webkit-mask-image:url('/icons/lucide/file.svg')}
+.empty-icon .uicon{width:25px;height:25px}.file-placeholder .uicon{width:30px;height:30px}
+#refresh::before, #add-main::before, #add-user::before, #draw-users::before, #import::before, #group-create::before, #files-move::before, #files-delete::before, .empty [data-add]::before, .list-toolbar [data-add]::before, [data-file-delete]::before, [data-delete]::before, [data-edit]::before, [data-banner-edit]::before, [data-banner-delete]::before, [data-bot-edit]::before, [data-bot-delete]::before, [data-comment-action]::before, [data-report-action]::before, #lesson-download::before, #lyrics-download::before, #lesson-remove::before, #lyrics-remove::before {
+ content:'';display:inline-block;width:15px;height:15px;margin-inline-end:5px;vertical-align:middle;background:currentColor;mask:var(--action-icon) center/contain no-repeat;-webkit-mask:var(--action-icon) center/contain no-repeat;
+}
+#refresh::before{--action-icon:url('/icons/lucide/refresh-cw.svg');margin:0;width:18px;height:18px}
+#add-main::before,#add-user::before,#group-create::before,.empty [data-add]::before,.list-toolbar [data-add]::before{--action-icon:url('/icons/lucide/plus.svg')}
+#draw-users::before{--action-icon:url('/icons/lucide/shuffle.svg')}
+#import::before{--action-icon:url('/icons/lucide/upload.svg')}
+#files-move::before{--action-icon:url('/icons/lucide/folder-open.svg')}
+#files-delete::before,[data-file-delete]::before,[data-delete]::before,[data-banner-delete]::before,[data-bot-delete]::before,[data-comment-action="delete"]::before,#lesson-remove::before,#lyrics-remove::before{--action-icon:url('/icons/lucide/trash-2.svg')}
+[data-edit]::before,[data-banner-edit]::before,[data-bot-edit]::before{--action-icon:url('/icons/lucide/pencil.svg')}
+[data-comment-action="approve"]::before,[data-report-action="resolve"]::before{--action-icon:url('/icons/lucide/check.svg')}
+[data-report-action="dismiss"]::before{--action-icon:url('/icons/lucide/x.svg')}
+#lesson-download::before,#lyrics-download::before{--action-icon:url('/icons/lucide/download.svg')}
+
+.file-button::before, .file-card a[download]::before, #group-delete::before, #bulk-premium::before, [data-copy-track]::before {
+ content:'';display:inline-block;width:15px;height:15px;margin-inline-end:5px;vertical-align:middle;background:currentColor;mask:var(--action-icon) center/contain no-repeat;-webkit-mask:var(--action-icon) center/contain no-repeat;
+}
+.file-button::before{--action-icon:url('/icons/lucide/upload.svg')}.file-card a[download]::before{--action-icon:url('/icons/lucide/download.svg')}
+#group-delete::before{--action-icon:url('/icons/lucide/trash-2.svg')}#bulk-premium::before{--action-icon:url('/icons/lucide/crown.svg')}[data-copy-track]::before{--action-icon:url('/icons/lucide/link.svg')}
+.file-button{display:inline-flex;flex-direction:row;align-items:center;gap:0}
