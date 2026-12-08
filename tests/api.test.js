@@ -54,10 +54,13 @@ test('content CRUD and atomic import validation', async () => {
  [status] = await request('/api/content/'+album.id,'PUT',{type:'artists',title:'Changed'}); assert.equal(status,400);
  [status] = await request('/api/content','POST',{type:'songs',title:'Bad',artistId:album.id}); assert.equal(status,400);
  [status] = await request('/api/import','POST',[{type:'songs',title:'Bad',albumId:artist.id}]); assert.equal(status,400);
+ [status,item] = await request('/api/content/'+item.id,'PUT',{type:'songs',title:'Song',language:'en',artistId:artist.id,albumId:album.id,lessonJson:{vocabulary:[{lexemeId:'en:hello',lemma:'hello',example:{text:'hello'},extra:'preserve'}],unknown:{x:1}},syncedLyricsJson:[{id:'line-1',startMs:123,text:'hello'}]}); assert.equal(status,200); assert.equal(item.syncedLyricsJson[0].startMs,123); assert.equal(item.lessonJson.vocabulary[0].extra,'preserve');
+ [status,item] = await request('/api/content/'+item.id,'PUT',{type:'songs',title:'Updated',lessonJson:item.lessonJson}); assert.equal(status,200); assert.equal(item.syncedLyricsJson[0].startMs,123); assert.equal(item.lessonJson.unknown.x,1);
+ [status] = await request('/api/content/'+item.id,'PUT',{type:'songs',title:'Bad',syncedLyricsJson:'not an object'}); assert.equal(status,400);
  [status] = await request('/api/content/'+item.id,'PUT',{type:'songs',title:'Song',language:'fa'}); assert.equal(status,400);
  [status] = await request('/api/content/'+item.id,'PUT',{type:'songs',title:'Song',audioUrl:'javascript:alert(1)'}); assert.equal(status,400);
  [status] = await request('/api/content/'+item.id,'PUT',{type:'songs',title:'Song',lessonJson:[]}); assert.equal(status,400);
- [, list] = await request('/api/content'); assert.equal(list.find(x=>x.id===item.id).lessonJson.songId,'song');
+ [, list] = await request('/api/content'); assert.equal(list.find(x=>x.id===item.id).lessonJson.unknown.x,1);
  [status] = await request('/api/content/'+item.id,'DELETE'); assert.equal(status,200);
  [, list] = await request('/api/content'); assert.equal(list.length,2);
 });
