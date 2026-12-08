@@ -6,7 +6,7 @@ const path = require('node:path');
 const http = require('node:http');
 const dir = path.join(os.tmpdir(), `reedance-test-${process.pid}`);
 process.env.DATA_FILE = path.join(dir, 'content.json');
-const {handler, premiumEnd} = require('../server');
+const {testHandler:handler, premiumEnd} = require('../server');
 const server = http.createServer(handler);
 after(async () => { await new Promise(resolve => server.close(resolve)); await fs.rm(dir, {recursive:true, force:true}); });
 test('content CRUD and atomic import validation', async () => {

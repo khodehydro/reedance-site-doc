@@ -121,3 +121,4 @@ dialog ::-webkit-scrollbar-corner, dialog::-webkit-scrollbar-corner {
 #group-delete::before{--action-icon:url('/icons/lucide/trash-2.svg')}#bulk-premium::before{--action-icon:url('/icons/lucide/crown.svg')}[data-copy-track]::before{--action-icon:url('/icons/lucide/link.svg')}
 .file-button{display:inline-flex;flex-direction:row;align-items:center;gap:0}
 #content-artist[hidden]{display:none}.badge.review{background:var(--accent-soft);color:var(--accent-text)}.badge.approved{background:var(--surface-raised);color:var(--text)}
+#admin-app[hidden]{display:none}#admin-login{width:min(430px,calc(100% - 30px))}#admin-login label{margin-top:12px}#admin-login-error{color:#d46767}
