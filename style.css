@@ -230,3 +230,8 @@ header{gap:20px;flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:fl
 /* Keep the language menu above the player on all screen sizes. */
 .sticky-header .header-collapse-inner>header{position:relative;z-index:2}
 .header-collapse{position:relative;z-index:10}.sticky-player-row{position:relative;z-index:0}
+/* When the full header collapses, the compact row occupies its padded space. */
+.sticky-player-row{transition:padding .3s ease}
+.sticky-header.is-scrolled .sticky-player-row{padding:25px 0 20px}
+@media(max-width:1024px){.sticky-header.is-scrolled .sticky-player-row{padding:12px 0 14px}}
+@media(prefers-reduced-motion:reduce){.sticky-player-row{transition:none}}
