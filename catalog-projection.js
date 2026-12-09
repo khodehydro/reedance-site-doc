@@ -23,7 +23,7 @@ function projectCatalog(db) {
     let updatedAt = item.updatedAt;
     for (const candidate of candidates) if (!(Date.parse(updatedAt) >= candidate.date)) updatedAt = candidate.value;
     const access = item.access || 'free';
-    return {kind:item.kind, contentId:item.contentId, commentTargetId:item.id, language:item.language, title:item.title,
+    return {kind:item.kind, contentId:item.contentId, ...(item.kind==='song'&&item.songId&&item.packageSha256&&item.packageVersion?{songId:item.songId,packageSha256:item.packageSha256,packageVersion:item.packageVersion}:{}), commentTargetId:item.id, ...(item.artistId?{artistId:item.artistId}:{}), ...(item.albumId?{albumId:item.albumId}:{}), ...(item.seasonId?{seasonId:item.seasonId}:{}), language:item.language, title:item.title,
       artist:artist?.title || item.artist || '', album:album?.title || '', season:season?.title || '', access,
       packageUrl:access === 'free' ? item.packageUrl : null, imageUrl:item.imageUrl, updatedAt};
   });

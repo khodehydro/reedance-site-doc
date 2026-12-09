@@ -13,7 +13,7 @@
 
 ### ارتباط دو پروژه
 
-استودیو محتوای آموزشی را آماده و بسته‌های نسخه‌بندی‌شدهٔ `.rdpack` و manifest امضاشده تولید می‌کند؛ اندروید این محتوا را طبق قراردادهای مربوط دریافت و نصب می‌کند و در تجربهٔ یادگیری به کار می‌برد. برای تغییرات مشترک، قراردادها و مستندات هر دو شاخه و سازگاری نسخه‌ها باید دوباره بررسی شوند.
+استودیو محتوای آموزشی را آماده و بسته‌های نسخه‌بندی‌شدهٔ `.rdpack` تولید می‌کند؛ در شاخه بررسی‌شده اندروید مسیر نصب مستقیم آهنگ بدون manifest نیز وجود دارد، ولی اتصال کاتالوگ آنلاین و نصب عملی هنوز آزموده نشده است. برای تغییرات مشترک، قراردادها و مستندات هر دو شاخه و سازگاری نسخه‌ها باید دوباره بررسی شوند.
 
 این جمع‌بندی بر اساس مرور ساختار و مستندات دو شاخه است، نه تأیید کامل عملکرد یا اجرای پروژه‌ها.
 
@@ -177,7 +177,7 @@ npm run test:browser
 
 کامنت‌های محتوای آماده نیز با `commentTargetId` به محتوای مربوط متصل می‌شوند و در پنل نام و نوع آهنگ یا ری‌تاک نمایش داده می‌شود. وضعیت، تأیید و پاسخ‌ها مانند کامنت‌های محتوای معمولی است. اپ هنوز به فهرست یا کامنت‌های پنل متصل نشده است.
 
-**این یک قرارداد آزمایشی جدید است و اپ فعلی از آن استفاده نمی‌کند.** نصب‌کنندهٔ فعلی اندروید برای دریافت آنلاین manifest امضاشده می‌خواهد؛ قرار است در نسخهٔ آینده حذف شود، اما این تغییر هنوز در اندروید پیاده‌سازی یا آزمایش نشده است. تا طراحی نسخهٔ جدید، نباید دانلود و نصب بدون manifest یا امنیت آن را تضمین‌شده فرض کرد.
+**این API آزمایشی است و اپ هنوز به آن متصل نیست.** شاخه اندروید بررسی‌شده مسیر مستقیم آهنگ بدون manifest دارد؛ به HTTPS، میزبان مجاز، نام نسخه‌دار و هش، و تطبیق شناسه و زبان نیاز دارد. صحت و امنیت آن باید با آزمون مشترک روی دستگاه بررسی شود. هش و کلید مشترک به‌تنهایی اصالت ناشر را اثبات نمی‌کنند.
 
 این سامانه هنوز کنترل اشتراک و دانلود امن تولیدی ندارد؛ پنهان‌کردن لینک در فهرست به‌تنهایی از فایل قابل دسترس عمومی محافظت نمی‌کند. از لینک‌های خصوصی و محتوای واقعی در این محیط آزمایشی استفاده نکنید.
 
@@ -276,7 +276,7 @@ npm run db:stage-import -- --offline --confirm-empty-staging
 - [راهنمای ایجنت اندروید](docs/android-agent-handoff.md)
 - [راهنمای ایجنت Studio ویندوز](docs/windows-studio-agent-handoff.md)
 
-هر دو راهنما وضعیت موجود و تصمیم محصول دربارهٔ فایل `.rdpack` را از قرارداد آیندهٔ هنوز تأییدنشده تفکیک می‌کنند. حذف manifest نباید بدون طراحی جایگزین امن و هماهنگی نصب‌کننده انجام شود.
+راهنمای اندروید مسیر نصب مستقیم موجود در شاخه بررسی‌شده و محدودیت اعتماد آن را شرح می‌دهد. انتشار ایمن همچنان نیازمند هماهنگی و آزمون روی دستگاه است.
 
 ### صفحه‌بندی عمومی کامنت و فرم نکات برگزیده
 
@@ -321,3 +321,5 @@ For an existing experimental row schema, the offline `db:migrate-comment-index` 
 Scoped row-store reads use a repeatable-read transaction and validate ordering and counts for the requested collections only; unrelated collections are not loaded or validated by those requests. Catalog, library lists/statistics, settings, user/content lists, legacy comment reads and content validation now select their dependencies instead of reconstructing all state in this experimental mode. This is **not pagination** for these lists: selected collections can still be large, and health/startup and some mutation paths still read all state. Snapshot/file storage still reads the full snapshot. Full offline verification and backups remain necessary.
 
 See [project data-path and deployment audit](docs/project-audit.md) for the route inventory, remaining whole-collection/full-state operations, editor coverage and explicit launch blockers. Every direct server mutation now declares its row-store scope, but this does not make large scoped collections scalable or eliminate filesystem/DB atomicity risks.
+
+راهنمای اتصال اندروید به کاتالوگ، حساب و کامنت: [docs/android-agent-handoff.md](docs/android-agent-handoff.md).
