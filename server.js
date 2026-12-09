@@ -34,13 +34,14 @@ const requestContext = new AsyncLocalStorage();
 const storageMode=process.env.REEDANCE_STORAGE||'file';
 if(!['file','postgres-experimental','postgres-rows-experimental'].includes(storageMode))throw Error('Unsupported REEDANCE_STORAGE');
 if(storageMode!=='file'&&(!process.env.PGDATABASE||!process.env.PGUSER))throw Error('Experimental PostgreSQL requires PGDATABASE and PGUSER');
-const concurrentRows=process.env.REEDANCE_CONCURRENT_ROW_WRITES==='1';
+const concurrentRows=process.env.REEDANCE_CONCURRENT_ROW_WRITES==='1',sparsePositions=process.env.REEDANCE_SPARSE_ROW_POSITIONS==='1';
+if(sparsePositions&&storageMode!=='postgres-rows-experimental')throw Error('Sparse positions require experimental row storage');
 if(concurrentRows&&storageMode!=='postgres-rows-experimental')throw Error('Concurrent writes require experimental row storage');
 const pgPool=storageMode!=='file'?new (require('pg').Pool)({max:4,connectionTimeoutMillis:5000}):null;
 // Separate auth pool prevents a write transaction waiting for its own session
 // check while all state connections are occupied (e.g. concurrent OTP flows).
 const authPool=concurrentRows?new (require('pg').Pool)({max:2,connectionTimeoutMillis:5000}):pgPool;
-const pgStore=pgPool?(storageMode==='postgres-rows-experimental'?require('./db/relational-store').createRowStore(pgPool,{concurrent:concurrentRows,sessionPool:authPool}):require('./db/snapshot-store').createSnapshotStore(pgPool)):null;
+const pgStore=pgPool?(storageMode==='postgres-rows-experimental'?require('./db/relational-store').createRowStore(pgPool,{concurrent:concurrentRows,sessionPool:authPool,sparse:sparsePositions}):require('./db/snapshot-store').createSnapshotStore(pgPool)):null;
 const adminSessions=authPool?require('./db/admin-sessions').createPgAdminSessions(authPool):undefined;
 async function closeStorage(){if(pgStore)await pgStore.close();if(authPool&&authPool!==pgPool)await authPool.end()}
 const pendingWrites=new Set(),writeWaiters=[];let activeWrites=0;
