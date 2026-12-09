@@ -22,7 +22,8 @@ async function buildSongPack({lesson,audio,cover,story,versionCode,displayVersio
  if(!validDisplayVersion(displayVersion))throw Error('invalid display version');
  if(typeof releasedAt!=='string'||!Number.isFinite(Date.parse(releasedAt))||new Date(releasedAt).toISOString()!==releasedAt)throw Error('invalid release date');
  const errors=contract.validateLessonStructure(lesson).filter(i=>i.severity==='error');if(errors.length)throw Error('lesson structure: '+errors.map(e=>`${e.path} ${e.message}`).slice(0,6).join('; '));
- const lessonBytes=Buffer.from(JSON.stringify(lesson,null,2));if(lessonBytes.length>4*1024*1024)throw Error('lesson exceeds 4 MiB');
+ const packedLesson={...lesson,release:{contentVersionCode:versionCode,displayVersion,releasedAt}};
+ const lessonBytes=Buffer.from(JSON.stringify(packedLesson,null,2));if(lessonBytes.length>4*1024*1024)throw Error('lesson exceeds 4 MiB');
  if(!Buffer.isBuffer(audio)||[audio,cover,story].filter(Boolean).some(b=>!Buffer.isBuffer(b)))throw Error('media must be buffers');
  if(lessonBytes.length+audio.length+(cover?.length||0)+(story?.length||0)>MAX_EXTRACTED)throw Error('extracted content exceeds 252 MiB');
  if(audio.length>240*1024*1024||(story?.length||0)>240*1024*1024||(cover?.length||0)>8*1024*1024)throw Error('media exceeds Android per-entry size limit');
