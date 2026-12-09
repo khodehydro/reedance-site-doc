@@ -16,13 +16,13 @@ function inspectPack(bytes,url,language,kind){
  const actual=version===undefined&&kind==='song'&&doc.release===undefined?nameVersion:version;
  if(!Number.isInteger(actual)||actual<1||actual>2147483647)throw Error('نسخه معتبر داخل بسته وجود ندارد');
  if(nameVersion!==undefined&&actual!==nameVersion)throw Error('نسخه داخل بسته با نام فایل یکسان نیست');
- const common={packageSha256:sha,packageVersion:actual};
+ const common={packageSha256:sha,packageVersion:actual,packageSizeBytes:bytes.length};
  if(kind==='song'){
   if(typeof doc.songId!=='string'||doc.songId.length>80||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(doc.songId))throw Error('شناسه یا زبان داخل بسته با فرم سازگار نیست');
   return {songId:doc.songId,...common};
  }
  if(doc.contentType!=='reetalk'||doc.schemaVersion!==1||typeof doc.dialogueId!=='string'||!/^[a-z]{2}-t[0-9]{2}-s[0-9]{2}$/.test(doc.dialogueId)||typeof doc.categoryId!=='string'||!doc.categoryId||doc.categoryId.length>80)throw Error('شناسه یا نوع ری‌تاک داخل بسته معتبر نیست');
- return {dialogueId:doc.dialogueId,categoryId:doc.categoryId,...common,packageSizeBytes:bytes.length};
+ return {dialogueId:doc.dialogueId,categoryId:doc.categoryId,...common};
 }
 const inspectSongPack=(bytes,url,language)=>inspectPack(bytes,url,language,'song');
 module.exports={inspectSongPack,inspectPack,MAX_BYTES};
