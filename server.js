@@ -1,7 +1,7 @@
 const {cleanReady,resolveReady,checkReadyRelations}=require('./ready-content');
 const {validDisplayVersion,validCoverDimensions}=require('./pack-constraints');
 // Local development prototype. Admin authentication is experimental; do not expose in production.
-const {createServer,listenPort,installShutdown}=require('./server-runtime');
+const {createServer,listenPort,listenHost,installShutdown}=require('./server-runtime');
 const {readJson}=require('./request-json');
 const fs = require('node:fs/promises');
 const streamFs = require('node:fs');
@@ -269,6 +269,6 @@ async function handleRequest(req, res, options = {}) {
   const data = await fs.readFile(full); res.writeHead(200, {'Content-Type': mime[path.extname(full)] || 'application/octet-stream', 'X-Content-Type-Options':'nosniff'}); res.end(data);
  } catch (e) { if (e.code === 'ENOENT') return send(res, 404, {error:'پیدا نشد'}); if(e.status===413||e.status===415){res.setHeader('Connection','close');return send(res,e.status,{error:e.message})} if(e.status===400)return send(res,400,{error:e.message}); console.error(e); return send(res, 400, {error: e.message || 'خطا'}); }
 }
-if (require.main === module) { (async()=>{const port=listenPort(process.env.PORT);if(pgStore){await pgStore.read();await adminSessions.check();if(persistentPhone)await phoneAuth.check();console.warn('Experimental PostgreSQL storage: single process only; not production-ready.')}const server=createServer(handler);installShutdown(server,async()=>{if(pgStore)await pgStore.close()});server.on('error',async error=>{console.error('Server failed:',error.message);if(pgStore)await pgStore.close();process.exitCode=1});server.listen(port,'0.0.0.0',()=>console.log('Reedance panel listening on port '+server.address().port))})().catch(async error=>{console.error('Storage startup failed:',error.message);if(pgStore)await pgStore.close();process.exitCode=1}) }
+if (require.main === module) { (async()=>{const port=listenPort(process.env.PORT),host=listenHost(process.env.PANEL_BIND_HOST);if(pgStore){await pgStore.read();await adminSessions.check();if(persistentPhone)await phoneAuth.check();console.warn('Experimental PostgreSQL storage: single process only; not production-ready.')}const server=createServer(handler);installShutdown(server,async()=>{if(pgStore)await pgStore.close()});server.on('error',async error=>{console.error('Server failed:',error.message);if(pgStore)await pgStore.close();process.exitCode=1});server.listen(port,host,()=>console.log('Reedance panel listening on port '+server.address().port+' at '+server.address().address))})().catch(async error=>{console.error('Storage startup failed:',error.message);if(pgStore)await pgStore.close();process.exitCode=1}) }
 const testHandler=(req,res)=>handler(req,res,{testActor:{id:'test-admin',role:'owner',displayName:'Test'}});
 module.exports = { handler, testHandler, clean, premiumEnd, bannerStatus, jalaliDay, closeStorage:()=>pgStore?.close() };
