@@ -7,15 +7,15 @@ const dedicated={items:'content',users:'users',comments:'comments'};
 function table(name){return dedicated[name]||'other_records'}
 function stable(value){if(Array.isArray(value))return value.map(stable);if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().map(k=>[k,stable(value[k])]));return value}
 const eq=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b));
-async function readRows(c,{sparse=false}={}){
+async function readRows(c,{sparse=false,names=null}={}){
  await sparseRows.layout(c,sparse);
  const meta=await c.query(`SELECT revision FROM ${S}.metadata WHERE singleton=true`);if(meta.rows.length!==1)throw Error('Row metadata missing');
- const props=await c.query(`SELECT key,payload FROM ${S}.properties ORDER BY key`);
- const lists=await c.query(`SELECT name,record_count FROM ${S}.collections ORDER BY name`);
+ const props=names?await c.query(`SELECT key,payload FROM ${S}.properties WHERE key=ANY($1::text[]) ORDER BY key`,[names]):await c.query(`SELECT key,payload FROM ${S}.properties ORDER BY key`);
+ const lists=names?await c.query(`SELECT name,record_count FROM ${S}.collections WHERE name=ANY($1::text[]) ORDER BY name`,[names]):await c.query(`SELECT name,record_count FROM ${S}.collections ORDER BY name`);
  const entries=props.rows.map(x=>[x.key,x.payload]);
- for(const [name,t] of Object.entries(dedicated)){if(!lists.rows.some(row=>row.name===name)){const count=await c.query(`SELECT count(*)::integer AS n FROM ${S}.${t}`);if(count.rows[0].n!==0)throw Error('Orphan rows in '+name)}}
+ for(const [name,t] of Object.entries(dedicated)){if((!names||names.includes(name))&&!lists.rows.some(row=>row.name===name)){const count=await c.query(`SELECT count(*)::integer AS n FROM ${S}.${t}`);if(count.rows[0].n!==0)throw Error('Orphan rows in '+name)}}
  for(const {name,record_count} of lists.rows){const t=table(name);const selection=sparse?'position::text AS position':'position';const r=t==='other_records'?await c.query(`SELECT ${selection},payload FROM ${S}.other_records WHERE collection=$1 ORDER BY other_records.position`,[name]):await c.query(`SELECT ${selection},payload FROM ${S}.${t} ORDER BY ${t}.position`);if(r.rows.length!==record_count||!sparseRows.validPositions(r.rows,sparse)||entries.some(([k])=>k===name))throw Error('Row store is inconsistent');entries.push([name,r.rows.map(x=>x.payload)])}
- const data=Object.fromEntries(entries);if(!Array.isArray(data.items))throw Error('Row store has invalid content');return data;
+ const data=Object.fromEntries(entries);if((!names||names.includes('items'))&&!Array.isArray(data.items))throw Error('Row store has invalid content');return data;
 }
 async function writeRows(c,before,after,partial=false,sparse=false){
  if(!after||typeof after!=='object'||Array.isArray(after)||(!partial&&!Array.isArray(after.items)))throw Error('Invalid state');
@@ -59,6 +59,7 @@ function createRowStore(pool,{concurrent=false,sessionPool=pool,sparse=false}={}
  async moderationPage(params){return require('./moderation-pages').page(pool,params)},
  async readAdminSessionUser(id){const result=await sessionPool.query(`SELECT u.payload AS user,(SELECT payload->($1::text) FROM ${S}.properties WHERE key='adminCredentials') AS credential FROM ${S}.users u WHERE u.payload->>'id'=$1 ORDER BY u.position LIMIT 1`,[id]);return result.rows[0]||null},
  async publicCommentsPage(target,params){return require('./public-comments').publicCommentsPage(pool,target,params)},
+ async readCollections(names){const supported=['items','users','comments','readyContent','reports','moderationAudit','files','fileGroups','contentHistory','draws','bots','smsProvider','androidSettings','bannerAnalytics','packExports'];if(!Array.isArray(names)||!names.length||new Set(names).size!==names.length||names.some(n=>!supported.includes(n)))throw Error('Unsupported scoped read');const c=await pool.connect();try{await c.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');try{const data=await readRows(c,{sparse,names});await c.query('COMMIT');return data}catch(e){try{await c.query('ROLLBACK')}catch{}throw e}}finally{c.release()}},
  async read(){const c=await pool.connect();try{await c.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');try{const data=await readRows(c,{sparse});await c.query('COMMIT');return data}catch(e){try{await c.query('ROLLBACK')}catch{}throw e}}finally{c.release()}},
  async mutate(fn){const c=await pool.connect();try{await c.query('BEGIN');try{await globalLock(c);const lock=await c.query(`SELECT revision FROM ${S}.metadata WHERE singleton=true FOR UPDATE`);if(lock.rows.length!==1)throw Error('Row metadata missing');const before=await readRows(c,{sparse}),after=structuredClone(before),result=await fn(after);await writeRows(c,before,after,false,sparse);await c.query(`UPDATE ${S}.metadata SET revision=revision+1 WHERE singleton=true`);await c.query('COMMIT');return result}catch(e){try{await c.query('ROLLBACK')}catch{}throw e}}finally{c.release()}},
  // Used only by the single-user premium grant; the callback cannot access other
