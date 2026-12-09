@@ -45,12 +45,14 @@ async function initializeRows(client,text){const source=parseSnapshot(text);awai
  await writeRows(client,{},source);if(!eq(source,await readRows(client)))throw Error('Row migration verification failed');await client.query('COMMIT');return {collections:Object.values(source).filter(Array.isArray).length};
  }catch(e){try{await client.query('ROLLBACK')}catch{}if(e.code==='42P06')throw Error('Row schema already exists; no data was overwritten');throw e}}
 const LOCK_NAMESPACE=1380205617,LOCK_GLOBAL=0;
-const SCOPED_NAMES=['users','comments','items','readyContent','reports','moderationAudit','files','fileGroups','contentHistory','draws','adminCredentials','bots','smsProvider'];
+const SCOPED_NAMES=['users','comments','items','readyContent','reports','moderationAudit','files','fileGroups','contentHistory','draws','adminCredentials','bots','smsProvider','androidSettings','bannerAnalytics','analyticsSecret','packExports'];
 // The shared gate excludes legacy full-state writers. Collection locks are
 // taken in fixed order; auth dependencies are shared unless being written.
 async function scopedLocks(c,names){await c.query('SELECT pg_advisory_xact_lock_shared($1,$2)',[LOCK_NAMESPACE,LOCK_GLOBAL]);const exclusive=new Set(names),all=new Set([...names,'users','adminCredentials']);for(const name of [...all].sort()){const key=SCOPED_NAMES.indexOf(name)+1;if(!key)throw Error('Unsupported scoped mutation');await c.query(`SELECT ${exclusive.has(name)?'pg_advisory_xact_lock':'pg_advisory_xact_lock_shared'}($1,$2)`,[LOCK_NAMESPACE,key])}}
 async function globalLock(c){await c.query('SELECT pg_advisory_xact_lock($1,$2)',[LOCK_NAMESPACE,LOCK_GLOBAL])}
-function createRowStore(pool,{concurrent=false,sessionPool=pool,sparse=false}={}){return {
+function createRowStore(pool,{concurrent=false,sessionPool=pool,sparse=false}={}){
+ async function scopedRead(names){const c=await pool.connect();try{await c.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');try{const data=await readRows(c,{sparse,names});await c.query('COMMIT');return data}catch(e){try{await c.query('ROLLBACK')}catch{}throw e}}finally{c.release()}}
+ return {
  concurrentMutations:concurrent,
  async readFileById(id){const r=await pool.query(`SELECT payload FROM ${S}.other_records WHERE collection='files' AND payload->>'id'=$1 ORDER BY position LIMIT 1`,[id]);return r.rows[0]?.payload},
  async readUserById(id){const r=await pool.query(`SELECT payload FROM ${S}.users WHERE payload->>'id'=$1 ORDER BY position LIMIT 1`,[id]);return r.rows[0]?.payload},
@@ -59,7 +61,8 @@ function createRowStore(pool,{concurrent=false,sessionPool=pool,sparse=false}={}
  async moderationPage(params){return require('./moderation-pages').page(pool,params)},
  async readAdminSessionUser(id){const result=await sessionPool.query(`SELECT u.payload AS user,(SELECT payload->($1::text) FROM ${S}.properties WHERE key='adminCredentials') AS credential FROM ${S}.users u WHERE u.payload->>'id'=$1 ORDER BY u.position LIMIT 1`,[id]);return result.rows[0]||null},
  async publicCommentsPage(target,params){return require('./public-comments').publicCommentsPage(pool,target,params)},
- async readCollections(names){const supported=['items','users','comments','readyContent','reports','moderationAudit','files','fileGroups','contentHistory','draws','bots','smsProvider','androidSettings','bannerAnalytics','packExports'];if(!Array.isArray(names)||!names.length||new Set(names).size!==names.length||names.some(n=>!supported.includes(n)))throw Error('Unsupported scoped read');const c=await pool.connect();try{await c.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');try{const data=await readRows(c,{sparse,names});await c.query('COMMIT');return data}catch(e){try{await c.query('ROLLBACK')}catch{}throw e}}finally{c.release()}},
+ async readCollections(names){const supported=['items','users','comments','readyContent','reports','moderationAudit','files','fileGroups','contentHistory','draws','bots','smsProvider','androidSettings','bannerAnalytics','packExports'];if(!Array.isArray(names)||!names.length||new Set(names).size!==names.length||names.some(n=>!supported.includes(n)))throw Error('Unsupported scoped read');return scopedRead(names)},
+ async readAdminLogin(){return scopedRead(['users','adminCredentials'])},
  async read(){const c=await pool.connect();try{await c.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');try{const data=await readRows(c,{sparse});await c.query('COMMIT');return data}catch(e){try{await c.query('ROLLBACK')}catch{}throw e}}finally{c.release()}},
  async mutate(fn){const c=await pool.connect();try{await c.query('BEGIN');try{await globalLock(c);const lock=await c.query(`SELECT revision FROM ${S}.metadata WHERE singleton=true FOR UPDATE`);if(lock.rows.length!==1)throw Error('Row metadata missing');const before=await readRows(c,{sparse}),after=structuredClone(before),result=await fn(after);await writeRows(c,before,after,false,sparse);await c.query(`UPDATE ${S}.metadata SET revision=revision+1 WHERE singleton=true`);await c.query('COMMIT');return result}catch(e){try{await c.query('ROLLBACK')}catch{}throw e}}finally{c.release()}},
  // Used only by the single-user premium grant; the callback cannot access other
