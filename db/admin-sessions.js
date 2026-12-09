@@ -1,5 +1,5 @@
 // Only token digests are stored. Experimental backend; login rate limits are
-// still process-local and this does not make multi-instance deployment safe.
+// stored in PostgreSQL; this does not make multi-instance deployment safe.
 const SCHEMA='reedance_panel_experimental';
 async function createAdminSessionTables(client){
  await client.query(`CREATE TABLE IF NOT EXISTS ${SCHEMA}.admin_sessions (token_hash text PRIMARY KEY, user_id text NOT NULL, credential_hash text NOT NULL, expires_ms bigint NOT NULL)`);

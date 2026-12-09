@@ -2,6 +2,7 @@
 // scalable relational model or transactional filesystem writes.
 const {parseSnapshot}=require('./staging-import');
 const {createAdminSessionTables}=require('./admin-sessions');
+const {createPhoneTables}=require('./phone-auth');
 const SCHEMA='reedance_panel_experimental';
 async function initialize(client,text){
  const data=parseSnapshot(text);
@@ -11,6 +12,7 @@ async function initialize(client,text){
   await client.query(`REVOKE ALL ON SCHEMA ${SCHEMA} FROM PUBLIC`);
   await client.query(`CREATE TABLE ${SCHEMA}.state (singleton boolean PRIMARY KEY DEFAULT true CHECK (singleton), payload jsonb NOT NULL, revision bigint NOT NULL DEFAULT 0 CHECK (revision >= 0))`);
   await createAdminSessionTables(client);
+  await createPhoneTables(client);
   await client.query(`INSERT INTO ${SCHEMA}.state (singleton,payload) VALUES (true,$1::jsonb)`,[JSON.stringify(data)]);
   const result=await client.query(`SELECT payload FROM ${SCHEMA}.state WHERE singleton = true`);
   if(!result.rows[0] || JSON.stringify(sortKeys(result.rows[0].payload))!==JSON.stringify(sortKeys(data)))throw Error('Initial state verification failed');

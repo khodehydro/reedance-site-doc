@@ -125,12 +125,16 @@ function mutate(fn) { const next = writeQueue.then(async () => {
  if(pgStore)return pgStore.mutate(apply);
  const db=await read(),result=await apply(db);await fs.mkdir(path.dirname(DATA),{recursive:true});const tmp=DATA+'.'+crypto.randomUUID()+'.tmp';await fs.writeFile(tmp,JSON.stringify(db,null,2),{mode:0o600});await fs.rename(tmp,DATA);return result;
  });writeQueue=next.catch(()=>{});return next; }
-const phoneAuth = createPhoneAuth({ normalizePhone, getProvider: async () => (await read()).smsProvider || 'smsir', createUser: async phone => mutate(db => {
+const persistentPhone=process.env.REEDANCE_PHONE_AUTH==='postgres-experimental';
+if(process.env.REEDANCE_PHONE_AUTH&&!['memory','postgres-experimental'].includes(process.env.REEDANCE_PHONE_AUTH))throw Error('Unsupported REEDANCE_PHONE_AUTH');
+if(persistentPhone&&!pgPool)throw Error('PostgreSQL phone auth requires PostgreSQL storage');
+const phoneAuthOptions={ normalizePhone, getProvider: async () => (await read()).smsProvider || 'smsir', createUser: async phone => mutate(db => {
  db.users ||= []; let user=db.users.find(x=>x.phone===phone);
  if (user && user.source !== 'signup') throw new Error('این حساب نیاز به بررسی دارد');
  if (!user) { const id=crypto.randomUUID(); user={id,phone,displayName:'کاربر جدید',username:'u_'+id.replace(/-/g,'').slice(0,20),role:'user',source:'signup',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};db.users.unshift(user); }
  return user;
-}) });
+}) };
+const phoneAuth=persistentPhone?require('./db/phone-auth').createPgPhoneAuth({...phoneAuthOptions,pool:pgPool,secret:process.env.PHONE_AUTH_SECRET}):createPhoneAuth(phoneAuthOptions);
 function cleanBot(input){if(typeof input?.name!=='string'||!input.name.trim()||input.name.length>100||typeof input.username!=='string'||!/^@?[A-Za-z0-9_]{5,32}$/.test(input.username)||typeof input.purpose!=='string'||input.purpose.length>200||typeof input.envKey!=='string'||!/^[A-Z][A-Z0-9_]{0,30}$/.test(input.envKey))throw new Error('اطلاعات ربات معتبر نیست');return {name:input.name.trim(),username:input.username.replace(/^@/,''),purpose:input.purpose.trim(),envKey:input.envKey};}
 function imageType(b){if(b.length>=8&&b.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex')))return 'image/png';if(b.length>=3&&b[0]===255&&b[1]===216&&b[2]===255)return 'image/jpeg';if(b.length>=12&&b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP')return 'image/webp';if(b.length>=6&&['GIF87a','GIF89a'].includes(b.toString('ascii',0,6)))return 'image/gif';return '';}
 function validUrl(url){if(typeof url!=='string'||url.length>2048)return false;try{const u=new URL(url);return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password}catch{return false}}
@@ -145,7 +149,7 @@ async function handleRequest(req, res, options = {}) {
  try {
   const url = new URL(req.url, 'http://localhost');
   if(req.method==='GET'&&url.pathname==='/health/live')return send(res,200,{status:'ok'});
-  if(req.method==='GET'&&url.pathname==='/health/ready'){try{const db=await read();if(!db||typeof db!=='object'||Array.isArray(db)||!Array.isArray(db.items))throw Error('Invalid data');if(adminSessions)await adminSessions.check();return send(res,200,{status:'ready'})}catch{return send(res,503,{status:'unavailable'})}}
+  if(req.method==='GET'&&url.pathname==='/health/ready'){try{const db=await read();if(!db||typeof db!=='object'||Array.isArray(db)||!Array.isArray(db.items))throw Error('Invalid data');if(adminSessions)await adminSessions.check();if(persistentPhone)await phoneAuth.check();return send(res,200,{status:'ready'})}catch{return send(res,503,{status:'unavailable'})}}
   if(url.pathname==='/analytics/opt-out'&&req.method==='POST'){const token=visitorCookie(req);if(token)await mutate(db=>{if(db.analyticsSecret)for(const [id,stats] of Object.entries(db.bannerAnalytics||{}))if(stats.visitors)delete stats.visitors[visitorHash(db.analyticsSecret,token,id)]});res.setHeader('Set-Cookie',`rd_visitor=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${process.env.ADMIN_SECURE_COOKIE==='1'?'; Secure':''}`);res.writeHead(204,{'Cache-Control':'no-store'});return res.end()}
   const eventMatch=url.pathname.match(/^\/(r|v)\/([a-f0-9-]{36})$/);
   if(eventMatch&&req.method==='GET'){
@@ -201,7 +205,8 @@ async function handleRequest(req, res, options = {}) {
     if(process.env.ENABLE_EXPERIMENTAL_PHONE_AUTH !== '1') return send(res,503,{error:'ثبت‌نام آزمایشی فعال نیست'});
     if(req.method==='POST'&&url.pathname==='/api/auth/request-code'){const input=await body(req);return send(res,200,await phoneAuth.request(input?.phone,req.socket.remoteAddress||'unknown'));}
     if(req.method==='POST'&&url.pathname==='/api/auth/verify-code'){const input=await body(req);try{return send(res,200,await phoneAuth.verify(input?.phone,input?.code))}catch{return send(res,400,{error:'تأیید کد یا ورود ناموفق بود'})}}
-    if(req.method==='GET'&&url.pathname==='/api/auth/me'){const token=(req.headers.authorization||'').match(/^Bearer ([A-Za-z0-9_-]+)$/)?.[1];const session=phoneAuth.session(token);if(!session)return send(res,401,{error:'نشست نامعتبر است'});await writeQueue;const user=(await read()).users?.find(u=>u.id===session.userId);return user?send(res,200,{id:user.id,displayName:user.displayName,phone:user.phone}):send(res,401,{error:'نشست نامعتبر است'});}
+    if(req.method==='POST'&&url.pathname==='/api/auth/logout'){const token=(req.headers.authorization||'').match(/^Bearer ([A-Za-z0-9_-]+)$/)?.[1];await phoneAuth.logout(token);return send(res,200,{ok:true});}
+    if(req.method==='GET'&&url.pathname==='/api/auth/me'){const token=(req.headers.authorization||'').match(/^Bearer ([A-Za-z0-9_-]+)$/)?.[1];const session=await phoneAuth.session(token);if(!session)return send(res,401,{error:'نشست نامعتبر است'});await writeQueue;const user=(await read()).users?.find(u=>u.id===session.userId);return user?send(res,200,{id:user.id,displayName:user.displayName,phone:user.phone}):send(res,401,{error:'نشست نامعتبر است'});}
     return send(res,404,{error:'مسیر پیدا نشد'});
    }
    // Moderation actions are restricted by the admin authorization gate above.
@@ -215,7 +220,7 @@ async function handleRequest(req, res, options = {}) {
    const review=url.pathname.match(/^\/api\/reports\/([a-f0-9-]+)\/(resolve|dismiss)$/);
    if(review&&req.method==='POST'){const input=await optionalBody(req);if(typeof(input.note??'')!=='string'||(input.note||'').length>500)throw new Error('یادداشت معتبر نیست');const result=await mutate(db=>{const report=(db.reports||[]).find(x=>x.id===review[1]);if(!report)return null;if(report.status!=='open')throw new Error('این گزارش قبلاً بررسی شده است');report.status=review[2]==='resolve'?'resolved':'dismissed';report.reviewedAt=new Date().toISOString();db.moderationAudit||=[];db.moderationAudit.unshift({id:crypto.randomUUID(),commentId:report.commentId,reportId:report.id,action:review[2],before:'open',after:report.status,actorId:req.admin.id,actorName:req.admin.displayName,note:(input.note||'').trim(),createdAt:report.reviewedAt});return report});return result?send(res,200,result):send(res,404,{error:'گزارش پیدا نشد'})}
    if(url.pathname.startsWith('/api/community/')) {
-    const token=(req.headers.authorization||'').match(/^Bearer ([A-Za-z0-9_-]+)$/)?.[1];const session=phoneAuth.session(token);
+    const token=(req.headers.authorization||'').match(/^Bearer ([A-Za-z0-9_-]+)$/)?.[1];const session=await phoneAuth.session(token);
     if(req.method==='GET' && url.pathname==='/api/community/comments'){await writeQueue;const db=await read();const target=publishedCommentTarget(db,url.searchParams.get('targetId'));if(!target)return send(res,404,{error:'محتوا پیدا نشد'});return send(res,200,publicComments(db,target.id))}
     if(!session)return send(res,401,{error:'برای این عملیات ورود لازم است'});if(['POST','PUT','DELETE'].includes(req.method)&&!limitRequest('community:'+String(req.socket.remoteAddress),60,600000))return send(res,429,{error:'درخواست بیش از حد؛ بعداً تلاش کنید'});
     if(req.method==='GET'&&url.pathname==='/api/community/comments/mine'){await writeQueue;const db=await read();if(!(db.users||[]).some(u=>u.id===session.userId))return send(res,401,{error:'نشست نامعتبر است'});return send(res,200,(db.comments||[]).filter(c=>c.authorId===session.userId&&c.authorKind!=='admin').map(c=>({id:c.id,targetId:c.targetId,parentId:c.parentId||null,text:c.text,status:c.status,createdAt:c.createdAt,updatedAt:c.updatedAt||c.createdAt})))}
@@ -264,6 +269,6 @@ async function handleRequest(req, res, options = {}) {
   const data = await fs.readFile(full); res.writeHead(200, {'Content-Type': mime[path.extname(full)] || 'application/octet-stream', 'X-Content-Type-Options':'nosniff'}); res.end(data);
  } catch (e) { if (e.code === 'ENOENT') return send(res, 404, {error:'پیدا نشد'}); if(e.status===413||e.status===415){res.setHeader('Connection','close');return send(res,e.status,{error:e.message})} if(e.status===400)return send(res,400,{error:e.message}); console.error(e); return send(res, 400, {error: e.message || 'خطا'}); }
 }
-if (require.main === module) { (async()=>{const port=listenPort(process.env.PORT);if(pgStore){await pgStore.read();await adminSessions.check();console.warn('Experimental PostgreSQL storage: single process only; not production-ready.')}const server=createServer(handler);installShutdown(server,async()=>{if(pgStore)await pgStore.close()});server.on('error',async error=>{console.error('Server failed:',error.message);if(pgStore)await pgStore.close();process.exitCode=1});server.listen(port,'0.0.0.0',()=>console.log('Reedance panel listening on port '+server.address().port))})().catch(async error=>{console.error('Storage startup failed:',error.message);if(pgStore)await pgStore.close();process.exitCode=1}) }
+if (require.main === module) { (async()=>{const port=listenPort(process.env.PORT);if(pgStore){await pgStore.read();await adminSessions.check();if(persistentPhone)await phoneAuth.check();console.warn('Experimental PostgreSQL storage: single process only; not production-ready.')}const server=createServer(handler);installShutdown(server,async()=>{if(pgStore)await pgStore.close()});server.on('error',async error=>{console.error('Server failed:',error.message);if(pgStore)await pgStore.close();process.exitCode=1});server.listen(port,'0.0.0.0',()=>console.log('Reedance panel listening on port '+server.address().port))})().catch(async error=>{console.error('Storage startup failed:',error.message);if(pgStore)await pgStore.close();process.exitCode=1}) }
 const testHandler=(req,res)=>handler(req,res,{testActor:{id:'test-admin',role:'owner',displayName:'Test'}});
 module.exports = { handler, testHandler, clean, premiumEnd, bannerStatus, jalaliDay, closeStorage:()=>pgStore?.close() };
