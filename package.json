@@ -22,7 +22,8 @@
     "db:migrate-rows": "node scripts/postgres-row-migrate.js",
     "db:migrate-comment-index": "node scripts/postgres-comment-index.js",
     "db:benchmark-comments": "node scripts/postgres-comment-load.js",
-    "db:migrate-sparse-rows": "node scripts/postgres-sparse-migrate.js"
+    "db:migrate-sparse-rows": "node scripts/postgres-sparse-migrate.js",
+    "db:benchmark-moderation": "node scripts/postgres-moderation-load.js"
   },
   "engines": {
     "node": ">=20.9"
