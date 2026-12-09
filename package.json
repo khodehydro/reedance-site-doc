@@ -18,7 +18,8 @@
     "db:init-experimental": "node scripts/postgres-init-experimental.js",
     "db:backup-experimental": "node scripts/postgres-backup.js",
     "db:migrate-admin-sessions": "node scripts/postgres-admin-sessions-migrate.js",
-    "db:migrate-phone-auth": "node scripts/postgres-phone-migrate.js"
+    "db:migrate-phone-auth": "node scripts/postgres-phone-migrate.js",
+    "db:migrate-rows": "node scripts/postgres-row-migrate.js"
   },
   "engines": {
     "node": ">=20.9"
